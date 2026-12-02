@@ -1,0 +1,71 @@
+t=4.42 sse=live malf=0 counts ok | kiosk-a:-0.5 kiosk-b:0.1 drive-thru:-0.5 Lane_04:-59.5 k5:unavailable zz-last:-0.5 | states kiosk-b=loading,k5=unavailable
+t=5.93 sse=live malf=0 counts ok | kiosk-a:0.0 kiosk-b:-0.8 drive-thru:0.0 Lane_04:0.0 k5:unavailable zz-last:0.0 | states k5=unavailable
+t=7.44 sse=live malf=0 counts ok | kiosk-a:-0.3 kiosk-b:-0.5 drive-thru:-0.3 Lane_04:-0.3 k5:unavailable zz-last:-0.3 | states k5=unavailable
+t=8.95 sse=live malf=0 counts ok | kiosk-a:-0.5 kiosk-b:-0.3 drive-thru:-0.5 Lane_04:-1.5 k5:unavailable zz-last:-0.5 | states k5=unavailable
+t=10.46 sse=live malf=0 counts ok | kiosk-a:-0.9 kiosk-b:-0.1 drive-thru:0.1 Lane_04:live/undecoded k5:unavailable zz-last:0.1 | states k5=unavailable
+t=11.97 sse=live malf=0 counts ok | kiosk-a:-1.2 kiosk-b:-0.8 drive-thru:-1.2 Lane_04:live/undecoded k5:-0.2 zz-last:-2.2 | states 
+t=13.49 sse=live malf=0 counts ok | kiosk-a:-0.6 kiosk-b:-0.7 drive-thru:-0.6 Lane_04:live/undecoded k5:-4.6 zz-last:-0.6 | states 
+t=15.00 sse=live malf=0 counts ok | kiosk-a:-1.0 kiosk-b:-0.5 drive-thru:0.0 Lane_04:-1.0 k5:0.0 zz-last:0.0 | states 
+t=16.51 sse=live malf=1 counts ok | kiosk-a:-0.3 kiosk-b:-1.2 drive-thru:-1.3 Lane_04:-1.3 k5:-1.3 zz-last:-1.3 | states 
+t=18.02 sse=live malf=1 counts ok | kiosk-a:-0.6 kiosk-b:-1.0 drive-thru:-0.6 Lane_04:-0.6 k5:-0.6 zz-last:-1.6 | states 
+t=19.53 sse=live malf=1 counts ok | kiosk-a:0.1 kiosk-b:-0.8 drive-thru:-0.9 Lane_04:-2.9 k5:-0.9 zz-last:-0.9 | states 
+shot tools/qa/shots/renamed-21s.png
+t=21.04 sse=live malf=1 counts ok | kiosk-a:-0.2 kiosk-b:-0.5 drive-thru:-16.2 Lane_04:-0.2 k5:-1.2 zz-last:-1.2 | states drive-thru=gap
+t=22.60 sse=live malf=1 counts ok | kiosk-a:0.1 kiosk-b:-0.5 drive-thru:-62.9 Lane_04:-331.9 k5:-0.9 zz-last:-0.9 | states drive-thru=gap
+t=24.11 sse=live malf=1 counts ok | kiosk-a:-4.3 kiosk-b:-1.2 drive-thru:-108.3 Lane_04:live/undecoded k5:-1.3 zz-last:-4.3 | states drive-thru=gap
+t=25.62 sse=live malf=1 counts ok | kiosk-a:-0.6 kiosk-b:-1.0 drive-thru:-153.6 Lane_04:live/undecoded k5:-0.6 zz-last:-0.6 | states drive-thru=gap
+t=27.13 sse=live malf=1 counts ok | kiosk-a:-0.8 kiosk-b:-0.7 drive-thru:-198.8 Lane_04:-2.8 k5:-1.8 zz-last:-0.8 | states drive-thru=gap
+t=28.64 sse=live malf=1 counts ok | kiosk-a:-1.2 kiosk-b:-1.5 drive-thru:-3.2 Lane_04:-423.2 k5:-1.2 zz-last:-1.2 | states Lane_04=buffering
+-- reload at site 30.1 (planned 30)
+t=34.19 sse=live malf=2 counts ok | kiosk-a:-0.6 kiosk-b:-0.2 drive-thru:-0.6 Lane_04:-0.6 k5:-0.6 zz-last:-0.6 | states 
+t=35.70 sse=live malf=2 counts ok | kiosk-a:-1.0 kiosk-b:-1.0 drive-thru:-0.0 Lane_04:-1.0 k5:-1.0 zz-last:-0.0 | states 
+t=37.21 sse=live malf=2 counts ok | kiosk-a:-1.3 kiosk-b:-0.8 drive-thru:-1.3 Lane_04:-1.3 k5:-0.3 zz-last:-1.3 | states 
+t=38.72 sse=live malf=2 counts ok | kiosk-a:-0.7 kiosk-b:-0.6 drive-thru:-5.7 Lane_04:0.3 k5:-0.7 zz-last:-0.7 | states drive-thru=buffering
+t=40.23 sse=live malf=2 counts ok | kiosk-a:-0.9 kiosk-b:-1.3 drive-thru:-1.9 Lane_04:-3.9 k5:-6.9 zz-last:-0.9 | states 
+t=41.74 sse=live malf=2 counts ok | kiosk-a:-1.2 kiosk-b:-1.0 drive-thru:-1.2 Lane_04:-0.2 k5:-0.2 zz-last:-0.2 | states 
+t=43.25 sse=live malf=2 counts ok | kiosk-a:-0.5 kiosk-b:-0.7 drive-thru:-0.5 Lane_04:-1.5 k5:-0.5 zz-last:-0.5 | states 
+t=44.76 sse=live malf=2 counts ok | kiosk-a:-0.7 kiosk-b:-0.4 drive-thru:-0.7 Lane_04:-0.7 k5:-0.7 zz-last:-0.7 | states 
+t=46.27 sse=live malf=2 counts ok | kiosk-a:-1.0 kiosk-b:-1.2 drive-thru:-1.0 Lane_04:-4.0 k5:0.0 zz-last:0.0 | states 
+t=47.78 sse=live malf=3 counts ok | kiosk-a:-0.4 kiosk-b:-1.0 drive-thru:-0.4 Lane_04:-0.4 k5:-0.4 zz-last:-0.4 | states 
+t=49.29 sse=live malf=3 counts ok | kiosk-a:-0.7 kiosk-b:-0.7 drive-thru:-8.7 Lane_04:-0.7 k5:-0.7 zz-last:-0.7 | states drive-thru=buffering
+t=50.80 sse=live malf=3 counts ok | kiosk-a:-1.0 kiosk-b:-0.5 drive-thru:-1.0 Lane_04:-1.0 k5:-2.0 zz-last:-3.0 | states 
+t=52.31 sse=live malf=3 counts ok | kiosk-a:-0.3 kiosk-b:-1.2 drive-thru:-0.3 Lane_04:-0.3 k5:-0.3 zz-last:-0.3 | states 
+t=53.82 sse=live malf=3 counts ok | kiosk-a:-0.6 kiosk-b:-1.0 drive-thru:-0.6 Lane_04:-0.6 k5:-0.6 zz-last:-0.6 | states 
+t=55.33 sse=reconnecting malf=3 counts ok | kiosk-a:-0.9 kiosk-b:-0.8 drive-thru:-2.9 Lane_04:0.1 k5:-2.9 zz-last:0.1 | states 
+t=56.84 sse=live malf=3 counts ok | kiosk-a:-1.2 kiosk-b:-0.5 drive-thru:-0.2 Lane_04:-0.2 k5:-1.2 zz-last:-0.2 | states 
+t=58.35 sse=live malf=4 counts ok | kiosk-a:-1.4 kiosk-b:-1.2 drive-thru:-0.4 Lane_04:-0.4 k5:-0.4 zz-last:-1.4 | states 
+t=59.86 sse=live malf=4 counts ok | kiosk-a:-1.8 kiosk-b:0.0 drive-thru:-0.8 Lane_04:-0.8 k5:-3.8 zz-last:-0.8 | states 
+shot tools/qa/shots/renamed-61s.png
+t=61.37 sse=live malf=4 counts ok | kiosk-a:-0.1 kiosk-b:-0.7 drive-thru:-2.1 Lane_04:-0.1 k5:-0.1 zz-last:-0.1 | states 
+t=62.92 sse=live malf=4 counts ok | kiosk-a:0.4 kiosk-b:-0.5 drive-thru:-0.6 Lane_04:-0.6 k5:-0.6 zz-last:0.4 | states drive-thru=buffering,k5=buffering
+t=64.43 sse=live malf=4 counts ok | kiosk-a:0.2 kiosk-b:-1.2 drive-thru:-0.8 Lane_04:-0.8 k5:-0.8 zz-last:-2.8 | states 
+t=65.94 sse=live malf=4 counts ok | kiosk-a:-0.1 kiosk-b:-0.9 drive-thru:-3.1 Lane_04:-1.1 k5:-1.1 zz-last:-0.1 | states Lane_04=buffering,k5=buffering
+t=67.44 sse=live malf=4 counts ok | kiosk-a:-0.3 kiosk-b:-0.6 drive-thru:-1.3 Lane_04:-0.3 k5:-0.3 zz-last:-0.3 | states 
+t=68.96 sse=live malf=4 counts ok | kiosk-a:0.3 kiosk-b:-0.4 drive-thru:-0.7 Lane_04:live/undecoded k5:-0.7 zz-last:-0.7 | states 
+t=70.46 sse=live malf=4 counts ok | kiosk-a:-1.9 kiosk-b:-1.1 drive-thru:-1.9 Lane_04:-1.9 k5:-0.9 zz-last:-0.9 | states 
+t=71.97 sse=live malf=4 counts ok | kiosk-a:-0.2 kiosk-b:-0.8 drive-thru:-0.2 Lane_04:-0.2 k5:-0.2 zz-last:-0.2 | states 
+t=73.48 sse=live malf=4 counts ok | kiosk-a:-1.4 kiosk-b:-0.5 drive-thru:-6.4 Lane_04:-1.4 k5:-1.4 zz-last:-1.4 | states 
+t=74.99 sse=live malf=4 counts ok | kiosk-a:-0.7 kiosk-b:-0.2 drive-thru:-0.7 Lane_04:-0.7 k5:-0.7 zz-last:-0.7 | states 
+t=76.50 sse=live malf=4 counts ok | kiosk-a:-1.0 kiosk-b:-1.0 drive-thru:-2.0 Lane_04:-1.0 k5:-1.0 zz-last:-1.0 | states 
+t=78.01 sse=live malf=4 counts ok | kiosk-a:-5.2 kiosk-b:-0.6 drive-thru:-0.2 Lane_04:-5.2 k5:-1.2 zz-last:-1.2 | states Lane_04=buffering
+t=79.51 sse=live malf=4 counts ok | kiosk-a:-0.4 kiosk-b:-0.4 drive-thru:-0.4 Lane_04:-0.4 k5:-0.4 zz-last:-1.4 | states 
+-- reload at site 81.0 (planned 80)
+t=85.05 sse=live malf=4 counts ok | kiosk-a:-0.6 kiosk-b:-0.8 drive-thru:-0.6 Lane_04:-0.6 k5:-0.6 zz-last:-0.6 | states 
+t=86.57 sse=live malf=4 counts ok | kiosk-a:0.0 kiosk-b:-1.7 drive-thru:-1.0 Lane_04:0.0 k5:0.0 zz-last:0.0 | states 
+t=88.08 sse=live malf=4 counts ok | kiosk-a:-0.3 kiosk-b:-1.4 drive-thru:-3.3 Lane_04:-0.3 k5:-0.3 zz-last:-0.3 | states 
+t=89.59 sse=live malf=4 counts ok | kiosk-a:-0.6 kiosk-b:-1.1 drive-thru:-0.6 Lane_04:-1.6 k5:-0.6 zz-last:-0.6 | states 
+t=91.10 sse=live malf=4 counts ok | kiosk-a:-18.9 kiosk-b:-15.9 drive-thru:-18.9 Lane_04:-18.9 k5:-18.9 zz-last:-18.9 | states kiosk-a=ended,kiosk-b=ended,drive-thru=ended,Lane_04=ended,k5=ended,zz-last=ended
+t=92.62 sse=live malf=4 counts ok | kiosk-a:-64.6 kiosk-b:-54.0 drive-thru:-64.6 Lane_04:-64.6 k5:-64.6 zz-last:-64.6 | states kiosk-a=ended,kiosk-b=ended,drive-thru=ended,Lane_04=ended,k5=ended,zz-last=ended
+t=94.14 sse=live malf=4 counts ok | kiosk-a:-110.3 kiosk-b:-92.0 drive-thru:-110.3 Lane_04:-110.3 k5:-110.3 zz-last:-110.3 | states kiosk-a=ended,kiosk-b=ended,drive-thru=ended,Lane_04=ended,k5=ended,zz-last=ended
+final counts {"kiosk-a":7,"kiosk-b":8,"drive-thru":8,"Lane_04":7,"k5":6,"zz-last":8} truth final {"kiosk-a":7,"kiosk-b":8,"drive-thru":8,"Lane_04":7,"k5":6,"zz-last":8}
+offset (frames, + = ahead) per bay:
+  kiosk-a    {"n":55,"min":-110.26,"p50":-0.65,"p90":0.02,"max":0.4,"mean":-4.26} |off|<=1: 39/55 <=2: 50/55
+  kiosk-b    {"n":55,"min":-92.05,"p50":-0.78,"p90":-0.25,"max":0.09,"mean":-3.67} |off|<=1: 37/55 <=2: 52/55
+  drive-thru {"n":55,"min":-198.84,"p50":-0.94,"p90":-0.17,"max":0.05,"mean":-14.48} |off|<=1: 30/55 <=2: 39/55
+  Lane_04    {"n":49,"min":-423.17,"p50":-0.78,"p90":-0.07,"max":0.34,"mean":-21.47} |off|<=1: 28/49 <=2: 38/49
+  zz-last    {"n":55,"min":-110.26,"p50":-0.65,"p90":0.02,"max":0.4,"mean":-4.26} |off|<=1: 39/55 <=2: 48/55
+  k5         {"n":50,"min":-110.26,"p50":-0.66,"p90":-0.16,"max":0.05,"mean":-4.84} |off|<=1: 32/50 <=2: 42/50
+spread (frames@30): {"n":55,"min":0.2,"p50":1.2,"p90":59.6,"max":422,"mean":25.07} <=1: 27/55
+COUNTS ok 330 checks
+errors: 
+  console: Failed to load resource: the server responded with a status of 503 (Service Unavailable)

@@ -1,0 +1,15 @@
+---
+description: Wall page, grid, tiles, health states, feed, settle table and shell
+globs: wall/src/app/**,wall/src/components/**
+alwaysApply: false
+---
+
+Full spec: `.claude/skills/wall-ui-design/SKILL.md`. Read it before editing. The domain contract is `wall/src/lib/contracts.ts`; mock data is in `wall/src/lib/fixtures/`.
+
+Key points:
+- Two audiences. At 1920x1080 from 3 m: video and huge tabular-num counts dominate, and chrome shrinks. At 1366x768 up close: detail, a filterable feed, and a settle table that includes removed bays.
+- The grid maximises 16:9 tile area for any number of bays. Order is stable: manifest order, added bays appended.
+- Badges go in the tile header and footer, never over the video's top edge (the frame stamp).
+- Health = colour (`--ok`/`--warn`/`--bad`) + word + icon. Debounce about 1 s; no flicker; no layout shift on count changes.
+- Do not edit `BayVideo.tsx` or `DetectionOverlay.tsx` (owned by Claude Code agents). Use them as black boxes.
+- Screenshot at 1920x1080 and 1366x768 after each change.

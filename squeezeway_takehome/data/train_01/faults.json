@@ -1,0 +1,9 @@
+{
+ "disconnect_every": 25,
+ "unavailable_until": {
+  "bay5": 6
+ },
+ "throttle_bps": {},
+ "added": {},
+ "removed": {}
+}

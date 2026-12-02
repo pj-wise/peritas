@@ -1,0 +1,13 @@
+---
+description: Site clock, display delay, segment mapping, video sync
+globs: wall/src/lib/clock/**,wall/src/lib/video/**,wall/src/components/wall/BayVideo.tsx
+alwaysApply: false
+---
+
+Full spec: `.claude/skills/site-clock-video-sync/SKILL.md`. Owner: video-sync-engineer (Claude Code). Edit here only if PJ says so.
+
+- Site time is anchored on `/manifest` `server_time_ms` + RTT/2 + `performance.now()`. Never `Date.now()`.
+- One shared DELAY and one master loop. Tiles never compute their own time.
+- Map site time to file time via segments; outside them, the bay shows the gap state.
+- Drift: more than 0.5 s → seek; smaller → nudge playbackRate.
+- Handle 503 retry, slow-uplink "behind" state, restart, and added or removed bays.

@@ -1,0 +1,19 @@
+---
+description: Squeezeway take-home core rules; always on
+alwaysApply: true
+---
+
+Read `AGENTS.md` at the take-home root before any change. It is the source of truth and wins over anything else here.
+
+Non-negotiables:
+- Never edit `server.js` or `data/train_01/`.
+- No hardcoded bay ids, pour ids, times, counts, resolutions, fps or bay counts. Everything comes from `/manifest` and `/events`.
+- Keep the static-export settings in `wall/next.config.ts`.
+- shadcn here is on Base UI: use the `render` prop, never `asChild`.
+- Colours and controls only from `wall/src/app/globals.css` tokens and `wall/src/components/ui`. Anything new gets logged in `docs/DECISIONS.md`.
+- Never throw on bad input. Each bay tile has its own error boundary.
+- Each bay count element carries `data-bay="<id>" data-count="<n>"`.
+- Show the whole frame. Never cover the pink-edged frame-stamp strip at the top of each video.
+- Respect the module-ownership table in `AGENTS.md`. Request changes to other owners' files in `docs/DECISIONS.md`.
+- Every judgment call is logged as PROPOSED in `docs/DECISIONS.md`.
+- Verify in Chromium against the built export (`npm run build` + `server.js`).

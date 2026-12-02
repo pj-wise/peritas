@@ -1,0 +1,38 @@
+t=5.34 sse=live malf=0 counts ok | bay1:-1.3 bay2:-0.1 bay3:-0.3 bay4:-0.3 bay5:unavailable bay6:loading | states bay5=unavailable,bay6=loading
+t=6.56 sse=live malf=0 counts ok | bay1:-0.8 bay2:-0.5 bay3:-0.8 bay4:-0.8 bay5:loading bay6:-125.8 | states bay5=loading,bay6=behind(4.2s)
+t=7.77 sse=live malf=0 counts ok | bay1:-1.1 bay2:-0.8 bay3:-3.1 bay4:-1.1 bay5:-0.1 bay6:-125.1 | states bay6=behind(4.2s)
+t=8.98 sse=live malf=0 counts ok | bay1:-0.5 bay2:-1.1 bay3:-0.5 bay4:-1.5 bay5:-1.5 bay6:-125.5 | states bay6=behind(4.2s)
+t=10.20 sse=live malf=0 counts ok | bay1:-0.9 bay2:-1.4 bay3:-0.9 bay4:-0.9 bay5:-0.9 bay6:-125.9 | states bay6=behind(4.2s)
+t=11.41 sse=live malf=0 counts ok | bay1:-1.2 bay2:-0.7 bay3:-1.2 bay4:-1.2 bay5:-1.2 bay6:-125.2 | states bay6=behind(4.2s)
+t=12.62 sse=live malf=0 counts ok | bay1:-4.5 bay2:-0.9 bay3:-1.5 bay4:-1.5 bay5:-3.5 bay6:-130.5 | states bay5=buffering,bay6=behind(4.4s)
+t=13.83 sse=live malf=0 counts ok | bay1:-0.9 bay2:-0.2 bay3:-0.9 bay4:-0.9 bay5:-4.9 bay6:-147.9 | states bay6=behind(4.9s)
+t=15.04 sse=live malf=1 counts ok | bay1:-1.2 bay2:-0.5 bay3:-1.2 bay4:-1.2 bay5:-1.2 bay6:-13.2 | states bay6=buffering
+t=16.25 sse=live malf=1 counts ok | bay1:-6.5 bay2:-1.8 bay3:-1.5 bay4:-1.5 bay5:-0.5 bay6:-23.5 | states bay1=buffering,bay6=buffering
+t=17.46 sse=live malf=1 counts ok | bay1:-0.9 bay2:-0.1 bay3:-0.9 bay4:-0.9 bay5:-0.9 bay6:-46.9 | states bay6=buffering
+t=18.67 sse=live malf=1 counts ok | bay1:-0.2 bay2:-0.4 bay3:-0.2 bay4:-3.2 bay5:-0.2 bay6:-57.2 | states bay4=buffering,bay6=buffering
+t=19.89 sse=live malf=1 counts ok | bay1:-1.6 bay2:-1.7 bay3:-1.6 bay4:-3.6 bay5:-0.6 bay6:-73.6 | states bay6=behind(2.5s)
+t=21.10 sse=live malf=1 counts ok | bay1:-0.9 bay2:-1.0 bay3:gap bay4:-0.9 bay5:-0.9 bay6:-90.9 | states bay3=gap,bay6=behind(3.0s)
+t=22.31 sse=live malf=1 counts ok | bay1:-1.3 bay2:-1.2 bay3:gap bay4:-0.3 bay5:-8.3 bay6:-104.3 | states bay2=buffering,bay3=gap,bay5=buffering,bay6=behind(3.5s)
+t=23.52 sse=live malf=1 counts ok | bay1:-0.7 bay2:-0.5 bay3:gap bay4:-0.7 bay5:-0.7 bay6:-128.7 | states bay3=gap,bay6=behind(4.2s)
+t=24.73 sse=live malf=1 counts ok | bay1:-5.0 bay2:-0.9 bay3:gap bay4:-1.0 bay5:-1.0 bay6:-137.0 | states bay3=gap,bay6=behind(4.4s)
+shot tools/qa/shots/throttle-26s.png
+t=25.95 sse=live malf=1 counts ok | bay1:-0.4 bay2:-0.1 bay3:gap bay4:-0.4 bay5:-0.4 bay6:-153.4 | states bay3=gap,bay6=behind(5.1s)
+t=27.21 sse=live malf=1 counts ok | bay1:-3.3 bay2:-4.7 bay3:gap bay4:-8.3 bay5:-7.3 bay6:-154.3 | states bay3=gap,bay4=buffering,bay5=buffering,bay6=behind(5.2s)
+t=28.42 sse=live malf=1 counts ok | bay1:-0.6 bay2:0.0 bay3:gap bay4:-0.6 bay5:-0.6 bay6:-168.6 | states bay3=gap,bay6=behind(5.6s)
+t=29.63 sse=live malf=1 counts ok | bay1:-1.0 bay2:-0.3 bay3:-1.0 bay4:-4.0 bay5:-2.0 bay6:-24.0 | states bay5=buffering,bay6=buffering
+t=30.84 sse=live malf=1 counts ok | bay1:-0.2 bay2:-0.5 bay3:-0.2 bay4:-0.2 bay5:-0.2 bay6:-39.2 | states bay6=buffering
+t=32.05 sse=live malf=1 counts ok | bay1:-0.5 bay2:-0.7 bay3:-0.5 bay4:-1.5 bay5:-3.5 bay6:-46.5 | states bay5=buffering,bay6=buffering
+t=33.26 sse=live malf=2 counts ok | bay1:-0.8 bay2:-1.0 bay3:-0.8 bay4:-0.8 bay5:-0.8 bay6:-70.8 | states bay6=behind(2.4s)
+t=34.47 sse=live malf=2 counts ok | bay1:-0.1 bay2:-1.3 bay3:-0.1 bay4:-2.1 bay5:-2.1 bay6:-84.1 | states bay6=behind(2.7s)
+final counts {"bay1":2,"bay2":3,"bay3":3,"bay4":3,"bay5":2,"bay6":3} truth final {"bay1":7,"bay2":8,"bay3":8,"bay4":7,"bay5":6,"bay6":8}
+offset (frames, + = ahead) per bay:
+  bay1       {"n":25,"min":-6.53,"p50":-0.9,"p90":-0.23,"max":-0.15,"mean":-1.46} |off|<=1: 15/25 <=2: 21/25
+  bay2       {"n":25,"min":-4.73,"p50":-0.74,"p90":-0.1,"max":0.01,"mean":-0.89} |off|<=1: 18/25 <=2: 24/25
+  bay3       {"n":18,"min":-3.11,"p50":-0.86,"p90":-0.2,"max":-0.15,"mean":-0.96} |off|<=1: 12/18 <=2: 17/18
+  bay4       {"n":25,"min":-8.27,"p50":-1.05,"p90":-0.33,"max":-0.2,"mean":-1.58} |off|<=1: 12/25 <=2: 20/25
+  bay6       {"n":24,"min":-168.59,"p50":-104.27,"p90":-23.96,"max":-13.19,"mean":-96.75} |off|<=1: 0/24 <=2: 0/24
+  bay5       {"n":23,"min":-8.27,"p50":-0.94,"p90":-0.23,"max":-0.11,"mean":-1.88} |off|<=1: 12/23 <=2: 17/23
+spread (frames@30): {"n":25,"min":1.2,"p50":104,"p90":151,"max":168.6,"mean":92.34} <=1: 0/25
+COUNTS ok 150 checks
+errors: 
+  console: Failed to load resource: the server responded with a status of 503 (Service Unavailable)

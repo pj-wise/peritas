@@ -1,0 +1,73 @@
+t=4.97 sse=live malf=0 counts ok | n1:-1.1 n2:-2.2 n3:-0.1 n4:-0.1 n5:-0.1 n6:-0.1 | states 
+t=6.48 sse=live malf=0 counts ok | n1:-0.5 n2:-0.1 n3:-0.5 n4:-0.5 n5:-0.5 n6:-0.5 | states 
+t=7.99 sse=live malf=0 counts ok | n1:-0.8 n2:-0.9 n3:-0.8 n4:-0.8 n5:-0.8 n6:-0.8 | states 
+t=9.51 sse=live malf=1 counts ok | n1:-0.2 n2:-0.7 n3:-0.2 n4:-0.2 n5:-0.2 n6:-0.2 | states 
+t=11.02 sse=live malf=1 counts ok | n1:-0.5 n2:-0.4 n3:-0.5 n4:-0.5 n5:-0.5 n6:-0.5 | states 
+t=12.53 sse=live malf=2 counts ok | n1:-0.8 n2:-1.1 n3:-0.8 n4:-0.8 n5:-0.8 n6:-0.8 | states 
+t=14.04 sse=live malf=2 counts FAIL n2:1≠2 | n1:-0.1 n2:-0.9 n3:-0.1 n4:-0.1 n5:-0.1 n6:-0.1 | states 
+t=15.55 sse=live malf=4 counts FAIL n2:1≠2 | n1:-0.5 n2:-0.7 n3:-0.5 n4:-0.5 n5:-0.5 n6:-0.5 | states 
+t=17.06 sse=live malf=4 counts FAIL n2:1≠2 | n1:-0.7 n2:-1.4 n3:-0.7 n4:-0.7 n5:-0.7 n6:-0.7 | states 
+t=18.57 sse=live malf=5 counts FAIL n2:1≠2 | n1:-0.1 n2:-0.3 n3:-0.1 n4:-0.1 n5:-0.1 n6:-0.1 | states 
+t=20.08 sse=live malf=5 counts ok | n1:-0.4 n2:-1.0 n3:-0.4 n4:-0.4 n5:-0.4 n6:-0.4 | states 
+t=21.59 sse=live malf=6 counts FAIL n2:2≠3 | n1:-0.7 n2:-0.8 n3:gap n4:-0.7 n5:-0.7 n6:-0.7 | states n3=gap
+t=23.10 sse=live malf=6 counts FAIL n2:2≠3 | n1:-0.1 n2:-0.6 n3:gap n4:-0.1 n5:-0.1 n6:-0.1 | states n3=gap
+t=24.61 sse=live malf=7 counts FAIL n2:2≠3 | n1:-0.4 n2:-0.3 n3:gap n4:-0.4 n5:-0.4 n6:-0.4 | states n3=gap
+t=26.12 sse=live malf=7 counts FAIL n2:2≠3 | n1:-0.7 n2:-1.1 n3:gap n4:-0.7 n5:-0.7 n6:-0.7 | states n3=gap
+t=27.63 sse=live malf=8 counts FAIL n2:2≠3 | n1:-1.0 n2:-0.9 n3:gap n4:-1.0 n5:-1.0 n6:-0.0 | states n3=gap
+t=29.15 sse=live malf=8 counts FAIL n2:2≠3 | n1:-0.4 n2:-0.6 n3:-0.4 n4:-0.4 n5:-0.4 n6:-0.4 | states 
+t=30.65 sse=live malf=9 counts FAIL n2:2≠3 | n1:-0.6 n2:-1.4 n3:-0.6 n4:-0.6 n5:-0.6 n6:-0.6 | states 
+t=32.17 sse=live malf=9 counts FAIL n2:2≠3 | n1:-0.2 n2:-0.3 n3:-0.2 n4:-0.2 n5:-0.2 n6:-0.2 | states 
+t=33.68 sse=live malf=11 counts FAIL n2:2≠3 | n1:-0.4 n2:-1.0 n3:-0.4 n4:-0.4 n5:-0.4 n6:-0.4 | states 
+t=35.19 sse=live malf=11 counts FAIL n2:3≠4 | n1:-0.7 n2:-0.8 n3:-0.7 n4:-0.7 n5:-0.7 n6:-0.7 | states 
+t=36.70 sse=live malf=12 counts ok | n1:-1.0 n2:-1.5 n3:-1.0 n4:-1.0 n5:-1.0 n6:-1.0 | states 
+t=38.21 sse=live malf=12 counts FAIL n2:3≠4 | n1:-0.3 n2:-0.2 n3:-0.3 n4:-0.3 n5:-0.3 n6:-0.3 | states 
+t=39.72 sse=live malf=13 counts FAIL n2:3≠4 | n1:-0.5 n2:-0.9 n3:-0.5 n4:-0.5 n5:-0.5 n6:-0.5 | states 
+t=41.23 sse=live malf=13 counts FAIL n2:3≠4 | n1:-0.8 n2:-0.6 n3:-0.8 n4:-0.8 n5:-0.8 n6:-0.8 | states 
+t=42.73 sse=live malf=13 counts FAIL n2:3≠4 | n1:-1.0 n2:-1.3 n3:-1.0 n4:-1.0 n5:-1.0 n6:-0.0 | states 
+t=44.24 sse=live malf=13 counts FAIL n2:3≠4 | n1:-0.3 n2:-1.1 n3:-0.3 n4:-0.3 n5:-0.3 n6:-0.3 | states 
+-- reload at site 45.8 (planned 45)
+t=49.78 sse=live malf=16 counts FAIL n2:5≠6 | n1:-0.5 n2:-1.6 n3:-0.5 n4:-0.5 n5:-0.5 n6:0.5 | states 
+t=51.29 sse=live malf=16 counts FAIL n2:5≠6 | n1:0.2 n2:-0.3 n3:0.2 n4:0.2 n5:0.2 n6:0.2 | states 
+t=52.80 sse=live malf=17 counts FAIL n2:5≠6 | n1:-0.1 n2:-1.0 n3:-0.1 n4:-0.1 n5:-0.1 n6:-0.1 | states 
+t=54.31 sse=live malf=17 counts FAIL n2:5≠6 | n1:-0.4 n2:-0.8 n3:-0.4 n4:-0.4 n5:-0.4 n6:-0.4 | states 
+t=55.83 sse=live malf=18 counts FAIL n2:6≠7 | n1:0.2 n2:-0.7 n3:0.2 n4:0.2 n5:0.2 n6:0.2 | states 
+t=57.34 sse=live malf=18 counts FAIL n2:6≠7 | n1:-0.1 n2:-1.4 n3:-0.1 n4:-0.1 n5:-0.1 n6:-0.1 | states 
+t=58.85 sse=live malf=20 counts FAIL n2:6≠7 | n1:-0.4 n2:-1.2 n3:-0.4 n4:-0.4 n5:-0.4 n6:-0.4 | states 
+t=60.36 sse=live malf=20 counts FAIL n2:6≠7 | n1:0.3 n2:-0.9 n3:0.3 n4:0.3 n5:0.3 n6:0.3 | states 
+t=61.87 sse=live malf=20 counts FAIL n2:6≠7 | n1:0.0 n2:-0.7 n3:0.0 n4:0.0 n5:0.0 n6:0.0 | states 
+t=63.37 sse=live malf=20 counts FAIL n2:6≠7 | n1:-0.2 n2:-1.3 n3:-0.2 n4:-0.2 n5:-0.2 n6:-0.2 | states 
+t=64.88 sse=reconnecting malf=21 counts FAIL n2:5≠6 | n1:-0.4 n2:-1.0 n3:-0.4 n4:-0.4 n5:-0.4 n6:-0.4 | states 
+t=66.39 sse=live malf=21 counts FAIL n2:5≠6 | n1:0.3 n2:-0.8 n3:0.3 n4:0.3 n5:0.3 n6:0.3 | states 
+t=67.90 sse=live malf=22 counts FAIL n2:6≠7 | n1:0.1 n2:-0.5 n3:0.1 n4:0.1 n5:0.1 n6:0.1 | states 
+t=69.41 sse=live malf=22 counts FAIL n2:6≠7 | n1:-0.1 n2:-1.1 n3:-0.1 n4:-0.1 n5:-0.1 n6:-0.1 | states 
+t=70.91 sse=live malf=22 counts FAIL n2:6≠7 | n1:-0.4 n2:-0.9 n3:-0.4 n4:-0.4 n5:-0.4 n6:-0.4 | states 
+t=72.42 sse=live malf=22 counts FAIL n2:6≠7 | n1:0.3 n2:-0.6 n3:0.3 n4:0.3 n5:0.3 n6:0.3 | states 
+t=73.93 sse=live malf=23 counts FAIL n2:6≠7 | n1:0.0 n2:-1.3 n3:0.0 n4:0.0 n5:0.0 n6:0.0 | states 
+t=75.44 sse=live malf=23 counts FAIL n2:7≠8 | n1:-0.3 n2:-1.1 n3:-0.3 n4:-0.3 n5:-0.3 n6:-0.3 | states 
+t=76.95 sse=live malf=24 counts FAIL n2:7≠8 | n1:0.4 n2:-0.8 n3:0.4 n4:0.4 n5:0.4 n6:0.4 | states 
+t=78.46 sse=live malf=24 counts FAIL n2:7≠8 | n1:0.1 n2:-0.6 n3:0.1 n4:0.1 n5:0.1 n6:0.1 | states 
+t=79.97 sse=live malf=24 counts FAIL n2:7≠8 | n1:-0.2 n2:-1.3 n3:-0.2 n4:-0.2 n5:-0.2 n6:-0.2 | states 
+t=81.48 sse=live malf=24 counts FAIL n2:7≠8 | n1:-0.4 n2:-1.0 n3:-0.4 n4:-0.4 n5:-0.4 n6:-0.4 | states 
+t=82.99 sse=live malf=24 counts FAIL n2:8≠9 | n1:0.3 n2:-0.8 n3:0.3 n4:0.3 n5:0.3 n6:0.3 | states 
+t=84.50 sse=reconnecting malf=24 counts FAIL n2:8≠9 | n1:0.0 n2:-0.5 n3:0.0 n4:0.0 n5:0.0 n6:0.0 | states 
+t=86.01 sse=live malf=24 counts FAIL n2:8≠9 | n1:-0.3 n2:-1.2 n3:-0.3 n4:-0.3 n5:-0.3 n6:-0.3 | states 
+t=87.52 sse=live malf=24 counts FAIL n2:8≠9 | n1:0.3 n2:-1.0 n3:0.3 n4:0.3 n5:0.3 n6:0.3 | states 
+t=89.03 sse=live malf=24 counts FAIL n2:8≠9 | n1:0.1 n2:-0.7 n3:0.1 n4:0.1 n5:0.1 n6:0.1 | states 
+t=90.54 sse=live malf=24 counts FAIL n2:8≠9 | n1:-0.1 n2:-1.4 n3:-0.1 n4:-0.1 n5:-0.1 n6:-0.1 | states 
+-- reload at site 92.1 (planned 92)
+t=96.11 sse=live malf=24 counts FAIL n2:8≠9 | n1:ended n2:ended n3:ended n4:ended n5:ended n6:ended | states n1=ended,n2=ended,n3=ended,n4=ended,n5=ended,n6=ended
+t=97.62 sse=live malf=24 counts FAIL n2:8≠9 | n1:ended n2:ended n3:ended n4:ended n5:ended n6:ended | states n1=ended,n2=ended,n3=ended,n4=ended,n5=ended,n6=ended
+t=99.13 sse=live malf=24 counts FAIL n2:8≠9 | n1:ended n2:ended n3:ended n4:ended n5:ended n6:ended | states n1=ended,n2=ended,n3=ended,n4=ended,n5=ended,n6=ended
+t=100.63 sse=live malf=24 counts FAIL n2:8≠9 | n1:ended n2:ended n3:ended n4:ended n5:ended n6:ended | states n1=ended,n2=ended,n3=ended,n4=ended,n5=ended,n6=ended
+t=102.14 sse=live malf=24 counts FAIL n2:8≠9 | n1:ended n2:ended n3:ended n4:ended n5:ended n6:ended | states n1=ended,n2=ended,n3=ended,n4=ended,n5=ended,n6=ended
+final counts {"n1":6,"n2":8,"n3":8,"n4":7,"n5":5,"n6":8,"nowhere":1} truth final {"n1":6,"n2":9,"n3":8,"n4":7,"n5":5,"n6":8,"n9":0,"nowhere":1}
+offset (frames, + = ahead) per bay:
+  n1         {"n":55,"min":-1.09,"p50":-0.29,"p90":0.27,"max":0.43,"mean":-0.3} |off|<=1: 52/55 <=2: 55/55
+  n2         {"n":55,"min":-2.24,"p50":-0.87,"p90":-0.34,"max":-0.1,"mean":-0.91} |off|<=1: 31/55 <=2: 54/55
+  n3         {"n":50,"min":-1.01,"p50":-0.21,"p90":0.29,"max":0.43,"mean":-0.25} |off|<=1: 49/50 <=2: 50/50
+  n4         {"n":55,"min":-1.03,"p50":-0.29,"p90":0.27,"max":0.43,"mean":-0.28} |off|<=1: 53/55 <=2: 55/55
+  n5         {"n":55,"min":-1.03,"p50":-0.29,"p90":0.27,"max":0.43,"mean":-0.28} |off|<=1: 53/55 <=2: 55/55
+  n6         {"n":55,"min":-0.99,"p50":-0.2,"p90":0.29,"max":0.51,"mean":-0.22} |off|<=1: 55/55 <=2: 55/55
+spread excl. behind (frames@30): {"n":55,"min":0,"p50":0.8,"p90":1.6,"max":2.6,"mean":0.88} <=1: 39/55
+COUNTS FAIL 52/360
+errors: none

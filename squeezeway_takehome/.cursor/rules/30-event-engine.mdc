@@ -1,0 +1,13 @@
+---
+description: SSE client, validation, cup counting, feed, store
+globs: wall/src/lib/events/**,wall/src/lib/store/**
+alwaysApply: false
+---
+
+Full spec: `.claude/skills/event-stream-counting/SKILL.md`. Owner: stream-engineer (Claude Code). Edit here only if PJ says so.
+
+- First connect `/events?since=-1`. A connection without `since` has no backlog, so a reload would zero the counts.
+- Dedupe by seq. On CLOSED, reconnect with `?since=<lastSeq>` and backoff.
+- Cup = primary-model pour whose latest verdict **by `decided_at`** (tie → higher seq) is not `void`. Verdicts may precede their pour.
+- Malformed records are dropped and counted, never thrown.
+- Detections go to ring buffers, never React state.

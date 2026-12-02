@@ -1,0 +1,44 @@
+t=6.33 sse=live malf=0 counts ok | cam-a:0.1 cam-b:-0.2 cam-c:0.1 cam-d:0.1 cam-e:0.1 cam-f:0.1 cam-g:0.1 cam-h:-0.2 cam-i:0.1 | states 
+t=7.56 sse=live malf=0 counts ok | cam-a:0.3 cam-b:0.1 cam-c:0.3 cam-d:0.3 cam-e:0.3 cam-f:0.3 cam-g:0.3 cam-h:-0.9 cam-i:0.3 | states 
+t=8.78 sse=live malf=0 counts ok | cam-a:-0.4 cam-b:-0.5 cam-c:-0.4 cam-d:-0.4 cam-e:-0.4 cam-f:-0.4 cam-g:-0.4 cam-h:-1.5 cam-i:-0.4 | states 
+t=10.00 sse=live malf=0 counts ok | cam-a:-0.0 cam-b:-0.0 cam-c:-0.0 cam-d:-0.0 cam-e:-0.0 cam-f:-0.0 cam-g:-0.0 cam-h:-1.0 cam-i:-0.0 | states 
+t=11.22 sse=live malf=0 counts ok | cam-a:0.3 cam-b:0.4 cam-c:0.3 cam-d:0.3 cam-e:0.3 cam-f:0.3 cam-g:0.3 cam-h:-0.6 cam-i:0.3 | states 
+t=12.44 sse=live malf=0 counts ok | cam-a:-0.3 cam-b:-0.1 cam-c:-0.3 cam-d:-0.3 cam-e:-0.3 cam-f:-0.3 cam-g:-0.3 cam-h:-1.1 cam-i:-0.3 | states 
+t=13.67 sse=live malf=0 counts ok | cam-a:-0.1 cam-b:-0.7 cam-c:-0.1 cam-d:-0.1 cam-e:-0.1 cam-f:-0.1 cam-g:-0.1 cam-h:-0.7 cam-i:-0.1 | states 
+t=14.89 sse=live malf=0 counts ok | cam-a:-0.6 cam-b:-1.2 cam-c:0.4 cam-d:0.4 cam-e:0.4 cam-f:0.4 cam-g:0.4 cam-h:-0.2 cam-i:0.4 | states 
+t=16.11 sse=live malf=1 counts ok | cam-a:-0.3 cam-b:-0.8 cam-c:-0.3 cam-d:-0.3 cam-e:-0.3 cam-f:-0.3 cam-g:-0.3 cam-h:-0.8 cam-i:-0.3 | states 
+t=17.33 sse=live malf=1 counts ok | cam-a:-0.0 cam-b:-0.3 cam-c:-0.0 cam-d:-0.0 cam-e:-0.0 cam-f:-0.0 cam-g:-0.0 cam-h:-0.3 cam-i:-0.0 | states 
+t=18.55 sse=live malf=1 counts ok | cam-a:-0.5 cam-b:-0.8 cam-c:-0.5 cam-d:-0.5 cam-e:-0.5 cam-f:0.5 cam-g:0.5 cam-h:-0.8 cam-i:0.5 | states 
+t=19.77 sse=live malf=1 counts ok | cam-a:-0.1 cam-b:-0.3 cam-c:-0.1 cam-d:-0.1 cam-e:-0.1 cam-f:-0.1 cam-g:-0.1 cam-h:-1.3 cam-i:-0.1 | states 
+t=20.99 sse=live malf=1 counts ok | cam-a:0.3 cam-b:0.2 cam-c:0.3 cam-d:0.3 cam-e:0.3 cam-f:0.3 cam-g:0.3 cam-h:-0.8 cam-i:0.3 | states 
+t=22.21 sse=live malf=1 counts ok | cam-a:-0.4 cam-b:-0.3 cam-c:gap cam-d:-0.4 cam-e:-0.4 cam-f:-0.4 cam-g:-0.4 cam-h:-1.3 cam-i:gap | states cam-c=gap,cam-i=gap
+t=23.44 sse=live malf=1 counts ok | cam-a:-0.1 cam-b:0.1 cam-c:gap cam-d:-0.1 cam-e:-0.1 cam-f:-0.1 cam-g:-0.1 cam-h:-0.9 cam-i:gap | states cam-c=gap,cam-i=gap
+t=24.66 sse=live malf=1 counts ok | cam-a:0.3 cam-b:-0.4 cam-c:gap cam-d:0.3 cam-e:0.3 cam-f:0.3 cam-g:0.3 cam-h:-0.4 cam-i:gap | states cam-c=gap,cam-i=gap
+t=25.88 sse=live malf=1 counts ok | cam-a:-0.4 cam-b:-1.0 cam-c:gap cam-d:-0.4 cam-e:-0.4 cam-f:-0.4 cam-g:-0.4 cam-h:-1.0 cam-i:gap | states cam-c=gap,cam-i=gap
+t=27.10 sse=live malf=1 counts ok | cam-a:0.0 cam-b:-0.5 cam-c:gap cam-d:0.0 cam-e:0.0 cam-f:0.0 cam-g:0.0 cam-h:-0.5 cam-i:gap | states cam-c=gap,cam-i=gap
+t=28.32 sse=live malf=1 counts ok | cam-a:-0.5 cam-b:-0.9 cam-c:gap cam-d:-0.5 cam-e:-0.5 cam-f:-0.5 cam-g:-0.5 cam-h:0.1 cam-i:gap | states cam-c=gap,cam-i=gap
+t=29.54 sse=live malf=1 counts ok | cam-a:-0.1 cam-b:-1.4 cam-c:-0.1 cam-d:-0.1 cam-e:-0.1 cam-f:-0.1 cam-g:-0.1 cam-h:-0.4 cam-i:-0.1 | states 
+t=30.75 sse=live malf=1 counts ok | cam-a:-0.5 cam-b:-0.8 cam-c:-0.5 cam-d:0.5 cam-e:0.5 cam-f:0.5 cam-g:0.5 cam-h:-0.8 cam-i:0.5 | states 
+t=31.97 sse=live malf=1 counts ok | cam-a:-0.2 cam-b:-1.3 cam-c:-0.2 cam-d:-0.2 cam-e:-0.2 cam-f:-0.2 cam-g:-0.2 cam-h:-1.3 cam-i:-0.2 | states 
+t=33.19 sse=live malf=2 counts ok | cam-a:0.3 cam-b:-0.7 cam-c:0.3 cam-d:0.3 cam-e:0.3 cam-f:0.3 cam-g:0.3 cam-h:-0.7 cam-i:0.3 | states 
+t=34.41 sse=live malf=2 counts ok | cam-a:-0.3 cam-b:-1.3 cam-c:-0.3 cam-d:-0.3 cam-e:-0.3 cam-f:-0.3 cam-g:-0.3 cam-h:-1.3 cam-i:-0.3 | states 
+t=35.63 sse=live malf=2 counts ok | cam-a:0.1 cam-b:-0.8 cam-c:0.1 cam-d:0.1 cam-e:0.1 cam-f:0.1 cam-g:0.1 cam-h:-0.8 cam-i:0.1 | states 
+t=36.85 sse=live malf=2 counts ok | cam-a:-0.4 cam-b:-1.1 cam-c:-0.4 cam-d:-0.4 cam-e:-0.4 cam-f:-0.4 cam-g:-0.4 cam-h:-1.1 cam-i:-0.4 | states 
+t=38.07 sse=live malf=2 counts ok | cam-a:-0.1 cam-b:-0.7 cam-c:-0.1 cam-d:-0.1 cam-e:-0.1 cam-f:-0.1 cam-g:-0.1 cam-h:-0.7 cam-i:-0.1 | states 
+t=39.29 sse=live malf=2 counts ok | cam-a:-0.6 cam-b:-1.1 cam-c:-0.6 cam-d:-0.6 cam-e:-0.6 cam-f:0.4 cam-g:0.4 cam-h:-0.1 cam-i:0.4 | states 
+t=40.50 sse=live malf=2 counts ok | cam-a:-0.1 cam-b:-0.6 cam-c:-0.1 cam-d:-0.1 cam-e:-0.1 cam-f:-0.1 cam-g:-0.1 cam-h:-0.6 cam-i:-0.1 | states 
+t=41.72 sse=live malf=2 counts ok | cam-a:-0.6 cam-b:-1.0 cam-c:0.4 cam-d:-0.6 cam-e:0.4 cam-f:0.4 cam-g:0.4 cam-h:-0.0 cam-i:0.4 | states 
+final counts {"cam-a":0,"cam-b":0,"cam-c":0,"cam-d":0,"cam-e":0,"cam-f":0,"cam-g":0,"cam-h":0,"cam-i":0,"bay3":4,"bay4":3,"bay6":4,"bay1":3,"bay5":3,"bay2":4} truth final null
+offset (frames, + = ahead) per bay:
+  cam-a      {"n":30,"min":-0.62,"p50":-0.14,"p90":0.31,"max":0.34,"mean":-0.16} |off|<=1: 30/30 <=2: 30/30
+  cam-b      {"n":30,"min":-1.43,"p50":-0.71,"p90":0.09,"max":0.45,"mean":-0.6} |off|<=1: 23/30 <=2: 30/30
+  cam-c      {"n":24,"min":-0.56,"p50":-0.07,"p90":0.34,"max":0.41,"mean":-0.08} |off|<=1: 24/24 <=2: 24/24
+  cam-d      {"n":30,"min":-0.62,"p50":-0.11,"p90":0.34,"max":0.46,"mean":-0.1} |off|<=1: 30/30 <=2: 30/30
+  cam-e      {"n":30,"min":-0.56,"p50":-0.07,"p90":0.38,"max":0.46,"mean":-0.06} |off|<=1: 30/30 <=2: 30/30
+  cam-f      {"n":30,"min":-0.53,"p50":-0.03,"p90":0.44,"max":0.48,"mean":0} |off|<=1: 30/30 <=2: 30/30
+  cam-g      {"n":30,"min":-0.53,"p50":-0.03,"p90":0.44,"max":0.48,"mean":0} |off|<=1: 30/30 <=2: 30/30
+  cam-h      {"n":30,"min":-1.49,"p50":-0.77,"p90":-0.13,"max":0.05,"mean":-0.74} |off|<=1: 22/30 <=2: 30/30
+  cam-i      {"n":24,"min":-0.39,"p50":-0.01,"p90":0.44,"max":0.48,"mean":0.05} |off|<=1: 24/24 <=2: 24/24
+spread excl. behind (frames@30): {"n":30,"min":0.4,"p50":1.2,"p90":1.6,"max":1.8,"mean":1.13} <=1: 11/30
+COUNTS ok 0 checks
+errors: none

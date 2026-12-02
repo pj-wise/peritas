@@ -1,0 +1,786 @@
+{
+ "recording": "renamed",
+ "primaryModel": "v1",
+ "primaryFrom": "manifest.defaults",
+ "rules": [
+  "cup <=> pour.model is primary AND effective verdict != void",
+  "effective verdict = greatest decided_at, ties -> higher seq",
+  "duplicate pour ids counted once",
+  "relabel keeps the cup, changes its size",
+  "malformed pour/verdict records dropped"
+ ],
+ "final": {
+  "kiosk-a": 7,
+  "kiosk-b": 8,
+  "drive-thru": 8,
+  "Lane_04": 7,
+  "k5": 6,
+  "zz-last": 8
+ },
+ "total": 44,
+ "bays": {
+  "kiosk-a": {
+   "count": 7,
+   "counted": [
+    "p-kiosk-a-001",
+    "p-kiosk-a-002",
+    "p-kiosk-a-003",
+    "p-kiosk-a-005",
+    "p-kiosk-a-006",
+    "p-kiosk-a-007",
+    "p-kiosk-a-008"
+   ],
+   "voided": [
+    "p-kiosk-a-000",
+    "p-kiosk-a-004"
+   ],
+   "relabeled": [
+    "p-kiosk-a-002",
+    "p-kiosk-a-003"
+   ],
+   "pending": [
+    "p-kiosk-a-005",
+    "p-kiosk-a-006",
+    "p-kiosk-a-007",
+    "p-kiosk-a-008"
+   ],
+   "shadow": [],
+   "bySize": {
+    "S": 2,
+    "M": 3,
+    "L": 2
+   }
+  },
+  "kiosk-b": {
+   "count": 8,
+   "counted": [
+    "p-kiosk-b-000",
+    "p-kiosk-b-001",
+    "p-kiosk-b-002",
+    "p-kiosk-b-004",
+    "p-kiosk-b-005",
+    "p-kiosk-b-006",
+    "p-kiosk-b-007",
+    "p-kiosk-b-008"
+   ],
+   "voided": [
+    "p-kiosk-b-003"
+   ],
+   "relabeled": [
+    "p-kiosk-b-004"
+   ],
+   "pending": [
+    "p-kiosk-b-005",
+    "p-kiosk-b-006",
+    "p-kiosk-b-007",
+    "p-kiosk-b-008"
+   ],
+   "shadow": [],
+   "bySize": {
+    "S": 2,
+    "M": 3,
+    "L": 3
+   }
+  },
+  "drive-thru": {
+   "count": 8,
+   "counted": [
+    "p-drive-thru-000",
+    "p-drive-thru-001",
+    "p-drive-thru-002",
+    "p-drive-thru-003",
+    "p-drive-thru-006",
+    "p-drive-thru-007",
+    "p-drive-thru-008",
+    "p-drive-thru-009"
+   ],
+   "voided": [
+    "p-drive-thru-004",
+    "p-drive-thru-005"
+   ],
+   "relabeled": [],
+   "pending": [
+    "p-drive-thru-000",
+    "p-drive-thru-006",
+    "p-drive-thru-007",
+    "p-drive-thru-008",
+    "p-drive-thru-009"
+   ],
+   "shadow": [],
+   "bySize": {
+    "S": 2,
+    "M": 3,
+    "L": 3
+   }
+  },
+  "Lane_04": {
+   "count": 7,
+   "counted": [
+    "p-Lane_04-000",
+    "p-Lane_04-002",
+    "p-Lane_04-003",
+    "p-Lane_04-005",
+    "p-Lane_04-006",
+    "p-Lane_04-007",
+    "p-Lane_04-008"
+   ],
+   "voided": [
+    "p-Lane_04-001",
+    "p-Lane_04-004"
+   ],
+   "relabeled": [],
+   "pending": [
+    "p-Lane_04-000",
+    "p-Lane_04-005",
+    "p-Lane_04-006",
+    "p-Lane_04-007",
+    "p-Lane_04-008"
+   ],
+   "shadow": [],
+   "bySize": {
+    "S": 2,
+    "M": 2,
+    "L": 3
+   }
+  },
+  "k5": {
+   "count": 6,
+   "counted": [
+    "p-k5-001",
+    "p-k5-002",
+    "p-k5-005",
+    "p-k5-006",
+    "p-k5-007",
+    "p-k5-008"
+   ],
+   "voided": [
+    "p-k5-000",
+    "p-k5-003",
+    "p-k5-004"
+   ],
+   "relabeled": [
+    "p-k5-002"
+   ],
+   "pending": [
+    "p-k5-005",
+    "p-k5-006",
+    "p-k5-007",
+    "p-k5-008"
+   ],
+   "shadow": [],
+   "bySize": {
+    "S": 3,
+    "M": 3,
+    "L": 0
+   }
+  },
+  "zz-last": {
+   "count": 8,
+   "counted": [
+    "p-zz-last-000",
+    "p-zz-last-001",
+    "p-zz-last-002",
+    "p-zz-last-004",
+    "p-zz-last-005",
+    "p-zz-last-006",
+    "p-zz-last-007",
+    "p-zz-last-008"
+   ],
+   "voided": [
+    "p-zz-last-003"
+   ],
+   "relabeled": [],
+   "pending": [
+    "p-zz-last-001",
+    "p-zz-last-004",
+    "p-zz-last-005",
+    "p-zz-last-006",
+    "p-zz-last-007",
+    "p-zz-last-008"
+   ],
+   "shadow": [
+    "p-zz-last-v2-000",
+    "p-zz-last-v2-001",
+    "p-zz-last-v2-002",
+    "p-zz-last-v2-003",
+    "p-zz-last-v2-004",
+    "p-zz-last-v2-005",
+    "p-zz-last-v2-006",
+    "p-zz-last-v2-007",
+    "p-zz-last-v2-008"
+   ],
+   "bySize": {
+    "S": 3,
+    "M": 3,
+    "L": 2
+   }
+  }
+ },
+ "timeline": [
+  {
+   "arr": 7.831,
+   "seq": 743,
+   "bay": "drive-thru",
+   "count": 1,
+   "from": 0,
+   "cause": "pour p-drive-thru-000"
+  },
+  {
+   "arr": 8.748,
+   "seq": 842,
+   "bay": "Lane_04",
+   "count": 1,
+   "from": 0,
+   "cause": "pour p-Lane_04-000"
+  },
+  {
+   "arr": 9.392,
+   "seq": 915,
+   "bay": "zz-last",
+   "count": 1,
+   "from": 0,
+   "cause": "pour p-zz-last-000"
+  },
+  {
+   "arr": 10.09,
+   "seq": 981,
+   "bay": "kiosk-a",
+   "count": 1,
+   "from": 0,
+   "cause": "pour p-kiosk-a-000"
+  },
+  {
+   "arr": 10.427,
+   "seq": 1017,
+   "bay": "k5",
+   "count": 1,
+   "from": 0,
+   "cause": "pour p-k5-000"
+  },
+  {
+   "arr": 12.394,
+   "seq": 1223,
+   "bay": "kiosk-b",
+   "count": 1,
+   "from": 0,
+   "cause": "pour p-kiosk-b-000"
+  },
+  {
+   "arr": 17.288,
+   "seq": 1726,
+   "bay": "drive-thru",
+   "count": 2,
+   "from": 1,
+   "cause": "pour p-drive-thru-001"
+  },
+  {
+   "arr": 17.532,
+   "seq": 1750,
+   "bay": "Lane_04",
+   "count": 2,
+   "from": 1,
+   "cause": "pour p-Lane_04-001"
+  },
+  {
+   "arr": 18.038,
+   "seq": 1802,
+   "bay": "zz-last",
+   "count": 2,
+   "from": 1,
+   "cause": "pour p-zz-last-001"
+  },
+  {
+   "arr": 19.478,
+   "seq": 1956,
+   "bay": "kiosk-a",
+   "count": 2,
+   "from": 1,
+   "cause": "pour p-kiosk-a-001"
+  },
+  {
+   "arr": 19.873,
+   "seq": 1997,
+   "bay": "kiosk-b",
+   "count": 2,
+   "from": 1,
+   "cause": "pour p-kiosk-b-001"
+  },
+  {
+   "arr": 20.217,
+   "seq": 2031,
+   "bay": "k5",
+   "count": 2,
+   "from": 1,
+   "cause": "pour p-k5-001"
+  },
+  {
+   "arr": 23.37,
+   "seq": 2307,
+   "bay": "kiosk-a",
+   "count": 1,
+   "from": 2,
+   "cause": "verdict p-kiosk-a-000 void"
+  },
+  {
+   "arr": 26.281,
+   "seq": 2565,
+   "bay": "Lane_04",
+   "count": 3,
+   "from": 2,
+   "cause": "pour p-Lane_04-002"
+  },
+  {
+   "arr": 27.543,
+   "seq": 2674,
+   "bay": "drive-thru",
+   "count": 3,
+   "from": 2,
+   "cause": "pour p-drive-thru-002"
+  },
+  {
+   "arr": 28.245,
+   "seq": 2739,
+   "bay": "kiosk-a",
+   "count": 2,
+   "from": 1,
+   "cause": "pour p-kiosk-a-002"
+  },
+  {
+   "arr": 28.884,
+   "seq": 2807,
+   "bay": "zz-last",
+   "count": 3,
+   "from": 2,
+   "cause": "pour p-zz-last-002"
+  },
+  {
+   "arr": 29.386,
+   "seq": 2857,
+   "bay": "k5",
+   "count": 3,
+   "from": 2,
+   "cause": "pour p-k5-002"
+  },
+  {
+   "arr": 29.501,
+   "seq": 2873,
+   "bay": "kiosk-b",
+   "count": 3,
+   "from": 2,
+   "cause": "pour p-kiosk-b-002"
+  },
+  {
+   "arr": 35.52,
+   "seq": 3491,
+   "bay": "k5",
+   "count": 2,
+   "from": 3,
+   "cause": "verdict p-k5-000 void"
+  },
+  {
+   "arr": 36.28,
+   "seq": 3570,
+   "bay": "drive-thru",
+   "count": 4,
+   "from": 3,
+   "cause": "pour p-drive-thru-003"
+  },
+  {
+   "arr": 36.622,
+   "seq": 3604,
+   "bay": "kiosk-b",
+   "count": 4,
+   "from": 3,
+   "cause": "pour p-kiosk-b-003"
+  },
+  {
+   "arr": 37.634,
+   "seq": 3695,
+   "bay": "Lane_04",
+   "count": 4,
+   "from": 3,
+   "cause": "pour p-Lane_04-003"
+  },
+  {
+   "arr": 38.308,
+   "seq": 3760,
+   "bay": "k5",
+   "count": 3,
+   "from": 2,
+   "cause": "pour p-k5-003"
+  },
+  {
+   "arr": 38.575,
+   "seq": 3780,
+   "bay": "zz-last",
+   "count": 4,
+   "from": 3,
+   "cause": "pour p-zz-last-003"
+  },
+  {
+   "arr": 39.565,
+   "seq": 3876,
+   "bay": "kiosk-a",
+   "count": 3,
+   "from": 2,
+   "cause": "pour p-kiosk-a-003"
+  },
+  {
+   "arr": 41.043,
+   "seq": 4066,
+   "bay": "Lane_04",
+   "count": 3,
+   "from": 4,
+   "cause": "verdict p-Lane_04-001 void"
+  },
+  {
+   "arr": 45.467,
+   "seq": 4525,
+   "bay": "Lane_04",
+   "count": 4,
+   "from": 3,
+   "cause": "pour p-Lane_04-004"
+  },
+  {
+   "arr": 46.969,
+   "seq": 4682,
+   "bay": "kiosk-b",
+   "count": 5,
+   "from": 4,
+   "cause": "pour p-kiosk-b-004"
+  },
+  {
+   "arr": 47.358,
+   "seq": 4724,
+   "bay": "drive-thru",
+   "count": 5,
+   "from": 4,
+   "cause": "pour p-drive-thru-004"
+  },
+  {
+   "arr": 47.598,
+   "seq": 4750,
+   "bay": "zz-last",
+   "count": 5,
+   "from": 4,
+   "cause": "pour p-zz-last-004"
+  },
+  {
+   "arr": 47.926,
+   "seq": 4785,
+   "bay": "k5",
+   "count": 4,
+   "from": 3,
+   "cause": "pour p-k5-004"
+  },
+  {
+   "arr": 49.369,
+   "seq": 4936,
+   "bay": "kiosk-a",
+   "count": 4,
+   "from": 3,
+   "cause": "pour p-kiosk-a-004"
+  },
+  {
+   "arr": 53.535,
+   "seq": 5366,
+   "bay": "zz-last",
+   "count": 4,
+   "from": 5,
+   "cause": "verdict p-zz-last-003 void"
+  },
+  {
+   "arr": 54.397,
+   "seq": 5456,
+   "bay": "drive-thru",
+   "count": 6,
+   "from": 5,
+   "cause": "pour p-drive-thru-005"
+  },
+  {
+   "arr": 55.275,
+   "seq": 5549,
+   "bay": "kiosk-b",
+   "count": 6,
+   "from": 5,
+   "cause": "pour p-kiosk-b-005"
+  },
+  {
+   "arr": 56.116,
+   "seq": 5634,
+   "bay": "zz-last",
+   "count": 5,
+   "from": 4,
+   "cause": "pour p-zz-last-005"
+  },
+  {
+   "arr": 56.448,
+   "seq": 5670,
+   "bay": "Lane_04",
+   "count": 5,
+   "from": 4,
+   "cause": "pour p-Lane_04-005"
+  },
+  {
+   "arr": 57.281,
+   "seq": 5759,
+   "bay": "kiosk-a",
+   "count": 5,
+   "from": 4,
+   "cause": "pour p-kiosk-a-005"
+  },
+  {
+   "arr": 57.31,
+   "seq": 5763,
+   "bay": "k5",
+   "count": 5,
+   "from": 4,
+   "cause": "pour p-k5-005"
+  },
+  {
+   "arr": 58.077,
+   "seq": 5842,
+   "bay": "k5",
+   "count": 4,
+   "from": 5,
+   "cause": "verdict p-k5-003 void"
+  },
+  {
+   "arr": 61.893,
+   "seq": 6239,
+   "bay": "Lane_04",
+   "count": 4,
+   "from": 5,
+   "cause": "verdict p-Lane_04-004 void"
+  },
+  {
+   "arr": 62.329,
+   "seq": 6282,
+   "bay": "drive-thru",
+   "count": 5,
+   "from": 6,
+   "cause": "verdict p-drive-thru-004 void"
+  },
+  {
+   "arr": 62.899,
+   "seq": 6338,
+   "bay": "drive-thru",
+   "count": 6,
+   "from": 5,
+   "cause": "pour p-drive-thru-006"
+  },
+  {
+   "arr": 63.681,
+   "seq": 6424,
+   "bay": "kiosk-b",
+   "count": 5,
+   "from": 6,
+   "cause": "verdict p-kiosk-b-003 void"
+  },
+  {
+   "arr": 63.912,
+   "seq": 6441,
+   "bay": "zz-last",
+   "count": 6,
+   "from": 5,
+   "cause": "pour p-zz-last-006"
+  },
+  {
+   "arr": 65.434,
+   "seq": 6601,
+   "bay": "drive-thru",
+   "count": 5,
+   "from": 6,
+   "cause": "verdict p-drive-thru-005 void"
+  },
+  {
+   "arr": 65.434,
+   "seq": 6602,
+   "bay": "k5",
+   "count": 5,
+   "from": 4,
+   "cause": "pour p-k5-006"
+  },
+  {
+   "arr": 65.628,
+   "seq": 6628,
+   "bay": "Lane_04",
+   "count": 5,
+   "from": 4,
+   "cause": "pour p-Lane_04-006"
+  },
+  {
+   "arr": 67.007,
+   "seq": 6767,
+   "bay": "kiosk-b",
+   "count": 6,
+   "from": 5,
+   "cause": "pour p-kiosk-b-006"
+  },
+  {
+   "arr": 67.967,
+   "seq": 6868,
+   "bay": "kiosk-a",
+   "count": 6,
+   "from": 5,
+   "cause": "pour p-kiosk-a-006"
+  },
+  {
+   "arr": 70.11,
+   "seq": 7088,
+   "bay": "k5",
+   "count": 4,
+   "from": 5,
+   "cause": "verdict p-k5-004 void"
+  },
+  {
+   "arr": 71.11,
+   "seq": 7190,
+   "bay": "drive-thru",
+   "count": 6,
+   "from": 5,
+   "cause": "pour p-drive-thru-007"
+  },
+  {
+   "arr": 72.333,
+   "seq": 7320,
+   "bay": "kiosk-a",
+   "count": 5,
+   "from": 6,
+   "cause": "verdict p-kiosk-a-004 void"
+  },
+  {
+   "arr": 73.195,
+   "seq": 7407,
+   "bay": "zz-last",
+   "count": 7,
+   "from": 6,
+   "cause": "pour p-zz-last-007"
+  },
+  {
+   "arr": 74.647,
+   "seq": 7563,
+   "bay": "kiosk-b",
+   "count": 7,
+   "from": 6,
+   "cause": "pour p-kiosk-b-007"
+  },
+  {
+   "arr": 75.332,
+   "seq": 7633,
+   "bay": "k5",
+   "count": 5,
+   "from": 4,
+   "cause": "pour p-k5-007"
+  },
+  {
+   "arr": 75.829,
+   "seq": 7684,
+   "bay": "Lane_04",
+   "count": 6,
+   "from": 5,
+   "cause": "pour p-Lane_04-007"
+  },
+  {
+   "arr": 76.2,
+   "seq": 7721,
+   "bay": "kiosk-a",
+   "count": 6,
+   "from": 5,
+   "cause": "pour p-kiosk-a-007"
+  },
+  {
+   "arr": 79.557,
+   "seq": 8069,
+   "bay": "drive-thru",
+   "count": 7,
+   "from": 6,
+   "cause": "pour p-drive-thru-008"
+  },
+  {
+   "arr": 81.512,
+   "seq": 8269,
+   "bay": "zz-last",
+   "count": 8,
+   "from": 7,
+   "cause": "pour p-zz-last-008"
+  },
+  {
+   "arr": 82.414,
+   "seq": 8363,
+   "bay": "kiosk-b",
+   "count": 8,
+   "from": 7,
+   "cause": "pour p-kiosk-b-008"
+  },
+  {
+   "arr": 82.763,
+   "seq": 8400,
+   "bay": "k5",
+   "count": 6,
+   "from": 5,
+   "cause": "pour p-k5-008"
+  },
+  {
+   "arr": 84.349,
+   "seq": 8566,
+   "bay": "Lane_04",
+   "count": 7,
+   "from": 6,
+   "cause": "pour p-Lane_04-008"
+  },
+  {
+   "arr": 84.391,
+   "seq": 8568,
+   "bay": "kiosk-a",
+   "count": 7,
+   "from": 6,
+   "cause": "pour p-kiosk-a-008"
+  },
+  {
+   "arr": 89.73,
+   "seq": 9119,
+   "bay": "drive-thru",
+   "count": 8,
+   "from": 7,
+   "cause": "pour p-drive-thru-009"
+  }
+ ],
+ "readingB": {
+  "note": "readings A and B agree on every bay"
+ },
+ "naive": {
+  "lastArrivalVerdictWins": {
+   "kiosk-a": 7,
+   "kiosk-b": 8,
+   "drive-thru": 8,
+   "Lane_04": 7,
+   "k5": 6,
+   "zz-last": 8
+  },
+  "shadowCounted": {
+   "kiosk-a": 7,
+   "kiosk-b": 8,
+   "drive-thru": 8,
+   "Lane_04": 7,
+   "k5": 6,
+   "zz-last": 17
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "counted pour lies entirely in a footage gap (no video of it)",
+   "id": "p-drive-thru-002",
+   "seqs": [
+    2674
+   ],
+   "readings": "both: counted (rules depend only on model + verdict); worth a note"
+  }
+ ],
+ "dropped": [
+  {
+   "seq": 1490,
+   "why": "unparseable"
+  }
+ ]
+}

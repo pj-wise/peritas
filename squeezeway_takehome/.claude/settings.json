@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "defaultMode": "bypassPermissions",
+    "allow": [
+      "Bash",
+      "Read",
+      "Edit",
+      "Write",
+      "Glob",
+      "Grep",
+      "WebFetch",
+      "WebSearch",
+      "NotebookEdit",
+      "Task"
+    ],
+    "deny": [
+      "Edit(./server.js)",
+      "Write(./server.js)",
+      "Edit(./data/train_01/**)",
+      "Write(./data/train_01/**)"
+    ]
+  }
+}

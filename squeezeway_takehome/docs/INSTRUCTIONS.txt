@@ -1,0 +1,586 @@
+TA K E- H O M E B R I E F
+
+
+
+Squeezeway Site Wall
+A frontend take-home. Six cameras, a detector that boxes what it sees a
+moment late, and a review desk that changes its mind: you build the live
+wall a site operator watches all day, in the product’s own Next.js app.
+
+AT A G LA N C E
+
+  Time budget                     Four hours. We calibrate to that number; spending twelve will not get you
+                                  a better result here. If you run out, write down what you would have done
+                                  next.
+
+  Assistants                      Use Claude or whatever assistant you like, for anything. We assume you
+                                  will. What an assistant produces in twenty minutes is the starting line; the
+                                  judgment on top of it is what we look at.
+
+  You hand in                     wall/ as a repository and NOTES.md , zipped, with roughly how long you
+                                  spent. Section 9 has the detail.
+
+  Looked at                       Your wall, built and run against the recording you have and against
+                                  recordings you do not, on a wall-sized screen and on a laptop. Then your
+                                  notes, then a conversation. Section 8 has the detail.
+
+  Where to start                  Read sections 1 and 2, start the server, and spend ten minutes with
+                                  data/train_01 : watch the cameras, read events.jsonl . Then sections
+                                  3 to 7 with wall/ open. The questions and answers at the end are for
+                                  when you hit the thing they describe.
+
+
+
+
+1 The Problem
+Squeezeway runs fresh-squeezed orange juice vending machines in malls, stations and gyms. Every
+machine has a camera over its dispensing bay and a small on-device vision model (the “pour
+detector”) that draws boxes around cups and hands and reports each completed pour. A review desk
+looks at pours afterwards and may void or relabel them. At the end of the day the cup count per bay is
+what the site host gets paid on.
+
+
+
+
+Squeezeway take-home brief, Frontend Engineer                                                                1 / 10
+Site operators watch all the bays of one site on a wall display, live. Build that wall.
+
+   T HE B AYS                                                                                                             T HE WALL YO U B U ILD
+                                                               The Site Server
+                                                                                                                            bay1                  bay2                  bay3
+                                                               server.js, replaying a recorded session.
+       FRESH OJ          FRESH OJ         FRESH OJ
+
+                                                       ...        GET /manifest                                                             2                    9                 5
+                                                                 The site, its bays, and site time zero.                    bay4                  bay5                  bay6
+
+
+
+
+        bay1              bay2            bay3                                                                                              12                   8                 4
+   A camera over each dispensing bay, and an                      GET /streams/<id>.webm
+   on-device pour detector that boxes cups and hands
+   and reports each completed pour.                                                                                       A 55-inch display on the wall, read from about 3 m
+                                                                 Each bay’s camera, live: served up to now,               by someone walking past.
+                                                                 never ahead.
+
+
+                                                                                                                                     bay1             bay2       bay3
+
+
+                  The Review Desk                                 GET /events
+                                                                                                                                                 2           9                 5
+                  Looks at pours afterwards and may
+                  void or relabel them. Its verdicts             Server-Sent Events: det, pour, verdict,                             bay4             bay5       bay6
+
+
+                  come in on the same event stream.              stream_added, stream_removed. Live from
+                                                                 now, or from a sequence number.                                                 12          8                 4
+
+
+
+
+                                                                                                                          A 13-inch laptop at the desk, read up close by the
+                                                                                                                          same person settling the day.
+
+
+
+      What You Build
+      One page in the Next.js app in wall/, inside the product’s shell. Every bay’s camera, in step with the others and with site time; the detector’s boxes on the
+      frame they belong to; the cups so far, per bay; recent events and the health of each stream. Readable from across the room and up close.
+
+
+
+
+Figure 1 The site as it stands. Each bay streams its camera and its detector’s output to the site server; the review
+desk’s verdicts join the same event stream. The wall reads all of it, and it is read on two screens.
+
+
+The same thing in the data you have. Every frame carries its site time, burned in, and every detection
+says which frame it belongs to:
+
+
+   T HE CAM ER A: B AY1, 640 X 3 60                                                                   WHER E B B OX LIVES : T HE M O DEL INP U T, 3 2 0 X 3 2 0
+
+                                                                                                  0
+
+                                                                                                                       letterbox padding
+
+
+
+
+                                       cup
+                                                                       hand
+
+
+
+
+   Frame 338 of bay1 in train_01, at site time 11.27 s; the time is burned into every
+                                                                                                                       letterbox padding
+   frame. Its detection reached the event stream 0.12 s after the frame.
+
+
+                                                                                                                                                                 320
+
+                                                                                                      {"cls": "cup", "bbox": [136.7, 168.9, 181.4, 231.6]}
+
+
+
+
+Figure 2 One real frame from the training recording with its detection drawn where it belongs, and the 320 x 320
+model input the detection’s numbers are measured in.
+
+
+
+
+Squeezeway take-home brief, Frontend Engineer                                                                                                                                          2 / 10
+2 What You Have
+
+   server.js                  the site server (Node, no dependencies)
+   data/train_01/             one recorded 90 second session of a six-bay site:
+     manifest.json            the site manifest (see below)
+     streams/*.webm           the bay cameras
+     events.jsonl             the recorded event stream the server replays
+     faults.json              the server's own settings for this recording
+   wall/                      the app you build in (see The Stack)
+   NOTES.md                   fill this in
+
+
+
+Run the site server against your build and open the wall:
+
+
+   cd wall && npm install && npm run build
+   node ../server.js --data ../data/train_01 --app ./out
+   # http://localhost:8765/app/
+
+
+
+You need Node 20 or newer and a Chromium-based browser or Firefox. Nothing else to install; no
+accounts, no network beyond npm install . wall/README.md has the npm run dev setup as well.
+The server’s clock starts at zero when it starts (“site time”). It replays the recorded events at wall-
+clock speed, as if the session were happening now.
+
+
+
+
+3 The Stack
+Build in wall/ . It is a Next.js app (app router) with Tailwind and shadcn/ui, a dark theme, and the
+product’s shell: a sidebar and a top bar around an empty page. The wall goes in that page. The stack is
+not optional.
+
+    next.config.ts is set up for a static export under /app . Keep those three settings; we run npm
+   install && npm run build and serve out/ .
+
+   The shadcn components use Base UI, so they take a render prop rather than asChild .
+   The theme in src/app/globals.css is the design system. Use its tokens and the primitives in
+   src/components/ui for every colour and control; add to them if you need to, and say why.
+
+
+
+
+Squeezeway take-home brief, Frontend Engineer                                                        3 / 10
+    The sidebar and top bar are yours too. Say in NOTES.md anything you changed outside the page.
+
+
+   WALL/: T HE S HELL AR O U ND AN EM P T Y PAGE                                       T HE T O KENS , IN S R C/AP P/ GLO B ALS .CS S
+
+                                                                                             --det-cup
+                                                                                             cup boxes, 2 px stroke
+
+                                                                                             --det-hand
+                                                                                             hand boxes, 2 px stroke
+
+                                                                                             --det-shadow
+                                                                                             shadow model boxes, if shown
+
+                                                                                             --label-bg
+                                                                                             behind box labels
+
+                                                                                             --ok
+                                     Your wall goes here                                     stream health
+
+                                           src/app/page.tsx                                  --warn
+                                                                                             stream health
+
+                                                                                             --bad
+                                                                                             stream health
+
+                                                                                             --site-accent
+                                                                                             the brand; primary and ring
+
+                                                                                       Plus the shadcn theme. Every colour and control comes
+                                                                                       from these and from src/components/ui; add to them if
+                                                                                       you need to, and say why.
+         sidebar               top bar above, the page below; the shell is yours too
+
+
+
+
+Figure 3 What is in wall/: the product’s shell, dark, around an empty page, and the tokens the wall is drawn with.
+
+
+
+
+4 The API
+GET /manifest
+
+
+   {
+       "site": "squeezeway-mall-01",
+       "t0_ms": 1792310640178,            site time zero, as a Unix epoch in ms
+       "server_time_ms": ...,             the server's clock now
+       "duration": 90,
+       "model_input": {"width": 320, "height": 320, "fit": "letterbox"},
+       "defaults": [...],                  see Defaults below
+       "streams": [
+         {"id": "bay1", "url": "/streams/bay1.webm",
+          "width": 640, "height": 360, "fps": 30,
+          "segments": [{"file_t": 0, "site_t": 0, "duration": 90}]},
+         ...
+       ]
+   }
+
+
+
+A stream’s file covers the listed segments of site time: file time file_t corresponds to site time
+site_t , for duration seconds. A stream may have more than one segment.
+
+GET /streams/<id>.webm : the camera file. Supports Range requests. A camera that is not ready
+answers 503 with a Retry-After. The cameras are live: a file is served up to the footage of the current
+site time, and a read past that waits for the footage to happen.
+
+
+
+
+Squeezeway take-home brief, Frontend Engineer                                                                                                  4 / 10
+GET /events : a Server-Sent Events stream of site events in arrival order. Each message has an id
+(sequence number) and a JSON data payload. The server honours Last-Event-ID and ?since=
+<seq> ; with neither, the stream starts from now. Record types in the recording:
+
+
+   {"type":"det","stream":"bay1","model":"v1","frame_idx":120,"t":4.0,
+    "boxes":[{"cls":"cup","conf":0.93,"track":7,"bbox":[x1,y1,x2,y2]}]}
+   {"type":"pour","id":"p-bay1-003","stream":"bay1","model":"v1",
+    "t_start":12.4,"t_end":16.1,"size":"M"}
+   {"type":"verdict","pour":"p-bay1-003","status":"void","reason":"test pour",
+    "decided_at":31.2}
+   {"type":"verdict","pour":"p-bay1-004","status":"relabel","size":"L",
+    "decided_at":40.0}
+   {"type":"stream_added","stream":"bay7","manifest":{...}}
+   {"type":"stream_removed","stream":"bay2"}
+
+
+
+bbox is in model input space: the frame letterboxed into 320 x 320. t is site time.
+wall/src/lib/types.ts has these shapes in TypeScript.
+
+
+
+
+5 Defaults
+Facts about the site. Everything in the recording, and anything we run your wall against, follows from
+these.
+
+   Timestamps ( t , t_start , t_end , decided_at ) are site time in seconds and are authoritative.
+   fps in the manifest is nominal.
+
+   A stream’s file covers its listed segments of site time; between segments there is no footage.
+   Detections arrive 50 to 500 ms after their frame, sometimes in bursts, sometimes out of order.
+   The detector misses frames, and sometimes drops out for a few seconds.
+   A second model may run in shadow on a bay ( model other than v1 ) for comparison. Only the
+   primary model’s pours are cups.
+   A pour the desk has voided is not a cup. Verdicts carry decided_at , the time the desk decided;
+   they can arrive in any order, and the desk can change its mind.
+   The set of bays may change while the wall is open.
+   A camera can be unavailable for a while, and a camera’s uplink can be slower than its bitrate.
+   Records can be malformed. The recording is real.
+   The wall can be opened, or reloaded, at any point in the session.
+   The site server can restart. Site time and sequence numbers carry on from where they were.
+
+
+
+
+6 Build
+A wall that shows, live:
+
+ 1. Every bay’s camera. The bays must stay in step with each other and with site time.
+
+
+
+Squeezeway take-home brief, Frontend Engineer                                                       5 / 10
+ 2. The pour detector’s boxes drawn over each bay, on the frame they belong to. Detections arrive
+    after their frame; operators want the wall as live as possible. Decide the trade-off and say what
+    you chose.
+
+ 3. Per bay, the number of cups so far.
+
+ 4. Recent events (pours, verdicts) and the health of each stream.
+
+
+                                                                                                            what the wall shows        now
+
+
+   Camera                                                                                                                                    not filmed yet
+
+
+
+
+   Detections
+                                                       each frame’s boxes arrive 50 to 500 ms after the frame
+
+
+
+   Pour record                                                          t_start to t_end
+
+                                                                                                 arrives after the pour ends
+                                                                                                                                             More verdicts can follow,
+                                                                                                                                             in any order; the desk
+   Verdict                                                                                                      decided_at
+                                                                                                                                             can change its mind.
+
+
+
+
+                                     11           12            13           14           15           16            17        18       19             20
+                                                                                                                                                          site time, s
+
+   How far behind now the wall shows the cameras, if at all, is your call: decide the trade-off and say what you chose. Times are illustrative.
+
+
+
+
+Figure 4 One pour on site time. Footage exists only up to now; each frame’s boxes arrive a little after the frame; the
+pour record arrives after the pour ends, and verdicts after that. Where the wall sits between them is yours to choose.
+
+
+Detection boxes are a 2 px stroke in --det-cup and --det-hand ; shadow model boxes, if you show
+them, in --det-shadow . Show each bay’s whole camera frame. The strip with pink edges along the
+top of every frame is a frame stamp we read off the screen to see which frame of which bay is
+showing; leave it visible and uncovered.
+
+The wall is read two ways. Design for both:
+
+    A 55-inch display on the wall, read from about 3 m by someone walking past.
+    A 13-inch laptop at the desk, read up close by the same person settling the day.
+
+The recording contains situations this brief does not spell out. Decide what the wall should do, and
+write down what you decided and why.
+
+
+
+
+7 Rules
+    The stack in section 3 is the stack. Add npm packages if you need them; nothing that needs a
+    service, an account or a server of your own. The wall is a static export served by server.js .
+    Do not change server.js or the recording. We run our own copy against your build.
+    No special cases for the recording: no bay ids, times or pour ids written into the code. The
+    recordings we run have other bays, other times and other pours.
+
+
+
+
+Squeezeway take-home brief, Frontend Engineer                                                                                                                        6 / 10
+   Your wall must not crash on anything the Defaults say can happen. A bay that breaks should not
+   take the others with it.
+   We score in Chromium. Firefox is fine for development.
+
+
+
+
+8 How It Is Scored
+We build your wall and watch it the way an operator would, against the recording you have and
+against recordings you do not, and compare what is on screen with ground truth: are the bays in step,
+do the boxes sit on the cup, are the counts right, what happens when a camera misbehaves. We look
+at it on a wall and on a laptop. Then we read your notes, and we talk through it with you.
+
+In order:
+
+ 1. It has to work. A pass or fail first: it builds, every bay is shown, the counts are right, the bays stay
+    in step, and it comes through everything the Defaults say can happen. Everything after this
+    assumes it passed.
+
+ 2. We watch it. At 1920 x 1080 from across the room, standing in for the wall, and at 1366 x 768 up
+    close, for the laptop. What do you see first, can you read it from 3 m, can you tell a healthy bay
+    from one in trouble, does anything flicker or jump.
+
+ 3. We read NOTES.md . What you noticed in the recording, what you decided where this brief is
+    silent, and a reason an operator would accept. This is the part that separates submissions; every
+    serious one gets through step 1.
+
+ 4. We talk it through, thirty to forty-five minutes, with your wall running.
+
+Put each bay’s cup count in an element with data-bay="<id>" and data-count="<n>" so we can
+read it.
+
+
+   WHAT YO U R ECEIVE                            WHAT YO U HAND IN                    HO W WE LO O K AT IT
+
+                                                                                       1   Run it
+      data/train_01/                               wall/
+                                                                                           We build it and run it against your recording and ours. It
+     One 90 second session of a six-bay site.     The repository, without                  has to work: every bay, the counts right, the bays in step,
+                                                  node_modules/, out/ and .next/.          through everything the Defaults say can happen.
+
+
+
+      server.js                                    NOTES.md                            2   Watch it
+                                                                                           As an operator would, on a wall-sized screen from across
+     The site server. We run your wall against    What you decided where this brief        the room and on a laptop up close.
+     this one.                                    is silent, and why.
+
+                                                                                       3   Read NOTES.md
+      wall/                                        time spent                              What you noticed, what you decided, and the reason an
+                                                                                           operator would accept.
+     The app, the shell and the theme. Nothing    Roughly. It does not change the
+     wired.                                       score.
+                                                                                       4   Talk it through
+                                                                                           Thirty to forty-five minutes, with your wall running.
+     Recordings you never see
+     Longer, with more going on. The same
+     Defaults.
+
+
+
+Figure 5 What you receive, what you hand in, and how we look at it.
+
+
+
+
+Squeezeway take-home brief, Frontend Engineer                                                                                                        7 / 10
+9 Deliver
+    wall/ as a repository, without node_modules/ , out/ and .next/ .
+
+    NOTES.md , filled in.
+
+Zip both and send them back. Tell us roughly how long you spent.
+
+
+
+
+10 A Few Hints
+   Get one bay right end to end before you do six: footage, boxes on the cup, a count you can check
+   against events.jsonl .
+   The site time is burned into every frame. Put two bays side by side and read them; that is what “in
+   step” looks like, and it is how we check it.
+   Every line in the Defaults is something we will do to your wall. Try each one on yours before we
+   do.
+   Watch the whole ninety seconds more than once, and read the recording. It has things in it this
+   brief does not mention, and noticing them is most of the job.
+   Look at your wall from the far side of the room. Then sit down at a laptop and try to settle the day
+   with it.
+   When you choose between two reasonable things, write down which and why. One line is
+   enough.
+
+
+
+
+11 Submission Checklist
+     wall/ builds with npm install && npm run build and runs under server.js
+
+     Each bay’s count in an element with data-bay and data-count
+     NOTES.md , filled in, including what you changed outside the page
+
+     Roughly how long you spent (honesty appreciated; it does not change the score)
+
+
+
+
+Squeezeway take-home brief, Frontend Engineer                                                      8 / 10
+Questions and Answers
+Is There a Ground Truth I Can Check Against?
+Not as a file. The recording is the ground truth: events.jsonl is exactly what the server replays, one
+line per record (the server’s sequence number and arrival time, a tab, then the record as it goes out),
+and the site time burned into each frame tells you which moment of the session you are looking at.
+The counts follow from the records and the Defaults; work them out once by hand for a bay or two
+and check your wall against them. faults.json is the server’s own settings for this recording; your
+wall cannot see it and should not need to.
+
+
+What Does “In Step” Mean, Exactly?
+At any moment, every bay on screen shows the frame for the same site time, and that time is the
+server’s site time now, less whatever delay you chose, the same for every bay. We read each bay’s
+frame stamp (the strip along the top of the frame) off the screen, so we see what the operator sees,
+not what your code believes it is showing.
+
+
+Where Does Site Time Come From?
+The server’s clock. /manifest gives you site time zero ( t0_ms ) and what the server’s clock read
+when it answered ( server_time_ms ). Your machine’s clock is not guaranteed to agree with the
+server’s.
+
+
+How Live Should the Wall Be?
+As live as you can make it while the boxes still sit on the frame they belong to. Those two pull against
+each other: detections arrive after their frame, and footage only exists up to now. We do not have a
+number in mind. Choose one, say what an operator gains and loses with it, and make the wall honour
+it.
+
+
+Do I Need a 55-Inch Screen?
+No. We stand in for the wall with a 1920 x 1080 browser window viewed from across the room, and
+for the laptop with 1366 x 768 up close. Do the same: put your screen at the far end of the room and
+walk past it.
+
+
+Can I Change the Stack, or Add Libraries?
+The stack stays: Next.js app router, Tailwind, shadcn on Base UI, a static export under /app . Inside
+that, add what you need: a state library, a video library, another shadcn component. Say in NOTES.md
+what you added and why, the same as for tokens. Nothing that needs a server; the build is served as
+static files.
+
+
+
+
+Squeezeway take-home brief, Frontend Engineer                                                       9 / 10
+Can I Change the Sidebar and the Top Bar?
+Yes, they are yours. Fix what is wrong, change what does not suit the wall, and say in NOTES.md what
+you changed and why. A rewrite with no reason given is harder to defend than a small change with
+one.
+
+
+What Should NOTES.md Look Like?
+The template’s headings, filled in with dense bullets. The section we read most closely is the
+decisions: for each situation where you had to choose what the wall does, what you chose and the
+reason an operator would accept. Then what you found in the recording, what you changed outside
+the page, and what you would do next with another day. A page or two is plenty.
+
+
+Should I Write Tests?
+If they help you, yes; they are not scored by count. Tell us in NOTES.md how you convinced yourself
+the wall is right: what you checked, against what.
+
+
+How Do I Develop Against the Server?
+wall/README.md has it: npm run dev with .env.example copied to .env.local points the dev
+server at server.js on port 8765. The built export is what we score, so build and run it under
+server.js before you hand in. Restarting the server starts site time from zero; that is the recording
+starting over. To try a restart the way the Defaults mean it, stop the server and start it again with --
+t0 set to the manifest’s t0_ms .
+
+
+
+A Record Will Not Parse. What Should the Wall Do?
+Keep going. The Defaults say records can be malformed, and they mean anything you would not
+trust from a device in a mall. What the wall does with such a record, and whether the operator should
+know, is yours to decide and write down.
+
+
+Is the Recording I Have Everything You Will Run?
+No. The recordings we run are longer and have more going on, and they follow the same Defaults as
+yours. Anything the Defaults say can happen may happen in them, whether or not it happens in
+train_01 .
+
+
+
+I Think the Recording or the Server Is Broken. What Now?
+It is almost certainly fine; it has been run against several walls, including ours. Look at what the server
+actually sent (the browser’s network panel shows the event stream and every range request) and at
+the frame times on screen. If you still think something is wrong, reply to the email that sent you this
+package and ask. Clarifying questions cost you nothing.
+
+
+
+
+Squeezeway take-home brief, Frontend Engineer                                                        10 / 10
+

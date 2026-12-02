@@ -1,0 +1,22 @@
+node:fs:435
+    return binding.readFileUtf8(path, stringToFlags(options.flag));
+                   ^
+
+Error: ENOENT: no such file or directory, open '/Users/hangry_mac_1/Code/peritas/squeezeway_takehome/tools/recordings/nasty-events 8822/manifest.json'
+    at Object.readFileSync (node:fs:435:20)
+    at Object.<anonymous> (/Users/hangry_mac_1/Code/peritas/squeezeway_takehome/server.js:34:32)
+    at Module._compile (node:internal/modules/cjs/loader:1803:14)
+    at Module._extensions..js (node:internal/modules/cjs/loader:1934:10)
+    at Module.load (node:internal/modules/cjs/loader:1524:32)
+    at Module._load (node:internal/modules/cjs/loader:1326:12)
+    at TracingChannel.traceSync (node:diagnostics_channel:328:14)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:245:24)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/hangry_mac_1/Code/peritas/squeezeway_takehome/tools/recordings/nasty-events 8822/manifest.json'
+}
+
+Node.js v25.4.0

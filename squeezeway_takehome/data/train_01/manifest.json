@@ -1,0 +1,107 @@
+{
+ "site": "squeezeway-mall-01",
+ "duration": 90,
+ "model_input": {
+  "width": 320,
+  "height": 320,
+  "fit": "letterbox"
+ },
+ "defaults": [
+  "Timestamps (t) are site time in seconds and are authoritative. fps in this manifest is nominal.",
+  "A stream's file covers its listed segments of site time; between segments there is no footage.",
+  "Shadow model output (model != v1) is for comparison only and must not be counted.",
+  "Verdicts carry decided_at; the latest decision stands.",
+  "The set of bays may change while the wall is open."
+ ],
+ "streams": [
+  {
+   "id": "bay1",
+   "url": "/streams/bay1.webm",
+   "width": 640,
+   "height": 360,
+   "fps": 30,
+   "segments": [
+    {
+     "file_t": 0,
+     "site_t": 0,
+     "duration": 90
+    }
+   ]
+  },
+  {
+   "id": "bay2",
+   "url": "/streams/bay2.webm",
+   "width": 640,
+   "height": 360,
+   "fps": 25,
+   "segments": [
+    {
+     "file_t": 0,
+     "site_t": 3.2,
+     "duration": 86.8
+    }
+   ]
+  },
+  {
+   "id": "bay3",
+   "url": "/streams/bay3.webm",
+   "width": 640,
+   "height": 360,
+   "fps": 30,
+   "segments": [
+    {
+     "file_t": 0,
+     "site_t": 0,
+     "duration": 20
+    },
+    {
+     "file_t": 20,
+     "site_t": 28,
+     "duration": 62
+    }
+   ]
+  },
+  {
+   "id": "bay4",
+   "url": "/streams/bay4.webm",
+   "width": 360,
+   "height": 640,
+   "fps": 30,
+   "segments": [
+    {
+     "file_t": 0,
+     "site_t": 0,
+     "duration": 90
+    }
+   ]
+  },
+  {
+   "id": "bay5",
+   "url": "/streams/bay5.webm",
+   "width": 640,
+   "height": 360,
+   "fps": 30,
+   "segments": [
+    {
+     "file_t": 0,
+     "site_t": 0,
+     "duration": 90
+    }
+   ]
+  },
+  {
+   "id": "bay6",
+   "url": "/streams/bay6.webm",
+   "width": 640,
+   "height": 360,
+   "fps": 30,
+   "segments": [
+    {
+     "file_t": 0,
+     "site_t": 0,
+     "duration": 90
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,5 @@
+{"seq": 1490, "arr": 15}	{"type":"det","stream":"bay2","model":"v1","frame_idx":10,"t":15.0,"boxes":[{"cls":"cup"
+{"seq": 3232, "arr": 33}	{"type": "det", "stream": "bay1", "model": "v1", "frame_idx": 990, "t": 33.0, "boxes": [{"cls": "cup", "conf": "n/a", "track": 3, "bbox": [120, 200, 180, 300]}]}
+{"seq": 4685, "arr": 47}	{"type": "det", "stream": "bay1", "model": "v1", "frame_idx": 1410, "t": 47.0, "boxes": [{"cls": "cup", "conf": 0.9, "track": 3, "bbox": null}]}
+{"seq": 5832, "arr": 58}	{"type": "det", "stream": "bay4", "model": "v1", "frame_idx": 1740, "t": 58.0, "boxes": [{"cls": "cup", "conf": 0.9, "track": 5, "bbox": [-40, 10, 900, 400]}]}
+{"seq": 7078, "arr": 70}	{"type": "det", "stream": "bay1", "model": "v1", "frame_idx": 2100, "t": 70.0, "boxes": [{"cls": "straw", "conf": 0.7, "track": 9, "bbox": [150, 150, 170, 200]}]}

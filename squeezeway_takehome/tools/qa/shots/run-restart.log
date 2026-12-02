@@ -1,0 +1,43 @@
+killed at 35.4
+down +1s sse=reconnecting counts={"bay1":2,"bay2":3,"bay3":3,"bay4":3,"bay5":3,"bay6":3} video=error,error,error,error,error,error
+down +2s sse=reconnecting counts={"bay1":2,"bay2":3,"bay3":3,"bay4":3,"bay5":3,"bay6":3} video=error,error,error,error,error,error
+down +3s sse=reconnecting counts={"bay1":2,"bay2":3,"bay3":3,"bay4":3,"bay5":3,"bay6":3} video=error,error,error,error,error,error
+down +4s sse=reconnecting counts={"bay1":2,"bay2":3,"bay3":3,"bay4":3,"bay5":3,"bay6":3} video=error,error,error,error,error,error
+down +5s sse=down counts={"bay1":2,"bay2":3,"bay3":3,"bay4":3,"bay5":3,"bay6":3} video=error,error,error,error,error,error
+restarted with --t0 1796070678012
+up t=42.0 sse=live counts ok | bay1:-1.8 bay2:-0.5 bay3:0.2 bay4:0.2 bay5:0.2 bay6:0.2
+up t=43.5 sse=live counts ok | bay1:-0.4 bay2:-0.5 bay3:-0.4 bay4:-1.4 bay5:-0.4 bay6:-0.4
+up t=45.0 sse=live counts ok | bay1:-0.8 bay2:-0.3 bay3:-2.8 bay4:-0.8 bay5:-2.8 bay6:-0.8
+up t=46.5 sse=live counts ok | bay1:-1.2 bay2:-1.2 bay3:-0.2 bay4:-1.2 bay5:-0.2 bay6:-0.2
+up t=48.0 sse=live counts ok | bay1:-1.6 bay2:-1.0 bay3:-0.6 bay4:-0.6 bay5:-3.6 bay6:-0.6
+up t=49.5 sse=live counts ok | bay1:-1.0 bay2:-0.8 bay3:-7.0 bay4:-2.0 bay5:-1.0 bay6:-0.0
+up t=51.0 sse=live counts ok | bay1:-1.5 bay2:-2.7 bay3:-0.5 bay4:-0.5 bay5:-1.5 bay6:-0.5
+up t=52.6 sse=live counts ok | bay1:-0.9 bay2:-0.5 bay3:-0.9 bay4:-0.9 bay5:-0.9 bay6:-0.9
+up t=54.1 sse=live counts ok | bay1:-1.3 bay2:-1.4 bay3:-3.3 bay4:-1.3 bay5:-4.3 bay6:-1.3
+up t=55.6 sse=live counts ok | bay1:-0.7 bay2:-1.3 bay3:-0.7 bay4:-0.7 bay5:-0.7 bay6:-0.7
+up t=57.1 sse=live counts ok | bay1:-1.2 bay2:-1.1 bay3:-1.2 bay4:-3.2 bay5:-1.2 bay6:-1.2
+up t=58.6 sse=live counts ok | bay1:-1.5 bay2:-1.0 bay3:-0.5 bay4:-0.5 bay5:-1.5 bay6:-0.5
+up t=60.1 sse=live counts ok | bay1:-0.9 bay2:-0.8 bay3:-0.9 bay4:-0.9 bay5:-1.9 bay6:-0.9
+up t=61.6 sse=live counts ok | bay1:-0.3 bay2:-0.6 bay3:-4.3 bay4:-0.3 bay5:-0.3 bay6:-1.3
+up t=63.2 sse=live counts ok | bay1:-0.7 bay2:-0.5 bay3:-1.7 bay4:-0.7 bay5:-0.7 bay6:-0.7
+up t=64.7 sse=live counts ok | bay1:-0.2 bay2:-0.3 bay3:-0.2 bay4:-0.2 bay5:-0.2 bay6:-1.2
+up t=66.2 sse=reconnecting counts ok | bay1:-0.5 bay2:-1.1 bay3:-4.5 bay4:-1.5 bay5:-0.5 bay6:-1.5
+up t=67.7 sse=live counts ok | bay1:0.1 bay2:0.1 bay3:-4.9 bay4:-0.9 bay5:-0.9 bay6:-1.9
+up t=69.2 sse=live counts ok | bay1:-0.3 bay2:-0.8 bay3:-0.3 bay4:-1.3 bay5:-1.3 bay6:-0.3
+up t=70.7 sse=live counts ok | bay1:-0.7 bay2:-0.6 bay3:-0.7 bay4:-0.7 bay5:-1.7 bay6:0.3
+up t=72.2 sse=live counts ok | bay1:-1.1 bay2:-1.4 bay3:-0.1 bay4:-0.1 bay5:-1.1 bay6:-0.1
+up t=73.8 sse=live counts ok | bay1:-1.5 bay2:-1.3 bay3:-3.5 bay4:-1.5 bay5:-1.5 bay6:-1.5
+up t=75.3 sse=live counts ok | bay1:-0.9 bay2:-1.0 bay3:-0.9 bay4:-0.9 bay5:-0.9 bay6:-0.9
+up t=76.8 sse=live counts ok | bay1:-1.2 bay2:-0.8 bay3:-1.2 bay4:-2.2 bay5:-5.2 bay6:-0.2
+  bay1 {"n":21,"min":-1.62,"p50":-0.94,"p90":-0.31,"max":0.07,"mean":-0.92} |off|<=1 11/21
+  bay2 {"n":21,"min":-2.72,"p50":-0.95,"p90":-0.45,"max":0.05,"mean":-0.96} |off|<=1 11/21
+  bay3 {"n":21,"min":-7.01,"p50":-0.86,"p90":-0.23,"max":-0.09,"mean":-1.82} |off|<=1 12/21
+  bay4 {"n":21,"min":-3.18,"p50":-0.86,"p90":-0.31,"max":-0.09,"mean":-1.06} |off|<=1 13/21
+  bay5 {"n":21,"min":-5.17,"p50":-1.09,"p90":-0.31,"max":-0.18,"mean":-1.49} |off|<=1 9/21
+  bay6 {"n":21,"min":-1.93,"p50":-0.74,"p90":-0.09,"max":0.29,"mean":-0.77} |off|<=1 14/21
+after-restart COUNTS ok (samples from +4.5 s after restart)
+errors: 
+  console: Failed to load resource: the server responded with a status of 503 (Service Unavailable)
+  console: Failed to load resource: net::ERR_CONTENT_LENGTH_MISMATCH
+  console: Failed to load resource: net::ERR_INCOMPLETE_CHUNKED_ENCODING
+  console: Failed to load resource: net::ERR_CONNECTION_REFUSED

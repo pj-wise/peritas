@@ -1,0 +1,12 @@
+---
+description: Detection overlay geometry and drawing
+globs: wall/src/lib/overlay/**,wall/src/components/wall/DetectionOverlay.tsx
+alwaysApply: false
+---
+
+Full spec: `.claude/skills/detection-overlay/SKILL.md`. Owner: overlay-engineer (Claude Code). Edit here only if PJ says so.
+
+- Letterbox math: `s = min(Mw/W, Mh/H)`, `pad = (M - dim*s)/2`, `frame = (model - pad)/s`. All values come from the manifest.
+- Match boxes to `presentedFrame.siteT` (from rVFC), not `displayT`.
+- 2 px stroke in `--det-cup` / `--det-hand` (shadow: `--det-shadow`), labels on `--label-bg`.
+- Clip out the frame-stamp strip.

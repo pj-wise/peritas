@@ -1,0 +1,13 @@
+---
+description: NOTES.md writing
+globs: NOTES.md,docs/**
+alwaysApply: false
+---
+
+Full spec: `.claude/skills/notes-writing/SKILL.md`.
+
+- Keep the template headings.
+- Use only CONFIRMED decisions from `docs/DECISIONS.md` and evidence from `docs/QA.md`.
+- Each decision: situation → choice → operator reason, one line.
+- Write in PJ's voice: first person, direct, dense bullets, 1–2 pages.
+- Time Spent stays `TODO(PJ)`.

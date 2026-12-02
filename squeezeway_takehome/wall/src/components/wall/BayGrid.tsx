@@ -1,0 +1,70 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { BayTile } from "./BayTile";
+import { TileErrorBoundary } from "./TileErrorBoundary";
+
+const GAP = 12;
+/** The picture slot is 16:9: most cameras are, and a portrait camera letterboxes inside it. */
+const SLOT = 9 / 16;
+/** Header + footer height as a fraction of tile width (their type scales with the tile, cqw). */
+const CHROME_K = 0.215;
+/** Fixed part of the chrome (borders), px. */
+const CHROME_PX = 4;
+
+type Layout = { cols: number; rows: number; tw: number; th: number };
+
+/** Tile size that maximises the picture for n tiles in w x h, with no dead space inside tiles. */
+export function layoutFor(n: number, w: number, h: number): Layout {
+  let best: Layout = { cols: 1, rows: n, tw: 0, th: 0 };
+  for (let c = 1; c <= n; c++) {
+    const r = Math.ceil(n / c);
+    const colW = (w - GAP * (c - 1)) / c;
+    const rowH = (h - GAP * (r - 1)) / r;
+    // widest tile whose 16:9 slot + chrome fits both the column and the row
+    const tw = Math.min(colW, (rowH - CHROME_PX) / (SLOT + CHROME_K));
+    if (tw > best.tw) best = { cols: c, rows: r, tw, th: tw * (SLOT + CHROME_K) + CHROME_PX };
+  }
+  return { ...best, tw: Math.floor(best.tw), th: Math.floor(best.th) };
+}
+
+export function BayGrid({
+  ids,
+  desk,
+  showShadow,
+  focus,
+  onFocus,
+}: {
+  ids: string[];
+  desk: boolean;
+  showShadow: boolean;
+  focus: string | null;
+  onFocus: (id: string) => void;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [size, setSize] = useState({ w: 0, h: 0 });
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const ro = new ResizeObserver(([e]) => setSize({ w: e.contentRect.width, h: e.contentRect.height }));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  const L = layoutFor(Math.max(1, ids.length), size.w, size.h);
+  return (
+    <div ref={ref} className="min-h-0 flex-1">
+      {size.w > 0 && (
+        <div
+          className="grid h-full content-start justify-center"
+          style={{ gap: GAP, gridTemplateColumns: `repeat(${L.cols}, ${L.tw}px)`, gridAutoRows: `${L.th}px` }}
+        >
+          {ids.map((id) => (
+            <TileErrorBoundary key={id} label={id}>
+              <BayTile id={id} desk={desk} showShadow={showShadow} focused={focus === id} onFocus={onFocus} />
+            </TileErrorBoundary>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}

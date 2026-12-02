@@ -1,0 +1,69 @@
+t=4.41 sse=live malf=0 counts ok | n1:-0.2 n2:-0.7 n3:-1.2 n4:-59.2 n5:-0.2 n6:-0.2 | states n2=loading
+t=5.93 sse=live malf=0 counts ok | n1:-0.8 n2:-0.7 n3:-0.8 n4:-0.8 n5:-0.8 n6:-0.8 | states 
+t=7.44 sse=live malf=0 counts ok | n1:-1.2 n2:-0.5 n3:-1.2 n4:-1.2 n5:-1.2 n6:-1.2 | states 
+t=8.95 sse=live malf=1 counts ok | n1:-1.5 n2:-1.3 n3:-0.5 n4:-1.5 n5:-0.5 n6:-1.5 | states 
+t=10.47 sse=live malf=1 counts ok | n1:-1.0 n2:-1.2 n3:-1.0 n4:live/undecoded n5:0.0 n6:-1.0 | states 
+t=11.98 sse=live malf=2 counts FAIL n2:0≠1 | n1:-1.3 n2:-0.9 n3:-1.3 n4:live/undecoded n5:-1.3 n6:-2.3 | states n6=buffering
+t=13.49 sse=live malf=2 counts FAIL n2:1≠2 | n1:-0.6 n2:-0.7 n3:-0.6 n4:live/undecoded n5:-5.6 n6:-1.6 | states 
+t=15.00 sse=live malf=3 counts FAIL n2:1≠2 | n1:0.1 n2:-0.5 n3:0.1 n4:0.1 n5:0.1 n6:-0.9 | states 
+t=16.51 sse=live malf=4 counts FAIL n2:1≠2 | n1:-1.2 n2:-1.2 n3:-1.2 n4:-0.2 n5:-1.2 n6:-0.2 | states 
+t=18.02 sse=live malf=5 counts FAIL n2:1≠2 | n1:-0.6 n2:-1.0 n3:-0.6 n4:-0.6 n5:-0.6 n6:-2.6 | states 
+t=19.53 sse=live malf=5 counts FAIL n2:1≠2 | n1:-0.9 n2:-0.8 n3:0.1 n4:-4.9 n5:-0.9 n6:0.1 | states 
+t=21.04 sse=live malf=6 counts FAIL n2:2≠3 | n1:-0.2 n2:-0.5 n3:-16.2 n4:-0.2 n5:-0.2 n6:-0.2 | states n3=gap
+t=22.55 sse=live malf=6 counts FAIL n2:2≠3 | n1:-0.6 n2:-0.4 n3:-61.6 n4:-331.6 n5:-3.6 n6:-0.6 | states n3=gap
+t=24.06 sse=live malf=7 counts FAIL n2:2≠3 | n1:0.1 n2:-0.1 n3:-106.9 n4:-353.9 n5:-0.9 n6:-2.9 | states n3=gap
+t=25.57 sse=live malf=7 counts FAIL n2:2≠3 | n1:-0.2 n2:-0.8 n3:-152.2 n4:-376.2 n5:-1.2 n6:-0.2 | states n3=gap
+t=27.08 sse=live malf=8 counts FAIL n2:2≠3 | n1:-0.5 n2:-0.6 n3:-197.5 n4:live/undecoded n5:-1.5 n6:-2.5 | states n3=gap
+t=28.59 sse=live malf=8 counts FAIL n2:2≠3 | n1:-0.7 n2:-1.3 n3:-1.7 n4:-1.7 n5:-1.7 n6:-0.7 | states n4=buffering
+t=30.10 sse=live malf=9 counts FAIL n2:2≠3 | n1:-1.0 n2:-1.0 n3:0.0 n4:-2.0 n5:-2.0 n6:-3.0 | states 
+t=31.61 sse=live malf=9 counts FAIL n2:2≠3 | n1:-1.3 n2:-1.7 n3:-0.3 n4:-467.3 n5:-1.3 n6:-0.3 | states 
+t=33.12 sse=live malf=11 counts FAIL n2:2≠3 | n1:-1.5 n2:-1.4 n3:-1.5 n4:-0.5 n5:-1.5 n6:-0.5 | states 
+t=34.63 sse=live malf=11 counts FAIL n2:3≠4 | n1:-0.8 n2:-1.2 n3:-0.8 n4:-0.8 n5:0.2 n6:-0.8 | states 
+t=36.14 sse=live malf=12 counts FAIL n2:2≠3 | n1:-1.1 n2:-0.9 n3:-1.1 n4:-0.1 n5:-2.1 n6:-1.1 | states 
+t=37.65 sse=live malf=12 counts FAIL n2:3≠4 | n1:-0.4 n2:-0.7 n3:-0.4 n4:-0.4 n5:-0.4 n6:-1.4 | states 
+t=39.16 sse=live malf=13 counts FAIL n2:3≠4 | n1:-0.7 n2:-0.4 n3:-6.7 n4:-0.7 n5:-0.7 n6:-4.7 | states 
+shot tools/qa/shots/nasty-41s.png
+t=40.67 sse=live malf=13 counts FAIL n2:3≠4 | n1:-1.0 n2:-0.2 n3:-1.0 n4:-1.0 n5:-3.0 n6:-1.0 | states 
+t=42.23 sse=live malf=13 counts FAIL n2:3≠4 | n1:-3.9 n2:-0.2 n3:-0.9 n4:-0.9 n5:-0.9 n6:-0.9 | states 
+t=43.74 sse=live malf=13 counts FAIL n2:3≠4 | n1:-1.2 n2:-1.0 n3:-1.2 n4:-1.2 n5:-1.2 n6:-1.2 | states 
+-- reload at site 45.2 (planned 45)
+t=49.28 sse=live malf=16 counts FAIL n2:5≠6 | n1:-1.5 n2:-0.5 n3:-6.5 n4:-0.5 n5:-0.5 n6:-0.5 | states 
+t=50.80 sse=live malf=16 counts FAIL n2:5≠6 | n1:-0.9 n2:-1.4 n3:-0.9 n4:-0.9 n5:-0.9 n6:-2.9 | states 
+t=52.31 sse=live malf=17 counts FAIL n2:5≠6 | n1:-0.3 n2:-1.2 n3:-2.3 n4:-0.3 n5:-0.3 n6:-0.3 | states 
+t=53.82 sse=live malf=17 counts FAIL n2:5≠6 | n1:-0.6 n2:-1.0 n3:-0.6 n4:-0.6 n5:-0.6 n6:-0.6 | states 
+t=55.33 sse=live malf=18 counts ok | n1:-0.9 n2:-1.8 n3:-3.9 n4:-0.9 n5:-3.9 n6:-1.9 | states 
+t=56.84 sse=live malf=18 counts FAIL n2:6≠7 | n1:-1.2 n2:-1.5 n3:-0.2 n4:-1.2 n5:-0.2 n6:-1.2 | states 
+t=58.35 sse=live malf=20 counts FAIL n2:6≠7 | n1:-1.5 n2:-1.2 n3:-0.5 n4:-0.5 n5:-2.5 n6:-1.5 | states 
+t=59.86 sse=live malf=20 counts FAIL n2:6≠7 | n1:-0.8 n2:-1.0 n3:-0.8 n4:-0.8 n5:-3.8 n6:-1.8 | states 
+t=61.37 sse=live malf=20 counts FAIL n2:6≠7 | n1:-0.1 n2:-0.7 n3:-0.1 n4:-0.1 n5:-0.1 n6:-1.1 | states 
+t=62.88 sse=live malf=20 counts FAIL n2:6≠7 | n1:-1.4 n2:-1.5 n3:-0.4 n4:-0.4 n5:-0.4 n6:-1.4 | states 
+t=64.39 sse=reconnecting malf=21 counts FAIL n2:5≠6 | n1:-0.7 n2:-1.3 n3:-0.7 n4:-0.7 n5:-2.7 n6:-0.7 | states 
+t=65.90 sse=live malf=21 counts FAIL n2:5≠6 | n1:-1.0 n2:-1.0 n3:-2.0 n4:0.0 n5:0.0 n6:-1.0 | states 
+shot tools/qa/shots/nasty-67s.png
+t=67.41 sse=live malf=22 counts FAIL n2:6≠7 | n1:-1.3 n2:-0.7 n3:-1.3 n4:-0.3 n5:-0.3 n6:-1.3 | states 
+t=68.98 sse=live malf=22 counts FAIL n2:6≠7 | n1:-0.5 n2:-1.1 n3:-0.5 n4:-0.5 n5:-2.5 n6:-0.5 | states 
+t=70.49 sse=live malf=22 counts FAIL n2:6≠7 | n1:-1.8 n2:-0.8 n3:-0.8 n4:-0.8 n5:-0.8 n6:-0.8 | states 
+t=72.00 sse=live malf=22 counts FAIL n2:6≠7 | n1:-0.1 n2:-0.6 n3:-0.1 n4:-0.1 n5:-0.1 n6:-0.1 | states 
+t=73.51 sse=live malf=23 counts FAIL n2:6≠7 | n1:-1.3 n2:-1.3 n3:-5.3 n4:-0.3 n5:-0.3 n6:-1.3 | states 
+t=75.02 sse=live malf=23 counts ok | n1:-0.5 n2:-1.0 n3:-0.5 n4:-0.5 n5:-0.5 n6:-0.5 | states 
+t=76.53 sse=live malf=24 counts FAIL n2:7≠8 | n1:-0.8 n2:-0.7 n3:-0.8 n4:-1.8 n5:-1.8 n6:-1.8 | states 
+t=78.04 sse=live malf=24 counts FAIL n2:7≠8 | n1:-7.1 n2:-1.4 n3:-3.1 n4:-4.1 n5:-0.1 n6:-0.1 | states n4=buffering
+t=79.55 sse=live malf=24 counts FAIL n2:7≠8 | n1:-0.4 n2:-1.1 n3:-0.4 n4:-0.4 n5:-0.4 n6:-0.4 | states 
+t=81.06 sse=live malf=24 counts FAIL n2:7≠8 | n1:-0.7 n2:-0.9 n3:-0.7 n4:-0.7 n5:-0.7 n6:-0.7 | states 
+t=82.57 sse=live malf=24 counts ok | n1:0.0 n2:-0.6 n3:0.0 n4:0.0 n5:-1.0 n6:-1.0 | states 
+t=84.08 sse=reconnecting malf=24 counts FAIL n2:8≠9 | n1:-0.3 n2:-1.4 n3:-0.3 n4:-0.3 n5:-0.3 n6:-4.3 | states 
+t=85.59 sse=live malf=24 counts FAIL n2:8≠9 | n1:-0.6 n2:-1.1 n3:-0.6 n4:-1.6 n5:-0.6 n6:-0.6 | states 
+t=87.10 sse=live malf=24 counts FAIL n2:8≠9 | n1:-0.9 n2:-0.9 n3:-0.9 n4:-0.9 n5:-2.9 n6:-0.9 | states 
+t=88.61 sse=live malf=24 counts FAIL n2:8≠9 | n1:-0.2 n2:-0.6 n3:-1.2 n4:-0.2 n5:-0.2 n6:-0.2 | states 
+t=90.11 sse=live malf=24 counts FAIL n2:8≠9 | n1:-1.4 n2:-1.4 n3:-0.4 n4:-0.4 n5:-0.4 n6:-0.4 | states 
+final counts {"n1":6,"n2":8,"n3":8,"n4":7,"n5":5,"n6":8} truth final {"n1":6,"n2":9,"n3":8,"n4":7,"n5":5,"n6":8,"n9":0,"nowhere":1}
+offset (frames, + = ahead) per bay:
+  n1         {"n":55,"min":-7.13,"p50":-0.84,"p90":-0.16,"max":0.06,"mean":-0.96} |off|<=1: 36/55 <=2: 53/55
+  n2         {"n":55,"min":-1.76,"p50":-0.96,"p90":-0.45,"max":-0.12,"mean":-0.94} |off|<=1: 31/55 <=2: 55/55
+  n3         {"n":55,"min":-197.48,"p50":-0.85,"p90":-0.08,"max":0.09,"mean":-10.8} |off|<=1: 32/55 <=2: 44/55
+  n4         {"n":51,"min":-467.28,"p50":-0.71,"p90":-0.11,"max":0.06,"mean":-31.9} |off|<=1: 35/51 <=2: 44/51
+  n5         {"n":55,"min":-5.63,"p50":-0.79,"p90":-0.08,"max":0.15,"mean":-1.15} |off|<=1: 34/55 <=2: 45/55
+  n6         {"n":55,"min":-4.74,"p50":-0.94,"p90":-0.23,"max":0.09,"mean":-1.16} |off|<=1: 31/55 <=2: 47/55
+spread (frames@30): {"n":55,"min":0,"p50":2,"p90":59,"max":467,"mean":34.5} <=1: 19/55
+COUNTS FAIL 47/330
+errors: none

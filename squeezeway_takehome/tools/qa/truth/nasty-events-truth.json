@@ -1,0 +1,994 @@
+{
+ "recording": "nasty-events",
+ "primaryModel": "v1",
+ "primaryFrom": "manifest.defaults",
+ "rules": [
+  "cup <=> pour.model is primary AND effective verdict != void",
+  "effective verdict = greatest decided_at, ties -> higher seq",
+  "duplicate pour ids counted once",
+  "relabel keeps the cup, changes its size",
+  "malformed pour/verdict records dropped"
+ ],
+ "final": {
+  "n1": 6,
+  "n2": 9,
+  "n3": 8,
+  "n4": 7,
+  "n5": 5,
+  "n6": 8,
+  "n9": 0,
+  "nowhere": 1
+ },
+ "total": 44,
+ "bays": {
+  "n1": {
+   "count": 6,
+   "counted": [
+    "p-n1-002",
+    "p-n1-003",
+    "p-n1-005",
+    "p-n1-006",
+    "p-n1-007",
+    "p-n1-008"
+   ],
+   "voided": [
+    "p-n1-000",
+    "p-n1-001",
+    "p-n1-004"
+   ],
+   "relabeled": [
+    "p-n1-002",
+    "p-n1-003"
+   ],
+   "pending": [
+    "p-n1-005",
+    "p-n1-006",
+    "p-n1-007",
+    "p-n1-008"
+   ],
+   "shadow": [
+    "p-n1-shadow-0"
+   ],
+   "bySize": {
+    "S": 2,
+    "M": 2,
+    "L": 2
+   }
+  },
+  "n2": {
+   "count": 9,
+   "counted": [
+    "p-junk-2",
+    "p-n2-000",
+    "p-n2-001",
+    "p-n2-002",
+    "p-n2-004",
+    "p-n2-005",
+    "p-n2-006",
+    "p-n2-007",
+    "p-n2-008"
+   ],
+   "voided": [
+    "p-n2-003"
+   ],
+   "relabeled": [
+    "p-n2-004"
+   ],
+   "pending": [
+    "p-junk-2",
+    "p-n2-005",
+    "p-n2-006",
+    "p-n2-007",
+    "p-n2-008"
+   ],
+   "shadow": [
+    "p-n2-shadow-1"
+   ],
+   "bySize": {
+    "S": 2,
+    "M": 4,
+    "L": 3
+   }
+  },
+  "n3": {
+   "count": 8,
+   "counted": [
+    "p-n3-000",
+    "p-n3-001",
+    "p-n3-002",
+    "p-n3-003",
+    "p-n3-006",
+    "p-n3-007",
+    "p-n3-008",
+    "p-n3-009"
+   ],
+   "voided": [
+    "p-n3-004",
+    "p-n3-005"
+   ],
+   "relabeled": [],
+   "pending": [
+    "p-n3-000",
+    "p-n3-006",
+    "p-n3-007",
+    "p-n3-008",
+    "p-n3-009"
+   ],
+   "shadow": [
+    "p-n3-shadow-2"
+   ],
+   "bySize": {
+    "S": 2,
+    "M": 3,
+    "L": 3
+   }
+  },
+  "n4": {
+   "count": 7,
+   "counted": [
+    "p-n4-000",
+    "p-n4-002",
+    "p-n4-003",
+    "p-n4-005",
+    "p-n4-006",
+    "p-n4-007",
+    "p-n4-008"
+   ],
+   "voided": [
+    "p-n4-001",
+    "p-n4-004"
+   ],
+   "relabeled": [
+    "p-n4-002"
+   ],
+   "pending": [
+    "p-n4-000",
+    "p-n4-005",
+    "p-n4-006",
+    "p-n4-007",
+    "p-n4-008"
+   ],
+   "shadow": [
+    "p-n4-shadow-3"
+   ],
+   "bySize": {
+    "S": 3,
+    "M": 2,
+    "L": 2
+   }
+  },
+  "n5": {
+   "count": 5,
+   "counted": [
+    "p-n5-001",
+    "p-n5-002",
+    "p-n5-005",
+    "p-n5-006",
+    "p-n5-007"
+   ],
+   "voided": [
+    "p-n5-000",
+    "p-n5-003",
+    "p-n5-004",
+    "p-n5-008"
+   ],
+   "relabeled": [
+    "p-n5-002"
+   ],
+   "pending": [
+    "p-n5-005",
+    "p-n5-006",
+    "p-n5-007"
+   ],
+   "shadow": [
+    "p-n5-shadow-4"
+   ],
+   "bySize": {
+    "S": 3,
+    "M": 2,
+    "L": 0
+   }
+  },
+  "n6": {
+   "count": 8,
+   "counted": [
+    "p-n6-000",
+    "p-n6-001",
+    "p-n6-002",
+    "p-n6-004",
+    "p-n6-005",
+    "p-n6-006",
+    "p-n6-007",
+    "p-n6-008"
+   ],
+   "voided": [
+    "p-n6-003"
+   ],
+   "relabeled": [],
+   "pending": [
+    "p-n6-001",
+    "p-n6-004",
+    "p-n6-005",
+    "p-n6-006",
+    "p-n6-007",
+    "p-n6-008"
+   ],
+   "shadow": [
+    "p-n6-v2-000",
+    "p-n6-v2-001",
+    "p-n6-v2-002",
+    "p-n6-v2-003",
+    "p-n6-v2-004",
+    "p-n6-v2-005",
+    "p-n6-shadow-5",
+    "p-n6-v2-006",
+    "p-n6-v2-007",
+    "p-n6-v2-008"
+   ],
+   "bySize": {
+    "S": 3,
+    "M": 3,
+    "L": 2
+   }
+  },
+  "n9": {
+   "count": 0,
+   "counted": [],
+   "voided": [],
+   "relabeled": [],
+   "pending": [],
+   "shadow": [],
+   "bySize": {
+    "S": 0,
+    "M": 0,
+    "L": 0
+   }
+  },
+  "nowhere": {
+   "count": 1,
+   "counted": [
+    "p-unknown-bay"
+   ],
+   "voided": [],
+   "relabeled": [],
+   "pending": [
+    "p-unknown-bay"
+   ],
+   "shadow": [],
+   "bySize": {
+    "S": 1,
+    "M": 0,
+    "L": 0
+   },
+   "unknownBay": true
+  }
+ },
+ "timeline": [
+  {
+   "arr": 7.831,
+   "seq": 744,
+   "bay": "n3",
+   "count": 1,
+   "from": 0,
+   "cause": "pour p-n3-000"
+  },
+  {
+   "arr": 8.748,
+   "seq": 844,
+   "bay": "n4",
+   "count": 1,
+   "from": 0,
+   "cause": "pour p-n4-000"
+  },
+  {
+   "arr": 9.392,
+   "seq": 917,
+   "bay": "n6",
+   "count": 1,
+   "from": 0,
+   "cause": "pour p-n6-000"
+  },
+  {
+   "arr": 10.09,
+   "seq": 983,
+   "bay": "n1",
+   "count": 1,
+   "from": 0,
+   "cause": "pour p-n1-000"
+  },
+  {
+   "arr": 10.427,
+   "seq": 1019,
+   "bay": "n5",
+   "count": 1,
+   "from": 0,
+   "cause": "pour p-n5-000"
+  },
+  {
+   "arr": 11.1,
+   "seq": 1091,
+   "bay": "n2",
+   "count": 1,
+   "from": 0,
+   "cause": "pour p-junk-2"
+  },
+  {
+   "arr": 12.394,
+   "seq": 1228,
+   "bay": "n2",
+   "count": 2,
+   "from": 1,
+   "cause": "pour p-n2-000"
+  },
+  {
+   "arr": 17.288,
+   "seq": 1733,
+   "bay": "n3",
+   "count": 2,
+   "from": 1,
+   "cause": "pour p-n3-001"
+  },
+  {
+   "arr": 17.532,
+   "seq": 1758,
+   "bay": "n4",
+   "count": 2,
+   "from": 1,
+   "cause": "pour p-n4-001"
+  },
+  {
+   "arr": 18.038,
+   "seq": 1810,
+   "bay": "n6",
+   "count": 2,
+   "from": 1,
+   "cause": "pour p-n6-001"
+  },
+  {
+   "arr": 19.478,
+   "seq": 1964,
+   "bay": "n1",
+   "count": 2,
+   "from": 1,
+   "cause": "pour p-n1-001"
+  },
+  {
+   "arr": 19.873,
+   "seq": 2005,
+   "bay": "n2",
+   "count": 3,
+   "from": 2,
+   "cause": "pour p-n2-001"
+  },
+  {
+   "arr": 20.217,
+   "seq": 2039,
+   "bay": "n5",
+   "count": 2,
+   "from": 1,
+   "cause": "pour p-n5-001"
+  },
+  {
+   "arr": 23.37,
+   "seq": 2316,
+   "bay": "n1",
+   "count": 1,
+   "from": 2,
+   "cause": "verdict p-n1-000 void"
+  },
+  {
+   "arr": 26.281,
+   "seq": 2576,
+   "bay": "n4",
+   "count": 3,
+   "from": 2,
+   "cause": "pour p-n4-002"
+  },
+  {
+   "arr": 27.543,
+   "seq": 2686,
+   "bay": "n3",
+   "count": 3,
+   "from": 2,
+   "cause": "pour p-n3-002"
+  },
+  {
+   "arr": 28.245,
+   "seq": 2751,
+   "bay": "n1",
+   "count": 2,
+   "from": 1,
+   "cause": "pour p-n1-002"
+  },
+  {
+   "arr": 28.884,
+   "seq": 2819,
+   "bay": "n6",
+   "count": 3,
+   "from": 2,
+   "cause": "pour p-n6-002"
+  },
+  {
+   "arr": 29.386,
+   "seq": 2869,
+   "bay": "n5",
+   "count": 3,
+   "from": 2,
+   "cause": "pour p-n5-002"
+  },
+  {
+   "arr": 29.501,
+   "seq": 2885,
+   "bay": "n2",
+   "count": 4,
+   "from": 3,
+   "cause": "pour p-n2-002"
+  },
+  {
+   "arr": 30,
+   "seq": 2940,
+   "bay": "n2",
+   "count": 3,
+   "from": 4,
+   "cause": "verdict p-n2-001 void"
+  },
+  {
+   "arr": 31,
+   "seq": 3042,
+   "bay": "n1",
+   "count": 1,
+   "from": 2,
+   "cause": "verdict p-n1-001 void"
+  },
+  {
+   "arr": 34,
+   "seq": 3353,
+   "bay": "n2",
+   "count": 4,
+   "from": 3,
+   "cause": "verdict p-n2-001 relabel"
+  },
+  {
+   "arr": 35.52,
+   "seq": 3510,
+   "bay": "n5",
+   "count": 2,
+   "from": 3,
+   "cause": "verdict p-n5-000 void"
+  },
+  {
+   "arr": 36,
+   "seq": 3562,
+   "bay": "n2",
+   "count": 3,
+   "from": 4,
+   "cause": "verdict p-n2-001 void"
+  },
+  {
+   "arr": 36.28,
+   "seq": 3591,
+   "bay": "n3",
+   "count": 4,
+   "from": 3,
+   "cause": "pour p-n3-003"
+  },
+  {
+   "arr": 36.622,
+   "seq": 3625,
+   "bay": "n2",
+   "count": 4,
+   "from": 3,
+   "cause": "pour p-n2-003"
+  },
+  {
+   "arr": 37.634,
+   "seq": 3717,
+   "bay": "n4",
+   "count": 4,
+   "from": 3,
+   "cause": "pour p-n4-003"
+  },
+  {
+   "arr": 38.308,
+   "seq": 3782,
+   "bay": "n5",
+   "count": 3,
+   "from": 2,
+   "cause": "pour p-n5-003"
+  },
+  {
+   "arr": 38.575,
+   "seq": 3802,
+   "bay": "n6",
+   "count": 4,
+   "from": 3,
+   "cause": "pour p-n6-003"
+  },
+  {
+   "arr": 39.565,
+   "seq": 3899,
+   "bay": "n1",
+   "count": 2,
+   "from": 1,
+   "cause": "pour p-n1-003"
+  },
+  {
+   "arr": 41.043,
+   "seq": 4091,
+   "bay": "n4",
+   "count": 3,
+   "from": 4,
+   "cause": "verdict p-n4-001 void"
+  },
+  {
+   "arr": 44.44,
+   "seq": 4446,
+   "bay": "n2",
+   "count": 5,
+   "from": 4,
+   "cause": "verdict p-n2-001 ok"
+  },
+  {
+   "arr": 45.467,
+   "seq": 4553,
+   "bay": "n4",
+   "count": 4,
+   "from": 3,
+   "cause": "pour p-n4-004"
+  },
+  {
+   "arr": 46.969,
+   "seq": 4710,
+   "bay": "n2",
+   "count": 6,
+   "from": 5,
+   "cause": "pour p-n2-004"
+  },
+  {
+   "arr": 47.358,
+   "seq": 4752,
+   "bay": "n3",
+   "count": 5,
+   "from": 4,
+   "cause": "pour p-n3-004"
+  },
+  {
+   "arr": 47.598,
+   "seq": 4778,
+   "bay": "n6",
+   "count": 5,
+   "from": 4,
+   "cause": "pour p-n6-004"
+  },
+  {
+   "arr": 47.926,
+   "seq": 4813,
+   "bay": "n5",
+   "count": 4,
+   "from": 3,
+   "cause": "pour p-n5-004"
+  },
+  {
+   "arr": 49.369,
+   "seq": 4965,
+   "bay": "n1",
+   "count": 3,
+   "from": 2,
+   "cause": "pour p-n1-004"
+  },
+  {
+   "arr": 53.535,
+   "seq": 5347,
+   "bay": "n6",
+   "count": 4,
+   "from": 5,
+   "cause": "verdict p-n6-003 void"
+  },
+  {
+   "arr": 54.397,
+   "seq": 5422,
+   "bay": "n3",
+   "count": 6,
+   "from": 5,
+   "cause": "pour p-n3-005"
+  },
+  {
+   "arr": 55.275,
+   "seq": 5504,
+   "bay": "n2",
+   "count": 7,
+   "from": 6,
+   "cause": "pour p-n2-005"
+  },
+  {
+   "arr": 56.116,
+   "seq": 5576,
+   "bay": "n6",
+   "count": 5,
+   "from": 4,
+   "cause": "pour p-n6-005"
+  },
+  {
+   "arr": 56.448,
+   "seq": 5612,
+   "bay": "n4",
+   "count": 5,
+   "from": 4,
+   "cause": "pour p-n4-005"
+  },
+  {
+   "arr": 57.281,
+   "seq": 5701,
+   "bay": "n1",
+   "count": 4,
+   "from": 3,
+   "cause": "pour p-n1-005"
+  },
+  {
+   "arr": 57.31,
+   "seq": 5705,
+   "bay": "n5",
+   "count": 5,
+   "from": 4,
+   "cause": "pour p-n5-005"
+  },
+  {
+   "arr": 58.077,
+   "seq": 5785,
+   "bay": "n5",
+   "count": 4,
+   "from": 5,
+   "cause": "verdict p-n5-003 void"
+  },
+  {
+   "arr": 61.893,
+   "seq": 6157,
+   "bay": "n4",
+   "count": 4,
+   "from": 5,
+   "cause": "verdict p-n4-004 void"
+  },
+  {
+   "arr": 62.329,
+   "seq": 6194,
+   "bay": "n3",
+   "count": 5,
+   "from": 6,
+   "cause": "verdict p-n3-004 void"
+  },
+  {
+   "arr": 62.899,
+   "seq": 6242,
+   "bay": "n3",
+   "count": 6,
+   "from": 5,
+   "cause": "pour p-n3-006"
+  },
+  {
+   "arr": 63.681,
+   "seq": 6315,
+   "bay": "n2",
+   "count": 6,
+   "from": 7,
+   "cause": "verdict p-n2-003 void"
+  },
+  {
+   "arr": 63.912,
+   "seq": 6331,
+   "bay": "n6",
+   "count": 6,
+   "from": 5,
+   "cause": "pour p-n6-006"
+  },
+  {
+   "arr": 65.434,
+   "seq": 6547,
+   "bay": "n3",
+   "count": 5,
+   "from": 6,
+   "cause": "verdict p-n3-005 void"
+  },
+  {
+   "arr": 65.434,
+   "seq": 6548,
+   "bay": "n5",
+   "count": 5,
+   "from": 4,
+   "cause": "pour p-n5-006"
+  },
+  {
+   "arr": 65.628,
+   "seq": 6574,
+   "bay": "n4",
+   "count": 5,
+   "from": 4,
+   "cause": "pour p-n4-006"
+  },
+  {
+   "arr": 67.007,
+   "seq": 6714,
+   "bay": "n2",
+   "count": 7,
+   "from": 6,
+   "cause": "pour p-n2-006"
+  },
+  {
+   "arr": 67.967,
+   "seq": 6815,
+   "bay": "n1",
+   "count": 5,
+   "from": 4,
+   "cause": "pour p-n1-006"
+  },
+  {
+   "arr": 70,
+   "seq": 7026,
+   "bay": "nowhere",
+   "count": 1,
+   "from": 0,
+   "cause": "pour p-unknown-bay"
+  },
+  {
+   "arr": 70.11,
+   "seq": 7036,
+   "bay": "n5",
+   "count": 4,
+   "from": 5,
+   "cause": "verdict p-n5-004 void"
+  },
+  {
+   "arr": 71.11,
+   "seq": 7138,
+   "bay": "n3",
+   "count": 6,
+   "from": 5,
+   "cause": "pour p-n3-007"
+  },
+  {
+   "arr": 72.333,
+   "seq": 7268,
+   "bay": "n1",
+   "count": 4,
+   "from": 5,
+   "cause": "verdict p-n1-004 void"
+  },
+  {
+   "arr": 73.195,
+   "seq": 7356,
+   "bay": "n6",
+   "count": 7,
+   "from": 6,
+   "cause": "pour p-n6-007"
+  },
+  {
+   "arr": 74.647,
+   "seq": 7512,
+   "bay": "n2",
+   "count": 8,
+   "from": 7,
+   "cause": "pour p-n2-007"
+  },
+  {
+   "arr": 75.332,
+   "seq": 7582,
+   "bay": "n5",
+   "count": 5,
+   "from": 4,
+   "cause": "pour p-n5-007"
+  },
+  {
+   "arr": 75.829,
+   "seq": 7633,
+   "bay": "n4",
+   "count": 6,
+   "from": 5,
+   "cause": "pour p-n4-007"
+  },
+  {
+   "arr": 76.2,
+   "seq": 7670,
+   "bay": "n1",
+   "count": 5,
+   "from": 4,
+   "cause": "pour p-n1-007"
+  },
+  {
+   "arr": 79.557,
+   "seq": 8019,
+   "bay": "n3",
+   "count": 7,
+   "from": 6,
+   "cause": "pour p-n3-008"
+  },
+  {
+   "arr": 81.512,
+   "seq": 8219,
+   "bay": "n6",
+   "count": 8,
+   "from": 7,
+   "cause": "pour p-n6-008"
+  },
+  {
+   "arr": 82.414,
+   "seq": 8313,
+   "bay": "n2",
+   "count": 9,
+   "from": 8,
+   "cause": "pour p-n2-008"
+  },
+  {
+   "arr": 84.349,
+   "seq": 8516,
+   "bay": "n4",
+   "count": 7,
+   "from": 6,
+   "cause": "pour p-n4-008"
+  },
+  {
+   "arr": 84.391,
+   "seq": 8518,
+   "bay": "n1",
+   "count": 6,
+   "from": 5,
+   "cause": "pour p-n1-008"
+  },
+  {
+   "arr": 89.73,
+   "seq": 9069,
+   "bay": "n3",
+   "count": 8,
+   "from": 7,
+   "cause": "pour p-n3-009"
+  }
+ ],
+ "readingB": {
+  "note": "readings A and B agree on every bay"
+ },
+ "naive": {
+  "lastArrivalVerdictWins": {
+   "n1": 7,
+   "n2": 9,
+   "n3": 8,
+   "n4": 6,
+   "n5": 5,
+   "n6": 8,
+   "n9": 0,
+   "nowhere": 1
+  },
+  "shadowCounted": {
+   "n1": 7,
+   "n2": 10,
+   "n3": 9,
+   "n4": 8,
+   "n5": 6,
+   "n6": 18,
+   "n9": 0,
+   "nowhere": 1
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "verdict for a pour that never appears",
+   "id": "p-ghost-999",
+   "seqs": [
+    1187
+   ],
+   "readings": "both: ignored (no pour, no cup)"
+  },
+  {
+   "kind": "verdict arrives before its pour",
+   "id": "p-n5-008",
+   "seqs": [
+    454,
+    8350
+   ],
+   "readings": "both: verdict held and applied when the pour arrives"
+  },
+  {
+   "kind": "pour for unknown stream",
+   "id": "p-unknown-bay",
+   "seqs": [
+    7026
+   ],
+   "readings": "counted under its own stream id (flag)"
+  },
+  {
+   "kind": "counted pour lies entirely in a footage gap (no video of it)",
+   "id": "p-junk-2",
+   "seqs": [
+    1091
+   ],
+   "readings": "both: counted (rules depend only on model + verdict); worth a note"
+  },
+  {
+   "kind": "counted pour lies entirely in a footage gap (no video of it)",
+   "id": "p-n3-002",
+   "seqs": [
+    2686
+   ],
+   "readings": "both: counted (rules depend only on model + verdict); worth a note"
+  },
+  {
+   "kind": "counted pour lies entirely in a footage gap (no video of it)",
+   "id": "p-unknown-bay",
+   "seqs": [
+    7026
+   ],
+   "readings": "both: counted (rules depend only on model + verdict); worth a note"
+  },
+  {
+   "kind": "last-arriving verdict is not the effective one (ordering trap)",
+   "id": "p-n1-001",
+   "seqs": [
+    3042,
+    3080,
+    3249
+   ],
+   "readings": "effective=void@30 (seq 3042); naive last-arrival would give ok"
+  },
+  {
+   "kind": "last-arriving verdict is not the effective one (ordering trap)",
+   "id": "p-n4-002",
+   "seqs": [
+    3637,
+    3937,
+    4085
+   ],
+   "readings": "effective=relabel@39 (seq 3937); naive last-arrival would give void"
+  }
+ ],
+ "dropped": [
+  {
+   "seq": 765,
+   "why": "invalid pour"
+  },
+  {
+   "seq": 1410,
+   "why": "invalid pour"
+  },
+  {
+   "seq": 1496,
+   "why": "unparseable"
+  },
+  {
+   "seq": 1734,
+   "why": "invalid pour"
+  },
+  {
+   "seq": 2056,
+   "why": "invalid pour"
+  },
+  {
+   "seq": 2327,
+   "why": "invalid pour"
+  },
+  {
+   "seq": 2604,
+   "why": "invalid verdict"
+  },
+  {
+   "seq": 2905,
+   "why": "invalid verdict"
+  },
+  {
+   "seq": 4854,
+   "why": "unparseable"
+  },
+  {
+   "seq": 5158,
+   "why": "unparseable"
+  },
+  {
+   "seq": 5735,
+   "why": "bad head/record"
+  },
+  {
+   "seq": 6323,
+   "why": "invalid stream_removed"
+  },
+  {
+   "seq": 7671,
+   "why": "unparseable"
+  }
+ ]
+}

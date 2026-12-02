@@ -1,0 +1,16 @@
+# OS / editor
+.DS_Store
+
+# dependencies and build output
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+coverage/
+
+# env (keep examples)
+.env*
+!.env.example
+
+# synthetic QA recordings: ~200 MB, regenerate with tools/qa/make-recording.mjs
+squeezeway_takehome/tools/recordings/

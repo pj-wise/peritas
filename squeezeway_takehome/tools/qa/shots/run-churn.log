@@ -1,0 +1,72 @@
+t=4.37 sse=live malf=0 counts FAIL late-1:undefined≠0 | c1:-1.0 c2:loading c3:unavailable c4:-1.0 c5:-1.0 c6:loading | states c2=loading,c3=unavailable,c6=loading
+t=5.88 sse=live malf=0 counts FAIL late-1:undefined≠0 | c1:-0.5 c2:-0.5 c3:unavailable c4:-0.5 c5:-0.5 c6:-110.5 | states c3=unavailable,c6=behind(3.7s)
+t=7.40 sse=live malf=0 counts FAIL late-1:undefined≠0 | c1:-0.9 c2:-0.4 c3:unavailable c4:-0.9 c5:-1.9 c6:-110.9 | states c3=unavailable,c6=behind(3.7s)
+t=8.91 sse=reconnecting malf=0 counts FAIL late-1:undefined≠0 | c1:-1.2 c2:-1.2 c3:unavailable c4:-0.2 c5:-1.2 c6:-111.2 | states c3=unavailable,c6=behind(3.7s)
+t=10.42 sse=live malf=0 counts FAIL late-1:undefined≠0 | c1:-0.5 c2:0.1 c3:unavailable c4:-4.5 c5:-1.5 c6:-124.5 | states c3=unavailable,c6=behind(4.2s)
+t=11.93 sse=live malf=0 counts FAIL late-1:undefined≠0 | c1:-0.8 c2:-0.7 c3:unavailable c4:-0.8 c5:-0.8 c6:-150.8 | states c3=unavailable,c6=behind(4.9s)
+t=13.43 sse=live malf=0 counts FAIL late-1:undefined≠0 | c1:-9.0 c2:-0.3 c3:unavailable c4:-2.0 c5:-7.0 c6:-16.0 | states c1=buffering,c3=unavailable,c6=buffering
+t=14.94 sse=live malf=0 counts FAIL late-1:undefined≠0 | c1:-1.2 c2:-0.0 c3:unavailable c4:-1.2 c5:-1.2 c6:-32.2 | states c3=unavailable,c6=buffering
+t=16.45 sse=live malf=1 counts FAIL late-1:undefined≠0 | c1:-1.6 c2:-0.8 c3:unavailable c4:-0.6 c5:-0.6 c6:-49.6 | states c3=unavailable,c6=behind(1.7s)
+t=17.96 sse=live malf=1 counts FAIL late-1:undefined≠0 | c1:-0.8 c2:-0.5 c3:unavailable c4:-0.8 c5:-0.8 c6:-79.8 | states c3=unavailable,c6=behind(2.5s)
+t=19.47 sse=live malf=1 counts FAIL late-1:undefined≠0 | c1:-1.1 c2:-1.2 c3:-1.1 c4:-5.1 c5:-1.1 c6:-101.1 | states c6=behind(3.2s)
+t=20.98 sse=live malf=1 counts FAIL late-1:undefined≠0 | c1:-10.4 c2:-1.0 c3:gap c4:-0.4 c5:-0.4 c6:-122.4 | states c1=buffering,c3=gap,c6=behind(4.0s)
+t=22.49 sse=live malf=1 counts FAIL late-1:undefined≠0 | c1:-1.7 c2:-0.7 c3:gap c4:-0.7 c5:-0.7 c6:-143.7 | states c3=gap,c6=behind(4.7s)
+t=24.00 sse=live malf=1 counts FAIL late-1:undefined≠0 | c1:-1.0 c2:-8.5 c3:gap c4:-1.0 c5:-1.0 c6:-157.0 | states c2=buffering,c3=gap,c6=behind(5.2s)
+shot tools/qa/shots/churn-26s.png
+t=25.51 sse=live malf=1 counts FAIL late-1:undefined≠0 | c1:-0.3 c2:-1.3 c3:gap c4:-0.3 c5:-0.3 c6:-19.3 | states c3=gap,c6=behind(0.6s)
+t=27.06 sse=live malf=1 counts FAIL late-1:undefined≠0 | c1:-0.9 c2:-0.1 c3:gap c4:-0.9 c5:-0.9 c6:-51.9 | states c3=gap,c6=behind(1.6s)
+t=28.57 sse=live malf=1 counts FAIL late-1:undefined≠0 | c1:-1.2 c2:-4.8 c3:gap c4:-1.2 c5:-2.2 c6:-65.2 | states c3=gap,c6=behind(2.1s)
+t=30.08 sse=live malf=1 counts ok | c1:-0.5 c2:-0.6 c3:-0.5 c4:-1.5 c5:-4.5 c6:-94.5 late-1:loading | states c6=behind(3.2s),late-1=loading
+t=31.59 sse=live malf=1 counts ok | c1:-10.8 c2:-3.4 c3:-0.8 c4:-5.8 c5:-2.8 c6:-111.8 late-1:-8.8 | states c1=buffering,c6=behind(3.7s),late-1=buffering
+t=33.11 sse=live malf=3 counts ok | c1:-2.2 c2:-1.1 c3:-1.2 c4:-0.2 c5:-0.2 c6:-138.2 late-1:-1.2 | states c6=behind(4.6s)
+t=34.62 sse=live malf=3 counts ok | c1:-4.5 c2:-0.9 c3:-0.5 c4:-4.5 c5:-4.5 c6:-162.5 late-1:-4.5 | states c1=buffering,c4=buffering,c5=buffering,c6=behind(5.4s),late-1=buffering
+t=36.13 sse=live malf=3 counts ok | c1:-0.9 c2:0.3 c3:-0.9 c4:-0.9 c5:-0.9 c6:-15.9 late-1:-0.9 | states c6=behind(0.4s)
+t=37.64 sse=live malf=3 counts ok | c1:-1.1 c2:-1.4 c3:-1.1 c4:-1.1 c5:-1.1 c6:-37.1 late-1:-1.1 | states c6=behind(1.1s)
+t=39.15 sse=live malf=3 counts ok | c1:-1.5 c2:-2.3 c3:-1.5 c4:-0.5 c5:-0.5 c6:-62.5 late-1:-2.5 | states c6=behind(2.1s)
+t=40.66 sse=live malf=3 counts ok | c1:-0.8 c3:-0.8 c4:-0.8 c5:-2.8 c6:-87.8 late-1:-0.8 | states c6=behind(3.0s)
+t=42.17 sse=live malf=3 counts ok | c1:-9.1 c3:-1.1 c4:-2.1 c5:-4.1 c6:-110.1 late-1:-9.1 | states c1=buffering,c5=buffering,c6=behind(3.6s),late-1=buffering
+t=43.68 sse=live malf=3 counts ok | c1:-4.4 c3:-1.4 c4:-0.4 c5:-1.4 c6:-135.4 late-1:-6.4 | states c6=behind(4.4s)
+shot tools/qa/shots/churn-45s.png
+t=45.19 sse=live malf=3 counts ok | c1:-0.7 c3:-1.7 c4:-0.7 c5:-3.7 c6:-156.7 late-1:-0.7 | states c6=behind(5.2s)
+t=46.74 sse=live malf=3 counts ok | c1:-0.3 c3:-1.3 c4:-1.3 c5:-0.3 c6:-25.3 late-1:-4.3 | states c6=behind(0.8s)
+t=48.26 sse=live malf=5 counts ok | c1:-0.7 c3:-1.7 c4:-0.7 c5:-2.7 c6:-52.7 late-1:-0.7 | states c6=behind(1.6s)
+t=49.77 sse=live malf=5 counts ok | c1:-3.1 c3:-3.1 c4:-1.1 c5:-1.1 c6:-69.1 late-1:-1.1 | states c6=behind(2.2s)
+-- reload at site 51.3 (planned 50)
+t=55.32 sse=live malf=5 counts FAIL c2:undefined≠4 | c1:-0.6 c3:-0.6 c4:-0.6 c5:-0.6 c6:-106.6 late-1:-0.6 | states c6=behind(3.6s)
+t=56.83 sse=live malf=5 counts FAIL c2:undefined≠4 | c1:-0.9 c3:-0.9 c4:-9.9 c5:-0.9 c6:-106.9 late-1:-1.9 | states c4=buffering,c6=behind(3.6s)
+t=58.34 sse=reconnecting malf=6 counts FAIL c2:undefined≠4 | c1:-0.2 c3:-0.2 c4:-1.2 c5:-0.2 c6:-110.2 late-1:-1.2 | states c6=behind(3.7s)
+t=59.85 sse=live malf=6 counts FAIL c2:undefined≠4 | c1:-1.5 c3:-0.5 c4:-0.5 c5:-2.5 c6:-135.5 late-1:-1.5 | states c6=behind(4.4s)
+t=61.36 sse=live malf=6 counts FAIL c2:undefined≠4 | c1:-0.7 c3:-5.7 c4:-0.7 c5:-1.7 c6:-164.7 late-1:-1.7 | states c6=behind(5.4s)
+t=62.87 sse=live malf=6 counts FAIL c2:undefined≠4 | c1:-1.0 c3:-1.0 c4:-1.0 c5:-1.0 c6:behind late-1:-1.0 | states c6=behind(0.3s)
+t=64.38 sse=live malf=6 counts FAIL c2:undefined≠3 | c1:-1.3 c3:-1.3 c4:-1.3 c5:-0.3 c6:-36.3 late-1:-1.3 | states c6=behind(1.1s)
+t=65.88 sse=reconnecting malf=6 counts FAIL c2:undefined≠3 | c1:-8.5 c3:-2.5 c4:-0.5 c5:0.5 c6:-60.5 late-1:-1.5 | states c1=buffering,c6=behind(2.0s)
+t=67.40 sse=live malf=6 counts FAIL c2:undefined≠3 | c1:-0.9 c3:-0.9 c4:-0.9 c5:-0.9 c6:-83.9 late-1:-1.9 | states c6=behind(2.7s)
+t=68.91 sse=live malf=6 counts FAIL c2:undefined≠3 | c1:-0.2 c3:-0.2 c4:-0.2 c5:-0.2 c6:-102.2 late-1:-1.2 | states c6=behind(3.4s)
+shot tools/qa/shots/churn-70s.png
+t=70.41 sse=live malf=6 counts FAIL c2:undefined≠3 | c1:-1.4 c3:-0.4 c4:-0.4 c5:-0.4 c6:-126.4 late-1:-1.4 | states c6=behind(4.2s)
+t=71.98 sse=live malf=6 counts FAIL c2:undefined≠3 | c1:-0.5 c3:-0.5 c4:-0.5 c5:-0.5 c6:-145.5 late-1:-0.5 | states c6=behind(4.7s)
+t=73.49 sse=reconnecting malf=6 counts FAIL c2:undefined≠3 | c1:-8.8 c3:-4.8 c4:-1.8 c5:-1.8 c6:-156.8 late-1:-0.8 | states c1=buffering,c6=behind(5.2s)
+t=75.00 sse=live malf=6 counts FAIL c2:undefined≠3 | c1:-1.0 c3:0.0 c4:-1.0 c5:-1.0 c6:-14.0 late-1:-1.0 | states c6=behind(0.4s)
+t=76.51 sse=live malf=6 counts FAIL c2:undefined≠3 | c1:-0.3 c3:-2.3 c4:-1.3 c5:-1.3 c6:-40.3 late-1:-1.3 | states c6=behind(1.3s)
+t=78.02 sse=live malf=6 counts FAIL c2:undefined≠3 | c1:-6.7 c3:-0.7 c4:-3.7 c5:-0.7 c6:-68.7 late-1:-3.7 | states c4=buffering,c6=behind(2.2s)
+t=79.53 sse=live malf=6 counts FAIL c2:undefined≠3 | c1:-1.0 c3:-2.0 c4:-1.0 c5:0.0 c6:-84.0 late-1:0.0 | states c6=behind(2.7s)
+t=81.04 sse=reconnecting malf=6 counts FAIL c2:undefined≠3 | c1:-0.3 c3:-0.3 c4:-0.3 c5:-1.3 c6:-98.3 late-1:-0.3 | states c6=behind(3.2s)
+t=82.55 sse=live malf=6 counts FAIL c2:undefined≠3 | c1:-2.6 c3:-1.6 c4:-0.6 c5:-0.6 c6:-112.6 late-1:-0.6 | states c6=behind(3.7s)
+t=84.06 sse=live malf=6 counts FAIL c2:undefined≠3 | c1:-0.8 c3:-0.8 c4:-0.8 c5:-0.8 c6:-137.8 late-1:-0.8 | states c6=behind(4.4s)
+t=85.57 sse=live malf=6 counts FAIL c2:undefined≠3 | c1:-4.2 c3:-1.2 c4:-3.2 c5:-1.2 c6:-162.2 late-1:-0.2 | states c6=behind(5.4s)
+t=87.08 sse=live malf=6 counts FAIL c2:undefined≠3 | c1:-0.4 c3:-0.4 c4:-0.4 c5:-0.4 c6:-19.4 late-1:-0.4 | states c6=buffering
+t=88.59 sse=reconnecting malf=6 counts FAIL c2:undefined≠3 | c1:-0.8 c3:-2.8 c4:-0.8 c5:-2.8 c6:-49.8 late-1:-0.8 | states c6=buffering
+t=90.11 sse=live malf=6 counts FAIL c2:undefined≠3 | c1:-2.2 c3:-0.2 c4:-0.2 c5:-1.2 c6:-67.2 late-1:-1.2 | states c6=behind(2.1s)
+final counts {"c1":7,"c3":8,"c4":7,"c5":6,"c6":8,"late-1":5} truth final {"c1":7,"c2":3,"c3":8,"c4":7,"c5":6,"c6":8,"late-1":5}
+offset (frames, + = ahead) per bay:
+  c1         {"n":55,"min":-10.82,"p50":-0.96,"p90":-0.33,"max":-0.18,"mean":-2.21} |off|<=1: 30/55 <=2: 41/55
+  c4         {"n":55,"min":-9.88,"p50":-0.85,"p90":-0.32,"max":-0.17,"mean":-1.39} |off|<=1: 36/55 <=2: 46/55
+  c5         {"n":55,"min":-7.02,"p50":-0.96,"p90":-0.3,"max":0.46,"mean":-1.37} |off|<=1: 30/55 <=2: 44/55
+  c2         {"n":23,"min":-8.49,"p50":-0.8,"p90":-0.03,"max":0.29,"mean":-1.37} |off|<=1: 14/23 <=2: 19/23
+  c6         {"n":53,"min":-164.73,"p50":-101.06,"p90":-25.33,"max":-13.99,"mean":-92.37} |off|<=1: 0/53 <=2: 0/53
+  c3         {"n":39,"min":-5.73,"p50":-0.96,"p90":-0.24,"max":0.01,"mean":-1.29} |off|<=1: 20/39 <=2: 33/39
+  late-1     {"n":37,"min":-9.15,"p50":-1.17,"p90":-0.44,"max":0.05,"mean":-1.86} |off|<=1: 16/37 <=2: 30/37
+spread (frames@30): {"n":55,"min":0,"p50":98,"p90":156,"max":164,"mean":88.53} <=1: 2/55
+COUNTS FAIL 41/385
+errors: 
+  console: Failed to load resource: the server responded with a status of 503 (Service Unavailable)
