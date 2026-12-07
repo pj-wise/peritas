@@ -8,15 +8,16 @@ const GAP = 12;
 /** The picture slot is 16:9: most cameras are, and a portrait camera letterboxes inside it. */
 const SLOT = 9 / 16;
 /** Header + footer height as a fraction of tile width (their type scales with the tile, cqw). */
-const CHROME_K = 0.215;
+const CHROME_K = 0.225;
 /** Fixed part of the chrome (borders), px. */
 const CHROME_PX = 4;
 
 type Layout = { cols: number; rows: number; tw: number; th: number };
 
-/** Columns x rows that maximise the picture for n tiles in w x h. Tiles then fill their cell
- *  (D-412): the grid uses the whole screen, and any spare goes to black letterbox around the
- *  picture, never to empty page below the grid. */
+/** Columns x rows that maximise the picture for n tiles in w x h (D-412). Every tile is exactly
+ *  as wide as its 16:9 picture, so feeds fill their tile edge to edge and all match; spare width
+ *  centres the grid, spare height goes to black above and below the picture, never to empty
+ *  page under the grid. */
 export function layoutFor(n: number, w: number, h: number): Layout {
   let best: Layout = { cols: 1, rows: n, tw: 0, th: 0 };
   for (let c = 1; c <= n; c++) {
@@ -27,9 +28,8 @@ export function layoutFor(n: number, w: number, h: number): Layout {
     const tw = Math.min(colW, (rowH - CHROME_PX) / (SLOT + CHROME_K));
     if (tw > best.tw) best = { cols: c, rows: r, tw, th: tw * (SLOT + CHROME_K) + CHROME_PX };
   }
-  const colW = (w - GAP * (best.cols - 1)) / best.cols;
   const rowH = (h - GAP * (best.rows - 1)) / best.rows;
-  return { ...best, tw: Math.floor(colW), th: Math.floor(rowH) };
+  return { ...best, tw: Math.floor(best.tw), th: Math.floor(rowH) };
 }
 
 export function BayGrid({
@@ -59,7 +59,7 @@ export function BayGrid({
     <div ref={ref} className="min-h-0 flex-1">
       {size.w > 0 && (
         <div
-          className="grid h-full content-start"
+          className="grid h-full content-start justify-center"
           style={{ gap: GAP, gridTemplateColumns: `repeat(${L.cols}, ${L.tw}px)`, gridAutoRows: `${L.th}px` }}
         >
           {ids.map((id) => (
