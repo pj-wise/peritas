@@ -1,9 +1,5 @@
 import type { Metadata } from "next";
 
-import { AppSidebar } from "@/components/shell/app-sidebar";
-import { Navbar } from "@/components/shell/navbar";
-import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
-
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -11,21 +7,13 @@ export const metadata: Metadata = {
   description: "Site operator wall for Squeezeway bays",
 };
 
-// The product shell: sidebar on the left, top bar, and the page inside. Dark,
-// system fonts, nothing that depends on the network at build time. The shell is
-// finished; the page is yours.
+// No product shell around the wall (D-411): the starter's sidebar and top bar linked to
+// pages that don't exist and took space from the cameras. The wall's own header carries
+// the brand, the site and the controls. Dark, system fonts, nothing fetched at build time.
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className="dark">
-      <body className="min-h-screen bg-background text-foreground antialiased">
-        <SidebarProvider defaultOpen={false}>
-          <AppSidebar />
-          <SidebarInset className="flex h-screen flex-col overflow-hidden">
-            <Navbar title="Wall" />
-            {children}
-          </SidebarInset>
-        </SidebarProvider>
-      </body>
+      <body className="flex h-screen flex-col overflow-hidden bg-background text-foreground antialiased">{children}</body>
     </html>
   );
 }

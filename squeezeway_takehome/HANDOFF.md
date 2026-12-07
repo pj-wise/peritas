@@ -24,3 +24,11 @@ cd squeezeway_takehome/wall && npm install && npm run build
 node ../server.js --data ../data/train_01 --app ./out     # http://localhost:8765/app/
 cd ../tools/qa && npm install && npx playwright install chromium   # QA scripts
 ```
+
+With the "Restart day" button (dev only, D-410): run the helper instead of server.js; it runs server.js for you.
+```
+cd squeezeway_takehome && node tools/dev/site-control.mjs   # server.js on :8765, control on :8766
+cd wall && npm run dev                                      # http://localhost:3000/app/ shows the button
+# built wall with the button: http://localhost:8765/app/?control=1
+```
+`wall/.env.local` (NEXT_PUBLIC_SITE_API) and `wall/.env.development.local` (NEXT_PUBLIC_SITE_CONTROL) are gitignored: recreate them on a new machine. Never run `npm run build` while `npm run dev` is running: both write `.next`. Leave `.env.development.local` out of the hand-in zip.

@@ -241,6 +241,24 @@ Choice: click a bay (tile name or settle row) to filter the feed to it; "CSV" do
 Operator reason: settling is "why does bay3 say 8" and "send me the numbers"; both are one click. The shadow toggle is for whoever is judging the second model, so it stays off the wall.
 Owner: lead
 
+## D-410 (lead, dev only) "Restart day" button through a helper, never in a grader's build — PROPOSED
+Situation: PJ wants to replay the recording from the wall. Site time is server.js's clock, which we may not edit and the graders run unmodified, so the browser alone cannot restart a day.
+Choice: `tools/dev/site-control.mjs` runs server.js as a child and offers POST /restart on :8766 (kills it, starts it again without --t0, answers once /manifest is back). The header shows "Restart day" (click, then confirm within 4 s) only when a control URL is set: `NEXT_PUBLIC_SITE_CONTROL` in `.env.development.local` (read by `next dev`, not by `next build`) or `?control=<url|1>` on the page. After a restart the page reloads, since a new day brings a new clock and a new event sequence.
+Operator reason: none; this is for PJ's demos and QA. Graders' builds never render it and never make the request (no console noise).
+Owner: lead · Evidence: tools/qa/restart-button.mjs (button shows, asks to confirm, t0 changes, page reloads); built out/ contains no control URL
+
+## D-411 (lead, UI) No product shell around the wall — PROPOSED
+Situation: the starter's sidebar (Bays, Desk, Reports, Settings) and top bar (a one-item site picker, an "Operator" menu with Profile/Sign out) linked to nothing and took 56 px of height and 48 px of width from the cameras.
+Choice: removed both. The wall's own header carries a brand mark, "Squeezeway", the site id from /manifest, then small-caps-labelled stats (Cups today · Bays · Showing site time) and the controls. Supersedes the shell parts of D-401 and the "navbar shows the site id" note in QA.md.
+Operator reason: a wall display has nowhere to navigate; every pixel goes to cameras and counts. The site id is still on screen.
+Owner: lead
+
+## D-412 (lead, UI) Tiles fill the screen; spare space is black around the picture — PROPOSED
+Situation: tiles sized exactly to the 16:9 picture (D-408) left ~140 px of empty page under the grid at 1920x1080, which read as unfinished.
+Choice: the grid still picks columns × rows that maximise the picture, but each tile then fills its cell; the spare height becomes black letterbox above and below the picture, like a monitor bezel. The frame stays whole and uncropped and the stamp strip uncovered. Replaces D-408's "no black bands" clause. Also: the count no longer flashes a coloured box: the digits glow orange for a new cup and turn red for a void; the feed, settle table and tile footers use the header's small-caps label style; the wall feed shows up to 14 rows.
+Operator reason: the wall looks intentional from 3 m, with no dead strip, and the counts never sit on stray boxes.
+Owner: lead · Evidence: tools/qa/shots/final-{wall,desk}-{1920x1080,1366x768}.png (6 tiles, 6 data-counts, no horizontal scroll, 0 errors)
+
 ## Contract changes
 
 (Requests to change `wall/src/lib/contracts.ts` or another owner's files.)

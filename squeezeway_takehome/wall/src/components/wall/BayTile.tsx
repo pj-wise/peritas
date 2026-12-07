@@ -44,9 +44,10 @@ function CountFlash({ counts, bayId, stale }: { counts: BayCounts; bayId: string
       data-bay={bayId}
       data-count={counts.counted}
       className={cn(
-        "rounded-lg px-2 font-bold leading-none tabular-nums transition-colors duration-700",
-        flash === "up" && "bg-site-accent/25 text-site-accent",
-        flash === "down" && "bg-bad/20 text-bad",
+        // The digits change colour, not a box behind them: a new cup glows brand orange, a void goes red.
+        "inline-block min-w-[2ch] text-right font-bold leading-none tabular-nums transition-[color,text-shadow] duration-700",
+        flash === "up" && "text-site-accent [text-shadow:0_0_0.35em_color-mix(in_oklab,var(--site-accent)_45%,transparent)]",
+        flash === "down" && "text-bad",
         stale && "opacity-50",
       )}
       title={stale ? "Site server unreachable: count as of the last update" : undefined}
@@ -133,9 +134,9 @@ export const BayTile = memo(function BayTile({
         )}
       </div>
 
-      <footer className="flex items-center justify-between gap-2 px-[2.5cqw] py-[0.6cqw]">
+      <footer className="flex items-center justify-between gap-2 border-t border-border px-[2.5cqw] py-[0.8cqw]">
         <div className="flex min-w-0 flex-col text-[clamp(0.7rem,2.7cqw,1.2rem)] leading-snug text-muted-foreground">
-          <span className="uppercase tracking-wide">cups</span>
+          <span className="font-medium tracking-wider uppercase">Cups</span>
           {desk ? (
             <span className="truncate tabular-nums">
               S {counts.bySize.S} · M {counts.bySize.M} · L {counts.bySize.L} · void {counts.voided}

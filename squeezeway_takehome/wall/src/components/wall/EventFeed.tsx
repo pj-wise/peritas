@@ -40,11 +40,13 @@ export function EventFeed({ desk, bay, onClear }: { desk: boolean; bay: string |
   const all = useWall(useShallow(selectFeed(desk ? 60 : 16, desk ? bay : null)));
   const bays = useWall((s) => s.bays);
   // Wall view: only what changes the count or needs attention. Shadow pours and superseded verdicts are desk detail.
-  const items = desk ? all : all.filter((f) => !(f.kind === "pour" && !f.primary) && !(f.kind === "verdict" && f.superseded)).slice(0, 8);
+  const items = desk ? all : all.filter((f) => !(f.kind === "pour" && !f.primary) && !(f.kind === "verdict" && f.superseded)).slice(0, 14);
   return (
-    <section className="flex min-h-0 flex-1 flex-col rounded-xl bg-card ring-1 ring-foreground/10">
-      <div className={cn("flex items-center justify-between gap-2 border-b px-4 py-2", desk ? "text-sm" : "text-xl")}>
-        <h2 className="font-semibold">{desk && bay ? `Events · ${bay}` : "Recent events"}</h2>
+    <section className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl bg-card ring-1 ring-foreground/10">
+      <div className={cn("flex items-center justify-between gap-2 border-b px-4", desk ? "h-9" : "h-12")}>
+        <h2 className={cn("font-medium tracking-wider text-muted-foreground uppercase", desk ? "text-[0.65rem]" : "text-sm")}>
+          {desk && bay ? `Events · ${bay}` : "Recent events"}
+        </h2>
         {desk && bay && (
           <Button variant="ghost" size="xs" onClick={onClear} aria-label="Show all bays">
             All bays <X />
@@ -58,7 +60,9 @@ export function EventFeed({ desk, bay, onClear }: { desk: boolean; bay: string |
             const d = describe(f, bays);
             return (
               <li key={f.key} className={cn("flex items-baseline gap-3 px-4", desk ? "py-1.5 text-sm" : "py-2.5 text-lg")}>
-                <span className="w-14 shrink-0 text-right font-mono tabular-nums text-muted-foreground">{f.siteT.toFixed(1)}s</span>
+                <span className={cn("shrink-0 text-right font-mono tabular-nums text-muted-foreground", desk ? "w-12 text-xs" : "w-16 text-base")}>
+                  {f.siteT.toFixed(1)}s
+                </span>
                 <span className="min-w-0 shrink-0 font-semibold">{f.bay ?? "site"}</span>
                 <span className={cn("min-w-0 truncate", TONE[d.tone])} title={d.text}>
                   {d.text}

@@ -70,7 +70,7 @@ export function SettleTable({ focus, onFocus }: { focus: string | null; onFocus:
   return (
     <section className="rounded-xl bg-card px-3 py-2 ring-1 ring-foreground/10">
       <div className="flex items-center justify-between pb-1">
-        <h2 className="text-sm font-semibold">Settle the day</h2>
+        <h2 className="text-[0.65rem] font-medium tracking-wider text-muted-foreground uppercase">Settle the day</h2>
         <Button variant="ghost" size="xs" onClick={exportCsv} title="Download the per-bay counts as CSV">
           <Download /> CSV
         </Button>

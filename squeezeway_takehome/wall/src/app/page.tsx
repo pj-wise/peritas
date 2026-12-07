@@ -13,7 +13,6 @@ import { createLiveRuntime } from "@/lib/boot";
 import { createFixtureRuntime, SCENARIOS, type ScenarioName } from "@/lib/fixtures";
 import { WallRuntimeProvider, useWall } from "@/lib/runtime";
 import { selectActiveBayIds } from "@/lib/selectors";
-import { setSiteName } from "@/lib/siteName";
 import { cn } from "@/lib/utils";
 
 // The wall. Client-only: live video and a live event stream don't exist on a server
@@ -61,7 +60,7 @@ function Wall() {
     } catch {}
   };
   return (
-    <main ref={mainRef} className="flex min-h-0 flex-1 flex-col gap-3 bg-background p-3">
+    <main ref={mainRef} className={cn("flex min-h-0 flex-1 flex-col bg-background", isDesk ? "gap-3 p-3" : "gap-4 px-5 py-4")}>
       <SiteStatus
         desk={isDesk}
         onToggle={toggle}
@@ -98,13 +97,11 @@ export default function WallPage() {
       return;
     }
     const live = createLiveRuntime();
-    const offSite = live.store.subscribe((st) => setSiteName(st.site));
     live.start();
     // Read-only handle for QA scripts (Playwright reads the clock to check sync).
     (window as unknown as { __wall?: WallRuntime }).__wall = live;
     setRt(live);
     return () => {
-      offSite();
       live.stop();
     };
   }, []);

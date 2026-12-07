@@ -14,7 +14,9 @@ const CHROME_PX = 4;
 
 type Layout = { cols: number; rows: number; tw: number; th: number };
 
-/** Tile size that maximises the picture for n tiles in w x h, with no dead space inside tiles. */
+/** Columns x rows that maximise the picture for n tiles in w x h. Tiles then fill their cell
+ *  (D-412): the grid uses the whole screen, and any spare goes to black letterbox around the
+ *  picture, never to empty page below the grid. */
 export function layoutFor(n: number, w: number, h: number): Layout {
   let best: Layout = { cols: 1, rows: n, tw: 0, th: 0 };
   for (let c = 1; c <= n; c++) {
@@ -25,7 +27,9 @@ export function layoutFor(n: number, w: number, h: number): Layout {
     const tw = Math.min(colW, (rowH - CHROME_PX) / (SLOT + CHROME_K));
     if (tw > best.tw) best = { cols: c, rows: r, tw, th: tw * (SLOT + CHROME_K) + CHROME_PX };
   }
-  return { ...best, tw: Math.floor(best.tw), th: Math.floor(best.th) };
+  const colW = (w - GAP * (best.cols - 1)) / best.cols;
+  const rowH = (h - GAP * (best.rows - 1)) / best.rows;
+  return { ...best, tw: Math.floor(colW), th: Math.floor(rowH) };
 }
 
 export function BayGrid({
@@ -55,7 +59,7 @@ export function BayGrid({
     <div ref={ref} className="min-h-0 flex-1">
       {size.w > 0 && (
         <div
-          className="grid h-full content-start justify-center"
+          className="grid h-full content-start"
           style={{ gap: GAP, gridTemplateColumns: `repeat(${L.cols}, ${L.tw}px)`, gridAutoRows: `${L.th}px` }}
         >
           {ids.map((id) => (
