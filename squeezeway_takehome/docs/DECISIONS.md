@@ -255,7 +255,7 @@ Owner: lead
 
 ## D-412 (lead, UI) Tiles fill the screen; spare space is black around the picture — PROPOSED
 Situation: tiles sized exactly to the 16:9 picture (D-408) left ~140 px of empty page under the grid at 1920x1080, which read as unfinished.
-Choice: the grid still picks columns × rows that maximise the picture; each tile is exactly as wide as its 16:9 picture (so every feed fills its tile edge to edge and all feeds match) and as tall as its row, so spare height becomes black above and below the picture, like a monitor bezel; spare width centres the grid. (First cut stretched tiles to the full column too, which left 16:9 feeds in side bars at some window sizes.) The frame stays whole and uncropped and the stamp strip uncovered. Replaces D-408's "no black bands" clause. Also: the count no longer flashes a coloured box: the digits glow orange for a new cup and turn red for a void; the feed, settle table and tile footers use the header's small-caps label style; the wall feed shows up to 14 rows.
+Choice: the grid still picks columns × rows that maximise the picture; each tile is exactly as wide as its 16:9 picture (so every feed fills its tile edge to edge and all feeds match) and as tall as its row, so spare height becomes black above and below the picture, like a monitor bezel; spare width centres the grid. (First cut stretched tiles to the full column too, which left 16:9 feeds in side bars at some window sizes.) The frame stays whole and uncropped and the stamp strip uncovered. Replaces D-408's "no black bands" clause. On windows with width to spare (tall or narrow: 1440x900, 1713x1315) the count moves to a column beside the picture instead of a footer under it, so the footer's height goes to the picture (+16% picture area at 1713x1315); BayGrid picks whichever layout gives the bigger picture. Also: the count no longer flashes a coloured box: the digits glow orange for a new cup and turn red for a void; the feed, settle table and tile footers use the header's small-caps label style; the wall feed shows up to 14 rows.
 Operator reason: the wall looks intentional from 3 m, with no dead strip, and the counts never sit on stray boxes.
 Owner: lead · Evidence: tools/qa/shots/final-{wall,desk}-{1920x1080,1366x768}.png (6 tiles, 6 data-counts, no horizontal scroll, 0 errors)
 
@@ -264,6 +264,18 @@ Situation: PJ found the wall unpolished and pointed at the style of their own tr
 Choice: tokens in globals.css move from the starter's neutral greys to deep navy surfaces (--background #080b12, --card #0f141d, --border #1e2735) plus a new --inset well colour (stat boxes, video letterbox, chips); status colours become mint/amber/salmon (--ok #5fd8a0, --warn #f2c14e, --bad #f2727f). One `caps` utility (bold, uppercase, 0.1em tracking, muted) labels every stat, tile footer, panel and table head. Numbers are extra-bold with tight tracking. The header is one bordered strip of divided stat cells with the clock in an inset box; Wall/Desk is a pill segmented control (new components/ui/segmented.tsx); tiles, feed and settle table are bordered rounded-2xl panels; desk tile footers show sizes, voids, open verdicts and shadow pours as chips. Detection overlay colours are unchanged.
 Operator reason: one consistent visual language reads as a finished product; bigger, bolder numbers and clearer status colours carry better from 3 m.
 Owner: lead · Evidence: tools/qa/shots/final-*.png, fixture-one-503.png; feed-sizes.mjs passes at 6 viewports
+
+## D-414 (lead) A camera's Retry-After wins over our backoff — PROPOSED
+Situation: bay5 answers 503 until 6 s with Retry-After. The wall waited max(Retry-After, its own growing backoff 2 → 3 → 5 s), so its last failed try was at 4.9 s and the next at 9.4 s: bay5 stayed dark 3.5 s after its camera was back.
+Choice: when a 503 carries a Retry-After, wait exactly that (floor 0.5 s, cap 10 s) and don't grow the backoff; without one, our backoff as before (`wait503` in bayController.ts).
+Operator reason: the camera knows when it will be ready; the bay comes back when the camera does, not seconds later. The floor and cap keep a bad header from hammering or stalling.
+Owner: lead (in video-sync-engineer's bayController.ts) · Evidence: tools/qa/health-trace.mjs — bay5 live at 6.4 s (was 9.8 s); retry.test.ts
+
+## D-415 (lead, UI) Header live count and trouble names settle together — PROPOSED
+Situation: the header's "N of M live" updated at once while the named trouble ("bay5 · Camera down") waited 1 s, so for ~0.6 s it read "6 of 6 live · bay5 · Camera down" in red. The 1 s settle also froze on an old message if the value kept changing. The tile drew "Connecting" over a picture that was already live.
+Choice: count and names settle as one value (1 s), and any change lands within 3 s at most. The tile's centred status card shows only when there is no live picture.
+Operator reason: the wall never contradicts itself, and a status card never hides the footage it describes.
+Owner: lead · Evidence: health-trace.mjs (header and tile agree at every sample)
 
 ## Contract changes
 

@@ -44,6 +44,16 @@ const BEHIND_ENTER_MS = 1500;
 const PREROLL_S = 2.5; // start fetching the next segment this long before it begins
 const BACKOFF_MIN_MS = 2000;
 const BACKOFF_MAX_MS = 10000;
+/** Never hammer a camera faster than this, whatever Retry-After says. */
+const RETRY_FLOOR_MS = 500;
+
+/** How long to wait after a 503 (D-414). The camera's own Retry-After wins when it sends one: it
+ *  knows when it will be ready, and our growing backoff overshot it (bay5 dark 3.5 s past its 6 s
+ *  return in train_01). Without one, our backoff. Capped either way. */
+export function wait503(retryAfterS: number | null | undefined, backoffMs: number): number {
+  const ms = retryAfterS != null && Number.isFinite(retryAfterS) && retryAfterS >= 0 ? retryAfterS * 1000 : backoffMs;
+  return Math.min(BACKOFF_MAX_MS, Math.max(RETRY_FLOOR_MS, ms));
+}
 
 export interface BayControllerDeps {
   video: HTMLVideoElement;
@@ -263,11 +273,10 @@ export function createBayController(d: BayControllerDeps): BayController {
         if (gen !== generation || disposed) return;
         if (r.status === 503) {
           phase = "unavailable";
-          const ra = (r.retryAfter ?? 2) * 1000;
-          const wait = Math.min(BACKOFF_MAX_MS, Math.max(ra, backoffMs));
+          const wait = wait503(r.retryAfter, backoffMs);
           retryAt = now() + wait;
           lastDetail = `HTTP 503, retry in ${Math.round(wait / 1000)} s`;
-          backoffMs = Math.min(BACKOFF_MAX_MS, backoffMs * 1.5);
+          if (r.retryAfter == null) backoffMs = Math.min(BACKOFF_MAX_MS, backoffMs * 1.5);
           return;
         }
         if (r.status === 416) need = Math.max(buf.length + 1, need); // file shorter than asked
@@ -359,7 +368,7 @@ export function createBayController(d: BayControllerDeps): BayController {
       if (gen !== generation || disposed) return;
       if (r.status === 503) {
         phase = "unavailable";
-        const wait = Math.min(BACKOFF_MAX_MS, Math.max((r.retryAfter ?? 2) * 1000, backoffMs));
+        const wait = wait503(r.retryAfter, backoffMs);
         retryAt = now() + wait;
         lastDetail = `HTTP 503, retry in ${Math.round(wait / 1000)} s`;
         return;

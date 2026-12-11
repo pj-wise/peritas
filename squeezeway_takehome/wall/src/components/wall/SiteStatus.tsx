@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Maximize, Minimize } from "lucide-react";
 import { useShallow } from "zustand/react/shallow";
 import { Button } from "@/components/ui/button";
@@ -23,13 +23,22 @@ function useSiteClock(hz = 4) {
   return t;
 }
 
-/** `value` once it has stopped changing for `ms`. The summary line never flickers. */
-function useSettled<T>(value: T, ms: number): T {
+/** `value` once it has stopped changing for `ms`, so the summary line never flickers. A value that
+ *  keeps changing still lands within `maxMs`: the line can't freeze on an old message. Compare by
+ *  value: pass a string or number. */
+function useSettled<T extends string | number>(value: T, ms: number, maxMs = 3000): T {
   const [v, setV] = useState(value);
+  const firstChange = useRef<number | null>(null);
   useEffect(() => {
-    const t = setTimeout(() => setV(value), ms);
+    if (value === v) {
+      firstChange.current = null;
+      return;
+    }
+    firstChange.current ??= Date.now();
+    const wait = Math.max(0, Math.min(ms, firstChange.current + maxMs - Date.now()));
+    const t = setTimeout(() => setV(value), wait);
     return () => clearTimeout(t);
-  }, [value, ms]);
+  }, [value, v, ms, maxMs]);
   return v;
 }
 
@@ -74,21 +83,25 @@ export function SiteStatus({
   const serverDown = useServerDown();
   const troubleList = useWall(useShallow(selectTrouble));
   // At most 3 named, so the line never wraps on a 1366 laptop; the tiles show the rest.
-  const trouble = useSettled(
-    serverDown ? "" : troubleList.slice(0, 3).join("  ·  ") + (troubleList.length > 3 ? `  · +${troubleList.length - 3} more` : ""),
-    1000,
-  );
+  const troubleNow = serverDown ? "" : troubleList.slice(0, 3).join("  ·  ") + (troubleList.length > 3 ? `  · +${troubleList.length - 3} more` : "");
+  // The live count and the trouble names settle together, so "6 of 6 live" never sits next to
+  // "bay5 · Camera down" while one has caught up and the other hasn't.
+  const settled = useSettled(`${sum.live}|${sum.bays}|${troubleNow}`, 1000);
+  const [liveS, baysS, trouble] = (() => {
+    const [a, b, ...rest] = settled.split("|");
+    return [Number(a), Number(b), rest.join("|")] as const;
+  })();
   const anyBad = /Camera down|Video error/.test(trouble);
   const t = useSiteClock();
   const bad = stream.malformed + stream.unknownType;
 
   let line: { text: string; cls: string };
   if (serverDown) line = { text: "Site server unreachable", cls: "text-bad" };
-  else if (sum.bays === 0) line = { text: "Waiting for bays", cls: "text-muted-foreground" };
-  else if (trouble) line = { text: `${sum.live} of ${sum.bays} live`, cls: anyBad ? "text-bad" : "text-warn" };
-  else if (sum.live === sum.bays) line = { text: `All ${sum.bays} live`, cls: "text-ok" };
-  else if (sum.live === 0) line = { text: "No live footage", cls: "text-muted-foreground" };
-  else line = { text: `${sum.live} of ${sum.bays} live`, cls: "text-muted-foreground" };
+  else if (baysS === 0) line = { text: "Waiting for bays", cls: "text-muted-foreground" };
+  else if (trouble) line = { text: `${liveS} of ${baysS} live`, cls: anyBad ? "text-bad" : "text-warn" };
+  else if (liveS === baysS) line = { text: `All ${baysS} live`, cls: "text-ok" };
+  else if (liveS === 0) line = { text: "No live footage", cls: "text-muted-foreground" };
+  else line = { text: `${liveS} of ${baysS} live`, cls: "text-muted-foreground" };
 
   return (
     <header className="flex shrink-0 items-stretch overflow-hidden rounded-2xl border border-border bg-card">

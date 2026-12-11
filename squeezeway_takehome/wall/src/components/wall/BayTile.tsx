@@ -57,18 +57,24 @@ function CountFlash({ counts, bayId, stale }: { counts: BayCounts; bayId: string
   );
 }
 
+/** Side-column layout: the count column's width as a fraction of the picture's width. */
+export const SIDE_K = 0.26;
+
 export const BayTile = memo(function BayTile({
   id,
   desk,
   showShadow,
   focused,
   onFocus,
+  side = false,
 }: {
   id: string;
   desk: boolean;
   showShadow: boolean;
   focused: boolean;
   onFocus: (id: string) => void;
+  /** Count in a column beside the picture instead of a footer under it (BayGrid picks, D-412). */
+  side?: boolean;
 }) {
   const bay = useWall(selectBay(id)) as Bay;
   const counts = useWall(selectCounts(id));
@@ -116,12 +122,32 @@ export const BayTile = memo(function BayTile({
         <HealthPill health={health} className="text-[clamp(0.75rem,3.2cqw,1.5rem)]" />
       </header>
 
-      <div ref={ref} className="relative flex min-h-0 flex-1 items-center justify-center bg-inset">
+      {side ? (
+        <div className="flex min-h-0 flex-1">
+          {renderVideo()}
+          <aside style={{ width: `${(SIDE_K / (1 + SIDE_K)) * 100}%` }} className="flex shrink-0 flex-col items-end justify-center gap-[1.2cqw] border-l border-border px-[1.6cqw] text-right">
+            <CountBlock counts={counts} bayId={bay.id} stale={stale} desk={desk} side />
+          </aside>
+        </div>
+      ) : (
+        <>
+          {renderVideo()}
+          <footer className="flex items-center justify-between gap-2 border-t border-border px-[2.5cqw] py-[0.8cqw]">
+            <CountBlock counts={counts} bayId={bay.id} stale={stale} desk={desk} />
+          </footer>
+        </>
+      )}
+    </section>
+  );
+
+  function renderVideo() {
+    return (
+      <div ref={ref} className="relative flex min-h-0 min-w-0 flex-1 items-center justify-center bg-inset">
         {box.w > 0 && (
           <div className="relative" style={{ width: box.w, height: box.h }}>
             <BayVideo bay={bay} />
             {picture && !stale && <DetectionOverlay bay={bay} showShadow={showShadow} />}
-            {health.level !== "ok" && health.level !== "warn" && (
+            {!picture && health.level !== "ok" && health.level !== "warn" && (
               // Centered, well below the frame-stamp strip; only when there's no live picture.
               <div className="pointer-events-none absolute inset-x-0 top-1/3 flex flex-col items-center gap-1 text-center">
                 <span className={cn("rounded-lg border border-border bg-card/90 px-3 py-1 text-[clamp(0.9rem,4.5cqw,2rem)] font-bold", troubled ? "text-bad" : "text-muted-foreground")}>
@@ -133,35 +159,53 @@ export const BayTile = memo(function BayTile({
           </div>
         )}
       </div>
-
-      <footer className="flex items-center justify-between gap-2 border-t border-border px-[2.5cqw] py-[0.8cqw]">
-        <div className="flex min-w-0 flex-col gap-[0.6cqw] text-[clamp(0.7rem,2.7cqw,1.2rem)] leading-snug text-muted-foreground">
-          <span className="caps text-[clamp(0.6rem,2.3cqw,1rem)]">Cups</span>
-          {desk ? (
-            // Desk detail as chips, like a ticker's venue tags: sizes, then what the desk still owes.
-            <span className="flex min-w-0 flex-wrap gap-1 text-[0.7rem] font-bold tabular-nums">
-              <Chip>S {counts.bySize.S}</Chip>
-              <Chip>M {counts.bySize.M}</Chip>
-              <Chip>L {counts.bySize.L}</Chip>
-              {counts.voided > 0 && <Chip tone="bad">void {counts.voided}</Chip>}
-              {counts.pendingVerdicts > 0 && <Chip tone="warn">{counts.pendingVerdicts} open</Chip>}
-              {counts.shadowPours > 0 && <Chip tone="shadow">shadow {counts.shadowPours}</Chip>}
-            </span>
-          ) : (
-            counts.lastPour && (
-              <span className="truncate font-medium tabular-nums">
-                last <span className="font-bold text-foreground">{counts.lastPour.size}</span> at {counts.lastPour.tEnd.toFixed(0)} s
-              </span>
-            )
-          )}
-        </div>
-        <div className="text-[clamp(2.25rem,12cqw,7rem)] leading-none">
-          <CountFlash counts={counts} bayId={bay.id} stale={stale} />
-        </div>
-      </footer>
-    </section>
-  );
+    );
+  }
 });
+
+/** "Cups", the count, and the secondary line: under the picture (footer) or beside it (side column). */
+function CountBlock({ counts, bayId, stale, desk, side = false }: { counts: BayCounts; bayId: string; stale: boolean; desk: boolean; side?: boolean }) {
+  const detail = desk ? (
+    // Desk detail as chips, like a ticker's venue tags: sizes, then what the desk still owes.
+    <span className={cn("flex min-w-0 flex-wrap gap-1 text-[0.7rem] font-bold tabular-nums", side && "justify-end")}>
+      <Chip>S {counts.bySize.S}</Chip>
+      <Chip>M {counts.bySize.M}</Chip>
+      <Chip>L {counts.bySize.L}</Chip>
+      {counts.voided > 0 && <Chip tone="bad">void {counts.voided}</Chip>}
+      {counts.pendingVerdicts > 0 && <Chip tone="warn">{counts.pendingVerdicts} open</Chip>}
+      {counts.shadowPours > 0 && <Chip tone="shadow">shadow {counts.shadowPours}</Chip>}
+    </span>
+  ) : (
+    counts.lastPour && (
+      <span className="truncate font-medium tabular-nums">
+        last <span className="font-bold text-foreground">{counts.lastPour.size}</span> at {counts.lastPour.tEnd.toFixed(0)} s
+      </span>
+    )
+  );
+  const label = <span className={cn("caps", side ? "text-[clamp(0.6rem,1.9cqw,1rem)]" : "text-[clamp(0.6rem,2.3cqw,1rem)]")}>Cups</span>;
+  const count = (
+    <div className={cn("flex leading-none", side ? "text-[clamp(2rem,9cqw,6rem)]" : "text-[clamp(2.25rem,12cqw,7rem)]")}>
+      <CountFlash counts={counts} bayId={bayId} stale={stale} />
+    </div>
+  );
+  if (side)
+    return (
+      <>
+        {label}
+        {count}
+        <div className="max-w-full text-[clamp(0.7rem,2.1cqw,1.1rem)] leading-snug text-muted-foreground">{detail}</div>
+      </>
+    );
+  return (
+    <>
+      <div className="flex min-w-0 flex-col gap-[0.6cqw] text-[clamp(0.7rem,2.7cqw,1.2rem)] leading-snug text-muted-foreground">
+        {label}
+        {detail}
+      </div>
+      {count}
+    </>
+  );
+}
 
 const CHIP = {
   plain: "border-border text-foreground/80",
