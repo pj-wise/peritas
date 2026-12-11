@@ -27,17 +27,17 @@ export function useDebouncedHealth(h: TileHealth): TileHealth {
 const rank = (l: HealthLevel) => ({ ok: 0, idle: 1, warn: 2, bad: 3 })[l];
 
 const STYLE: Record<HealthLevel, { cls: string; Icon: typeof CircleCheck }> = {
-  ok: { cls: "bg-ok/15 text-ok ring-ok/40", Icon: CircleCheck },
-  warn: { cls: "bg-warn/15 text-warn ring-warn/50", Icon: CircleAlert },
-  bad: { cls: "bg-bad/20 text-bad ring-bad/60", Icon: CircleX },
-  idle: { cls: "bg-muted text-muted-foreground ring-border", Icon: CircleDashed },
+  ok: { cls: "bg-ok/10 text-ok ring-ok/35", Icon: CircleCheck },
+  warn: { cls: "bg-warn/12 text-warn ring-warn/45", Icon: CircleAlert },
+  bad: { cls: "bg-bad/15 text-bad ring-bad/55", Icon: CircleX },
+  idle: { cls: "bg-inset text-muted-foreground ring-border", Icon: CircleDashed },
 };
 
 export function HealthPill({ health, className }: { health: TileHealth; className?: string }) {
   const { cls, Icon } = STYLE[health.level];
   return (
     <span
-      className={cn("inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 font-semibold whitespace-nowrap ring-1", cls, className)}
+      className={cn("inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 font-bold whitespace-nowrap ring-1", cls, className)}
       title={health.detail ?? undefined}
       data-health={health.level}
     >

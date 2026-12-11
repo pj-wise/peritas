@@ -45,7 +45,7 @@ function CountFlash({ counts, bayId, stale }: { counts: BayCounts; bayId: string
       data-count={counts.counted}
       className={cn(
         // The digits change colour, not a box behind them: a new cup glows brand orange, a void goes red.
-        "inline-block min-w-[2ch] text-right font-bold leading-none tabular-nums transition-[color,text-shadow] duration-700",
+        "inline-block min-w-[2ch] text-right font-extrabold tracking-tight leading-none tabular-nums transition-[color,text-shadow] duration-700",
         flash === "up" && "text-site-accent [text-shadow:0_0_0.35em_color-mix(in_oklab,var(--site-accent)_45%,transparent)]",
         flash === "down" && "text-bad",
         stale && "opacity-50",
@@ -87,8 +87,8 @@ export const BayTile = memo(function BayTile({
   return (
     <section
       className={cn(
-        "@container flex h-full min-h-0 min-w-0 flex-col overflow-hidden rounded-xl bg-card ring-1 transition-shadow",
-        health.level === "bad" ? "ring-2 ring-bad/80" : health.level === "warn" ? "ring-2 ring-warn/70" : "ring-foreground/10",
+        "@container flex h-full min-h-0 min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-card transition-shadow",
+        health.level === "bad" ? "border-bad/70 ring-2 ring-bad/50" : health.level === "warn" ? "border-warn/60 ring-2 ring-warn/40" : "",
         focused && "ring-2 ring-site-accent",
       )}
       aria-label={`Bay ${bay.id}`}
@@ -96,27 +96,27 @@ export const BayTile = memo(function BayTile({
       {/* Trouble tints the whole header band: readable as "that one" from across the room. */}
       <header
         className={cn(
-          "flex items-center justify-between gap-2 px-[2.5cqw] py-[1.1cqw] transition-colors duration-500",
-          health.level === "bad" && "bg-bad/20",
-          health.level === "warn" && "bg-warn/15",
+          "flex items-center justify-between gap-2 border-b border-border px-[2.5cqw] py-[1.1cqw] transition-colors duration-500",
+          health.level === "bad" && "bg-bad/15",
+          health.level === "warn" && "bg-warn/10",
         )}
       >
         {desk ? (
           <button
             type="button"
             onClick={() => onFocus(bay.id)}
-            className="truncate rounded text-left text-[clamp(1rem,5cqw,2.4rem)] leading-tight font-semibold hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+            className="truncate rounded text-left text-[clamp(1rem,5cqw,2.4rem)] leading-tight font-extrabold tracking-tight hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
             title="Show this bay's events"
           >
             {bay.id}
           </button>
         ) : (
-          <h2 className="truncate text-[clamp(1rem,5cqw,2.4rem)] leading-tight font-semibold">{bay.id}</h2>
+          <h2 className="truncate text-[clamp(1rem,5cqw,2.4rem)] leading-tight font-extrabold tracking-tight">{bay.id}</h2>
         )}
         <HealthPill health={health} className="text-[clamp(0.75rem,3.2cqw,1.5rem)]" />
       </header>
 
-      <div ref={ref} className="relative flex min-h-0 flex-1 items-center justify-center bg-black">
+      <div ref={ref} className="relative flex min-h-0 flex-1 items-center justify-center bg-inset">
         {box.w > 0 && (
           <div className="relative" style={{ width: box.w, height: box.h }}>
             <BayVideo bay={bay} />
@@ -124,10 +124,10 @@ export const BayTile = memo(function BayTile({
             {health.level !== "ok" && health.level !== "warn" && (
               // Centered, well below the frame-stamp strip; only when there's no live picture.
               <div className="pointer-events-none absolute inset-x-0 top-1/3 flex flex-col items-center gap-1 text-center">
-                <span className={cn("rounded-md bg-label-bg/85 px-3 py-1 text-[clamp(0.9rem,4.5cqw,2rem)] font-semibold", troubled ? "text-bad" : "text-muted-foreground")}>
+                <span className={cn("rounded-lg border border-border bg-card/90 px-3 py-1 text-[clamp(0.9rem,4.5cqw,2rem)] font-bold", troubled ? "text-bad" : "text-muted-foreground")}>
                   {health.label}
                 </span>
-                {health.detail && <span className="rounded bg-label-bg/85 px-2 text-[clamp(0.7rem,2.8cqw,1.2rem)] text-muted-foreground">{health.detail}</span>}
+                {health.detail && <span className="rounded-md bg-card/90 px-2 text-[clamp(0.7rem,2.8cqw,1.2rem)] font-medium text-muted-foreground">{health.detail}</span>}
               </div>
             )}
           </div>
@@ -135,16 +135,24 @@ export const BayTile = memo(function BayTile({
       </div>
 
       <footer className="flex items-center justify-between gap-2 border-t border-border px-[2.5cqw] py-[0.8cqw]">
-        <div className="flex min-w-0 flex-col text-[clamp(0.7rem,2.7cqw,1.2rem)] leading-snug text-muted-foreground">
-          <span className="font-medium tracking-wider uppercase">Cups</span>
+        <div className="flex min-w-0 flex-col gap-[0.6cqw] text-[clamp(0.7rem,2.7cqw,1.2rem)] leading-snug text-muted-foreground">
+          <span className="caps text-[clamp(0.6rem,2.3cqw,1rem)]">Cups</span>
           {desk ? (
-            <span className="truncate tabular-nums">
-              S {counts.bySize.S} · M {counts.bySize.M} · L {counts.bySize.L} · void {counts.voided}
-              {counts.pendingVerdicts > 0 && ` · ${counts.pendingVerdicts} open`}
-              {counts.shadowPours > 0 && ` · shadow ${counts.shadowPours}`}
+            // Desk detail as chips, like a ticker's venue tags: sizes, then what the desk still owes.
+            <span className="flex min-w-0 flex-wrap gap-1 text-[0.7rem] font-bold tabular-nums">
+              <Chip>S {counts.bySize.S}</Chip>
+              <Chip>M {counts.bySize.M}</Chip>
+              <Chip>L {counts.bySize.L}</Chip>
+              {counts.voided > 0 && <Chip tone="bad">void {counts.voided}</Chip>}
+              {counts.pendingVerdicts > 0 && <Chip tone="warn">{counts.pendingVerdicts} open</Chip>}
+              {counts.shadowPours > 0 && <Chip tone="shadow">shadow {counts.shadowPours}</Chip>}
             </span>
           ) : (
-            counts.lastPour && <span className="truncate tabular-nums">last {counts.lastPour.size} at {counts.lastPour.tEnd.toFixed(0)} s</span>
+            counts.lastPour && (
+              <span className="truncate font-medium tabular-nums">
+                last <span className="font-bold text-foreground">{counts.lastPour.size}</span> at {counts.lastPour.tEnd.toFixed(0)} s
+              </span>
+            )
           )}
         </div>
         <div className="text-[clamp(2.25rem,12cqw,7rem)] leading-none">
@@ -154,3 +162,15 @@ export const BayTile = memo(function BayTile({
     </section>
   );
 });
+
+const CHIP = {
+  plain: "border-border text-foreground/80",
+  bad: "border-bad/40 text-bad",
+  warn: "border-warn/40 text-warn",
+  shadow: "border-det-shadow/40 text-det-shadow",
+};
+
+/** A small bordered tag on the inset colour (desk detail in the tile footer). */
+function Chip({ tone = "plain", children }: { tone?: keyof typeof CHIP; children: React.ReactNode }) {
+  return <span className={cn("rounded-md border bg-inset px-1.5 py-px leading-tight", CHIP[tone])}>{children}</span>;
+}

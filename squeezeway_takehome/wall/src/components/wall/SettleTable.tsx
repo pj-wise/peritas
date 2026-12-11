@@ -27,12 +27,12 @@ function Row({ id, focused, onFocus }: { id: string; focused: boolean; onFocus: 
       onClick={() => onFocus(id)}
       title="Show this bay's events"
     >
-      <th scope="row" className="truncate py-1 pr-2 text-left font-medium">
+      <th scope="row" className="truncate py-1 pr-2 text-left font-bold">
         {id}
         {removed && <span className="ml-1 text-xs">(removed)</span>}
       </th>
       {COLS.map((col) => (
-        <td key={col.key} className={cn("py-1 pl-2 text-right tabular-nums", col.key === "cups" && "font-semibold text-foreground")}>
+        <td key={col.key} className={cn("py-1 pl-2 text-right tabular-nums", col.key === "cups" && "font-extrabold text-foreground")}>
           {col.get(c)}
         </td>
       ))}
@@ -68,9 +68,9 @@ export function SettleTable({ focus, onFocus }: { focus: string | null; onFocus:
     useShallow((s) => COLS.map((col) => ids.reduce((sum, id) => sum + col.get(s.counts[id] ?? EMPTY_COUNTS), 0))),
   );
   return (
-    <section className="rounded-xl bg-card px-3 py-2 ring-1 ring-foreground/10">
+    <section className="rounded-2xl border border-border bg-card px-4 py-3">
       <div className="flex items-center justify-between pb-1">
-        <h2 className="text-[0.65rem] font-medium tracking-wider text-muted-foreground uppercase">Settle the day</h2>
+        <h2 className="caps text-[0.6rem]">Settle the day</h2>
         <Button variant="ghost" size="xs" onClick={exportCsv} title="Download the per-bay counts as CSV">
           <Download /> CSV
         </Button>
@@ -79,11 +79,11 @@ export function SettleTable({ focus, onFocus }: { focus: string | null; onFocus:
         <colgroup>
           <col className="w-[30%]" />
         </colgroup>
-        <thead className="text-xs text-muted-foreground">
+        <thead className="caps text-[0.6rem]">
           <tr>
-            <th className="text-left font-medium">Bay</th>
+            <th className="pb-1 text-left font-bold">Bay</th>
             {COLS.map((col) => (
-              <th key={col.key} className="pl-2 text-right font-medium" title={col.title}>
+              <th key={col.key} className="pb-1 pl-2 text-right font-bold" title={col.title}>
                 {col.label}
               </th>
             ))}
@@ -95,7 +95,7 @@ export function SettleTable({ focus, onFocus }: { focus: string | null; onFocus:
           ))}
         </tbody>
         <tfoot>
-          <tr className="border-t-2 border-border font-semibold">
+          <tr className="border-t-2 border-border font-extrabold">
             <th scope="row" className="py-1 text-left">
               Total
             </th>

@@ -31,6 +31,7 @@ Superseded (no action): D-001 and D-202 (delay 0.5 s) → replaced by D-205 (1.0
 - [ ] **D-410** (lead, dev only) "Restart day" button via tools/dev/site-control.mjs, hidden in a grader's build
 - [ ] **D-411** (lead, UI) Starter sidebar and top bar removed; the wall header carries brand, site, stats, controls
 - [ ] **D-412** (lead, UI) Tiles fill the screen (black letterbox around the picture); count glows instead of a box
+- [ ] **D-413** (lead, UI) Visual system after PJ's reference app: navy panels, caps labels, extra-bold numbers, segmented Wall/Desk
 - [ ] **D-402** (lead, UI) Health pills are debounced: trouble shows after 1 s, recovery after 1.5 s
 - [ ] **D-403** (lead, UI) Removed bays leave the grid but keep their count on screen
 - [ ] **D-404** (lead, UI) Wall feed shows only what moves a count or needs attention

@@ -14,6 +14,7 @@
   --color-warn: var(--warn);
   --color-bad: var(--bad);
   --color-site-accent: var(--site-accent);
+  --color-inset: var(--inset);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-sans);
@@ -135,15 +136,32 @@
   --det-hand: #38c8ff;
   --det-shadow: #b388ff;
   --label-bg: #101214;
-  /* status */
-  --ok: #6cc070;
-  --warn: #e0b341;
-  --bad: #e45c5c;
+  /* status: mint, amber, salmon (D-413) */
+  --ok: #5fd8a0;
+  --warn: #f2c14e;
+  --bad: #f2727f;
   /* the brand orange, for the one thing on screen that should pull the eye */
   --site-accent: #f58c14;
 }
 
+/* D-413: deep navy surfaces with thin blue-grey edges instead of the starter's neutral greys.
+   --inset is the darker well inside a panel: stat boxes, the video letterbox, chips. */
 .dark {
+  --background: #080b12;
+  --foreground: #e9eef6;
+  --card: #0f141d;
+  --card-foreground: #e9eef6;
+  --popover: #0f141d;
+  --popover-foreground: #e9eef6;
+  --secondary: #172030;
+  --secondary-foreground: #e9eef6;
+  --muted: #172030;
+  --muted-foreground: #8792a6;
+  --accent: #1a2333;
+  --accent-foreground: #e9eef6;
+  --border: #1e2735;
+  --input: #273244;
+  --inset: #0a0e16;
   --primary: var(--site-accent);
   --primary-foreground: #141518;
   --ring: var(--site-accent);
@@ -159,4 +177,12 @@
   html {
     @apply font-sans;
   }
+}
+/* D-413: the one label style on the page (header stats, tile footers, panel titles, table heads).
+   Bold, uppercase, wide tracking, muted. Size is set where it's used: wall vs desk differ. */
+@utility caps {
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
 }

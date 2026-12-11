@@ -259,6 +259,12 @@ Choice: the grid still picks columns × rows that maximise the picture; each til
 Operator reason: the wall looks intentional from 3 m, with no dead strip, and the counts never sit on stray boxes.
 Owner: lead · Evidence: tools/qa/shots/final-{wall,desk}-{1920x1080,1366x768}.png (6 tiles, 6 data-counts, no horizontal scroll, 0 errors)
 
+## D-413 (lead, UI) Visual system: navy panels, caps labels, extra-bold numbers — PROPOSED
+Situation: PJ found the wall unpolished and pointed at the style of their own trading dashboard as the reference.
+Choice: tokens in globals.css move from the starter's neutral greys to deep navy surfaces (--background #080b12, --card #0f141d, --border #1e2735) plus a new --inset well colour (stat boxes, video letterbox, chips); status colours become mint/amber/salmon (--ok #5fd8a0, --warn #f2c14e, --bad #f2727f). One `caps` utility (bold, uppercase, 0.1em tracking, muted) labels every stat, tile footer, panel and table head. Numbers are extra-bold with tight tracking. The header is one bordered strip of divided stat cells with the clock in an inset box; Wall/Desk is a pill segmented control (new components/ui/segmented.tsx); tiles, feed and settle table are bordered rounded-2xl panels; desk tile footers show sizes, voids, open verdicts and shadow pours as chips. Detection overlay colours are unchanged.
+Operator reason: one consistent visual language reads as a finished product; bigger, bolder numbers and clearer status colours carry better from 3 m.
+Owner: lead · Evidence: tools/qa/shots/final-*.png, fixture-one-503.png; feed-sizes.mjs passes at 6 viewports
+
 ## Contract changes
 
 (Requests to change `wall/src/lib/contracts.ts` or another owner's files.)

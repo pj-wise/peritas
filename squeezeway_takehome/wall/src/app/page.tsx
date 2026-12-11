@@ -60,7 +60,7 @@ function Wall() {
     } catch {}
   };
   return (
-    <main ref={mainRef} className={cn("flex min-h-0 flex-1 flex-col bg-background", isDesk ? "gap-3 p-3" : "gap-4 px-5 py-4")}>
+    <main ref={mainRef} className={cn("flex min-h-0 flex-1 flex-col bg-background", isDesk ? "gap-3 p-3" : "gap-3 px-4 py-3")}>
       <SiteStatus
         desk={isDesk}
         onToggle={toggle}
