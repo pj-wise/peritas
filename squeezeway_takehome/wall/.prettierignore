@@ -1,0 +1,7 @@
+.next
+out
+node_modules
+package-lock.json
+src/lib/events/__fixtures__
+tools/qa/shots
+tools/qa/truth

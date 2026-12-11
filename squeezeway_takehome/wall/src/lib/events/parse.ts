@@ -59,7 +59,11 @@ const fail = (reason: string): never => {
 };
 
 /** Parse one SSE `data:` payload. */
-export function parseRecord(data: string, seq: number, modelInput: ModelInputSize | null): ParseResult {
+export function parseRecord(
+  data: string,
+  seq: number,
+  modelInput: ModelInputSize | null,
+): ParseResult {
   let value: unknown;
   try {
     value = JSON.parse(data);
@@ -70,10 +74,15 @@ export function parseRecord(data: string, seq: number, modelInput: ModelInputSiz
 }
 
 /** Validate an already-decoded record. */
-export function parseValue(value: unknown, seq: number, modelInput: ModelInputSize | null): ParseResult {
+export function parseValue(
+  value: unknown,
+  seq: number,
+  modelInput: ModelInputSize | null,
+): ParseResult {
   if (!isObj(value)) return { ok: false, kind: "malformed", reason: "not an object", bay: null };
   const bay = isId(value.stream) ? value.stream : null;
-  if (typeof value.type !== "string" || !value.type) return { ok: false, kind: "malformed", reason: "missing type", bay };
+  if (typeof value.type !== "string" || !value.type)
+    return { ok: false, kind: "malformed", reason: "missing type", bay };
   try {
     switch (value.type) {
       case "det":
@@ -86,12 +95,20 @@ export function parseValue(value: unknown, seq: number, modelInput: ModelInputSi
         return { ok: true, record: parseStreamAdded(value) };
       case "stream_removed":
         if (!isId(value.stream)) fail("stream_removed: bad stream");
-        return { ok: true, record: { type: "stream_removed", bay: value.stream as string, t: optTime(value.t) } };
+        return {
+          ok: true,
+          record: { type: "stream_removed", bay: value.stream as string, t: optTime(value.t) },
+        };
       default:
         return { ok: false, kind: "unknown", type: value.type, bay };
     }
   } catch (e) {
-    return { ok: false, kind: "malformed", reason: e instanceof Bad ? e.message : "invalid record", bay };
+    return {
+      ok: false,
+      kind: "malformed",
+      reason: e instanceof Bad ? e.message : "invalid record",
+      bay,
+    };
   }
 }
 
@@ -116,7 +133,8 @@ function parseDet(r: Obj, mi: ModelInputSize | null): ValidRecord {
     const conf = primary ? o.conf : o.score;
     const track = primary ? o.track : o.track_id;
     const bbox = primary ? o.bbox : o.box_xyxy;
-    if (typeof cls !== "string" || cls.trim() === "" || cls.length > 64) fail(`det: box ${i} bad class`);
+    if (typeof cls !== "string" || cls.trim() === "" || cls.length > 64)
+      fail(`det: box ${i} bad class`);
     if (!isNum(conf) || conf < 0 || conf > 1) fail(`det: box ${i} bad conf`);
     if (!isNum(track)) fail(`det: box ${i} bad track`);
     const res = checkBbox(bbox, mi);
@@ -127,21 +145,36 @@ function parseDet(r: Obj, mi: ModelInputSize | null): ValidRecord {
   });
   return {
     type: "det",
-    det: { bay: r.stream as string, model: r.model as string, t: r.t as number, frameIdx: r.frame_idx as number, boxes },
+    det: {
+      bay: r.stream as string,
+      model: r.model as string,
+      t: r.t as number,
+      frameIdx: r.frame_idx as number,
+      boxes,
+    },
     clampedBoxes: clamped,
   };
 }
 
-function checkBbox(v: unknown, mi: ModelInputSize | null): string | { box: DetBox["bbox"]; wasClamped: boolean } {
+function checkBbox(
+  v: unknown,
+  mi: ModelInputSize | null,
+): string | { box: DetBox["bbox"]; wasClamped: boolean } {
   if (!Array.isArray(v) || v.length !== 4 || !v.every(isNum)) return "bbox not 4 numbers";
   let [x1, y1, x2, y2] = v as number[];
   if (x2 <= x1 || y2 <= y1) return "bbox inverted or empty";
   if (!mi) return { box: [x1, y1, x2, y2], wasClamped: false };
   const tx = mi.width * EDGE_TOLERANCE_FRACTION;
   const ty = mi.height * EDGE_TOLERANCE_FRACTION;
-  if (x1 < -tx || y1 < -ty || x2 > mi.width + tx || y2 > mi.height + ty) return "bbox outside model input";
+  if (x1 < -tx || y1 < -ty || x2 > mi.width + tx || y2 > mi.height + ty)
+    return "bbox outside model input";
   const c = (n: number, max: number) => Math.min(max, Math.max(0, n));
-  const out: DetBox["bbox"] = [c(x1, mi.width), c(y1, mi.height), c(x2, mi.width), c(y2, mi.height)];
+  const out: DetBox["bbox"] = [
+    c(x1, mi.width),
+    c(y1, mi.height),
+    c(x2, mi.width),
+    c(y2, mi.height),
+  ];
   const wasClamped = out[0] !== x1 || out[1] !== y1 || out[2] !== x2 || out[3] !== y2;
   [x1, y1, x2, y2] = out;
   if (x2 <= x1 || y2 <= y1) return "bbox empty after clamp";
@@ -186,7 +219,12 @@ function parseStreamAdded(r: Obj): ValidRecord {
   if (!isId(r.stream)) fail("stream_added: bad stream");
   const spec = validateStreamSpec(r.manifest, r.stream as string);
   if (typeof spec === "string") fail(`stream_added: ${spec}`);
-  return { type: "stream_added", bay: r.stream as string, spec: spec as StreamSpec, t: optTime(r.t) };
+  return {
+    type: "stream_added",
+    bay: r.stream as string,
+    spec: spec as StreamSpec,
+    t: optTime(r.t),
+  };
 }
 
 /** Validates a StreamSpec (from a stream_added record or /manifest). Returns a reason string if bad. */
@@ -201,7 +239,14 @@ export function validateStreamSpec(v: unknown, expectedId?: string): StreamSpec 
   if (!Array.isArray(v.segments)) return "no segments";
   const segments: Segment[] = [];
   for (const s of v.segments as unknown[]) {
-    if (!isObj(s) || !isTime(s.file_t) || !isTime(s.site_t) || !isNum(s.duration) || s.duration <= 0) return "bad segment";
+    if (
+      !isObj(s) ||
+      !isTime(s.file_t) ||
+      !isTime(s.site_t) ||
+      !isNum(s.duration) ||
+      s.duration <= 0
+    )
+      return "bad segment";
     segments.push({ file_t: s.file_t, site_t: s.site_t, duration: s.duration });
   }
   return { id, url: v.url as string, width: v.width, height: v.height, fps: v.fps, segments };

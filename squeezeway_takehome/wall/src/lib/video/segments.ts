@@ -19,25 +19,37 @@ function valid(segs: readonly Segment[] | null | undefined): Segment[] {
 /** File time shown at site time T, or null when T has no footage (gap, before, after). */
 export function siteToFile(segs: readonly Segment[] | null | undefined, T: number): number | null {
   if (!Number.isFinite(T)) return null;
-  for (const g of valid(segs)) if (g.site_t <= T && T < g.site_t + g.duration) return g.file_t + (T - g.site_t);
+  for (const g of valid(segs))
+    if (g.site_t <= T && T < g.site_t + g.duration) return g.file_t + (T - g.site_t);
   return null;
 }
 
 /** Site time of a media (file) time, or null when the file time is outside every segment.
  *  A frame exactly on a segment's end maps to that segment (the last frame before a gap). */
-export function fileToSite(segs: readonly Segment[] | null | undefined, mediaTime: number): number | null {
+export function fileToSite(
+  segs: readonly Segment[] | null | undefined,
+  mediaTime: number,
+): number | null {
   if (!Number.isFinite(mediaTime)) return null;
   const vs = valid(segs);
-  for (const g of vs) if (g.file_t <= mediaTime && mediaTime < g.file_t + g.duration) return g.site_t + (mediaTime - g.file_t);
+  for (const g of vs)
+    if (g.file_t <= mediaTime && mediaTime < g.file_t + g.duration)
+      return g.site_t + (mediaTime - g.file_t);
   // Tolerate a frame that lands a hair past a segment end (rounding in the container).
-  for (const g of vs) if (mediaTime >= g.file_t + g.duration && mediaTime - (g.file_t + g.duration) < 0.05) return g.site_t + (mediaTime - g.file_t);
+  for (const g of vs)
+    if (mediaTime >= g.file_t + g.duration && mediaTime - (g.file_t + g.duration) < 0.05)
+      return g.site_t + (mediaTime - g.file_t);
   return null;
 }
 
 /** Earliest segment start strictly after T (site time), or null if none. */
-export function nextSegmentStart(segs: readonly Segment[] | null | undefined, T: number): number | null {
+export function nextSegmentStart(
+  segs: readonly Segment[] | null | undefined,
+  T: number,
+): number | null {
   let best: number | null = null;
-  for (const g of valid(segs)) if (g.site_t > T && (best == null || g.site_t < best)) best = g.site_t;
+  for (const g of valid(segs))
+    if (g.site_t > T && (best == null || g.site_t < best)) best = g.site_t;
   return best;
 }
 
@@ -71,6 +83,7 @@ export function fileEnd(segs: readonly Segment[] | null | undefined): number {
 /** File time of the newest footage that exists at site time `now` (the camera's live edge), or -1. */
 export function liveFileEdge(segs: readonly Segment[] | null | undefined, now: number): number {
   let edge = -1;
-  for (const g of valid(segs)) if (now >= g.site_t) edge = Math.max(edge, g.file_t + Math.min(g.duration, now - g.site_t));
+  for (const g of valid(segs))
+    if (now >= g.site_t) edge = Math.max(edge, g.file_t + Math.min(g.duration, now - g.site_t));
   return edge;
 }

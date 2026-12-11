@@ -18,7 +18,12 @@ describe("det buffers", () => {
   it("keeps t order with out-of-order inserts", () => {
     const r = createDetRegistry();
     for (const t of [0.2, 0.0667, 0.1333, 0.0]) r.feed(det(t));
-    expect(r.get("b").list("m1").map((d) => d.t)).toEqual([0.0, 0.0667, 0.1333, 0.2]);
+    expect(
+      r
+        .get("b")
+        .list("m1")
+        .map((d) => d.t),
+    ).toEqual([0.0, 0.0667, 0.1333, 0.2]);
     expect(r.get("b").size).toBe(4);
     expect(r.get("b").newestT("m1")).toBe(0.2);
   });
@@ -55,10 +60,20 @@ describe("det buffers", () => {
     r.get("b").pruneBefore(5);
     expect(r.get("b").list("m1")[0].t).toBe(5);
     r.feed(det(9 + RETAIN_S + 1));
-    expect(r.get("b").list("m1").every((d) => d.t >= 10)).toBe(true);
+    expect(
+      r
+        .get("b")
+        .list("m1")
+        .every((d) => d.t >= 10),
+    ).toBe(true);
     // far older than retention: ignored
     r.feed(det(0));
-    expect(r.get("b").list("m1").some((d) => d.t === 0)).toBe(false);
+    expect(
+      r
+        .get("b")
+        .list("m1")
+        .some((d) => d.t === 0),
+    ).toBe(false);
     expect(r.get("b").newestT("m1")).toBe(9 + RETAIN_S + 1);
   });
   it("late count: dets arriving at/after their frame was presented", () => {

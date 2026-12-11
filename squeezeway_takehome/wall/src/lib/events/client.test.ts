@@ -30,7 +30,15 @@ class FakeES {
   }
 }
 
-const pour = (id: string) => ({ type: "pour", id, stream: "k1", model: "v1", t_start: 1, t_end: 2, size: "M" });
+const pour = (id: string) => ({
+  type: "pour",
+  id,
+  stream: "k1",
+  model: "v1",
+  t_start: 1,
+  t_end: 2,
+  size: "M",
+});
 
 describe("event client", () => {
   beforeEach(() => {
@@ -121,7 +129,12 @@ describe("event client", () => {
 
   it("does nothing harmful without EventSource (node)", () => {
     const store = createWallStore();
-    const client = createEventClient({ store, dets: fakeDets(), resolveUrl: (p) => p, siteNow: () => NaN });
+    const client = createEventClient({
+      store,
+      dets: fakeDets(),
+      resolveUrl: (p) => p,
+      siteNow: () => NaN,
+    });
     expect(() => client.start()).not.toThrow();
     vi.advanceTimersByTime(200);
     expect(store.getState().stream.status).toBe("down");

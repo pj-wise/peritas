@@ -23,9 +23,20 @@ for (const tgt of targets) {
   const [bay, tStr] = tgt.split("@");
   const T = Number(tStr);
   const stream = R.manifest.streams.find((s) => s.id === bay);
-  if (!stream) { console.warn("no stream", bay); continue; }
-  const dets = R.lines.map((l) => l.rec).filter((r) => r && r.type === "det" && r.stream === bay && r.model === primary && Array.isArray(r.boxes));
-  const det = dets.reduce((best, d) => (!best || Math.abs(d.t - T) < Math.abs(best.t - T) ? d : best), null);
+  if (!stream) {
+    console.warn("no stream", bay);
+    continue;
+  }
+  const dets = R.lines
+    .map((l) => l.rec)
+    .filter(
+      (r) =>
+        r && r.type === "det" && r.stream === bay && r.model === primary && Array.isArray(r.boxes),
+    );
+  const det = dets.reduce(
+    (best, d) => (!best || Math.abs(d.t - T) < Math.abs(best.t - T) ? d : best),
+    null,
+  );
   const seg = stream.segments.find((s) => det.t >= s.site_t && det.t < s.site_t + s.duration);
   const fileT = seg.file_t + (det.t - seg.site_t);
   const frame = { width: stream.width, height: stream.height };
@@ -35,13 +46,33 @@ for (const tgt of targets) {
   for (const b of det.boxes) {
     const raw = mapBox(b.bbox, R.manifest.model_input, frame);
     const r = raw && belowStrip(raw, keepOut);
-    log.push({ cls: b.cls, bbox: b.bbox, frame: raw && Object.fromEntries(Object.entries(raw).map(([k, v]) => [k, +v.toFixed(1)])), clippedTop: r && raw && r.y1 !== raw.y1 });
+    log.push({
+      cls: b.cls,
+      bbox: b.bbox,
+      frame: raw && Object.fromEntries(Object.entries(raw).map(([k, v]) => [k, +v.toFixed(1)])),
+      clippedTop: r && raw && r.y1 !== raw.y1,
+    });
     if (!r) continue;
-    filters.push(`drawbox=x=${r.x1.toFixed(1)}:y=${r.y1.toFixed(1)}:w=${(r.x2 - r.x1).toFixed(1)}:h=${(r.y2 - r.y1).toFixed(1)}:color=${colours[b.cls] ?? "gray"}:t=2`);
+    filters.push(
+      `drawbox=x=${r.x1.toFixed(1)}:y=${r.y1.toFixed(1)}:w=${(r.x2 - r.x1).toFixed(1)}:h=${(r.y2 - r.y1).toFixed(1)}:color=${colours[b.cls] ?? "gray"}:t=2`,
+    );
   }
   const src = path.join(dir, "streams", path.basename(stream.url));
   const out = path.join(outDir, `${R.name}-${bay}-t${det.t}-overlay.png`);
   // accurate seek: -ss after -i decodes to the exact frame
-  execFileSync("ffmpeg", ["-v", "error", "-y", "-i", src, "-ss", fileT.toFixed(4), "-frames:v", "1", "-vf", filters.join(","), out]);
+  execFileSync("ffmpeg", [
+    "-v",
+    "error",
+    "-y",
+    "-i",
+    src,
+    "-ss",
+    fileT.toFixed(4),
+    "-frames:v",
+    "1",
+    "-vf",
+    filters.join(","),
+    out,
+  ]);
   console.log(out, JSON.stringify({ t: det.t, fileT: +fileT.toFixed(3), keepOut, boxes: log }));
 }

@@ -30,9 +30,13 @@ let restarts = 0;
 let busy = null;
 
 function start() {
-  child = spawn(process.execPath, [path.join(root, "server.js"), "--data", DATA, "--app", APP, "--port", PORT, "--quiet"], {
-    stdio: ["ignore", "inherit", "inherit"],
-  });
+  child = spawn(
+    process.execPath,
+    [path.join(root, "server.js"), "--data", DATA, "--app", APP, "--port", PORT, "--quiet"],
+    {
+      stdio: ["ignore", "inherit", "inherit"],
+    },
+  );
   const me = child;
   me.on("exit", (code, sig) => {
     if (child === me) {
@@ -104,7 +108,9 @@ http
     }
   })
   .listen(CONTROL, () => {
-    console.log(`[site-control] control on http://localhost:${CONTROL}  ·  server.js on http://localhost:${PORT}/app/`);
+    console.log(
+      `[site-control] control on http://localhost:${CONTROL}  ·  server.js on http://localhost:${PORT}/app/`,
+    );
     start();
   });
 

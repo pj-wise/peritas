@@ -19,7 +19,14 @@ export function Segmented<T extends string>({
   "aria-label"?: string;
 }) {
   return (
-    <div role="radiogroup" aria-label={ariaLabel} className={cn("inline-flex items-center gap-0.5 rounded-full border border-border bg-inset p-0.5", className)}>
+    <div
+      role="radiogroup"
+      aria-label={ariaLabel}
+      className={cn(
+        "inline-flex items-center gap-0.5 rounded-full border border-border bg-inset p-0.5",
+        className,
+      )}
+    >
       {options.map((o) => {
         const on = o.value === value;
         return (
@@ -33,7 +40,9 @@ export function Segmented<T extends string>({
             className={cn(
               "rounded-full border font-bold whitespace-nowrap transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/60",
               size === "sm" ? "h-6 px-3 text-xs" : "h-8 px-4 text-sm",
-              on ? "border-foreground/25 bg-card text-foreground shadow-[0_0_0_1px_rgb(0_0_0/0.4)]" : "border-transparent text-muted-foreground hover:text-foreground",
+              on
+                ? "border-foreground/25 bg-card text-foreground shadow-[0_0_0_1px_rgb(0_0_0/0.4)]"
+                : "border-transparent text-muted-foreground hover:text-foreground",
             )}
           >
             {o.label}

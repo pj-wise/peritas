@@ -6,7 +6,9 @@ import { useRuntime } from "@/lib/runtime";
 import { useServerDown } from "./useHeld";
 
 const fmt = (t: number) =>
-  Number.isFinite(t) ? `${String(Math.floor(t / 60)).padStart(2, "0")}:${(t % 60).toFixed(0).padStart(2, "0")}` : "--:--";
+  Number.isFinite(t)
+    ? `${String(Math.floor(t / 60)).padStart(2, "0")}:${(t % 60).toFixed(0).padStart(2, "0")}`
+    : "--:--";
 
 /** Full-width alarm while the site server is unreachable: the counts on screen are frozen, and the
  *  operator must know that from across the room. Planned SSE drops (< 2 s) never show it. */
@@ -25,10 +27,15 @@ export function ServerBanner() {
   }, [down, clock]);
   if (!down) return null;
   return (
-    <div role="alert" className="flex items-center gap-3 rounded-2xl border border-bad/60 bg-bad/15 px-4 py-2.5 text-bad">
+    <div
+      role="alert"
+      className="flex items-center gap-3 rounded-2xl border border-bad/60 bg-bad/15 px-4 py-2.5 text-bad"
+    >
       <CircleX className="size-6 shrink-0" aria-hidden />
       <span className="text-lg font-extrabold">Site server unreachable · reconnecting</span>
-      <span className="text-foreground/80">Counts are frozen as of {fmt(asOf)} site time and will catch up on their own.</span>
+      <span className="text-foreground/80">
+        Counts are frozen as of {fmt(asOf)} site time and will catch up on their own.
+      </span>
     </div>
   );
 }

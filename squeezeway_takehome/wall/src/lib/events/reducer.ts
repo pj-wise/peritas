@@ -21,7 +21,8 @@ export function effectiveVerdict(vs: readonly Verdict[] | undefined): Verdict | 
   let best = vs[0];
   for (let i = 1; i < vs.length; i++) {
     const v = vs[i];
-    if (v.decidedAt > best.decidedAt || (v.decidedAt === best.decidedAt && v.seq > best.seq)) best = v;
+    if (v.decidedAt > best.decidedAt || (v.decidedAt === best.decidedAt && v.seq > best.seq))
+      best = v;
   }
   return best;
 }
@@ -103,8 +104,16 @@ export function createCounter(primary: string): Counter {
   function applyPour(p: Pour, out: BatchOut) {
     const prev = pours.get(p.id);
     if (prev) {
-      if (prev.bay !== p.bay || prev.model !== p.model || prev.size !== p.size || prev.tEnd !== p.tEnd || prev.tStart !== p.tStart)
-        console.warn(`[wall] conflicting duplicate pour ${p.id} (seq ${p.seq}); first copy (seq ${prev.seq}) kept`);
+      if (
+        prev.bay !== p.bay ||
+        prev.model !== p.model ||
+        prev.size !== p.size ||
+        prev.tEnd !== p.tEnd ||
+        prev.tStart !== p.tStart
+      )
+        console.warn(
+          `[wall] conflicting duplicate pour ${p.id} (seq ${p.seq}); first copy (seq ${prev.seq}) kept`,
+        );
       return;
     }
     pours.set(p.id, p);
@@ -136,7 +145,9 @@ export function createCounter(primary: string): Counter {
     if (pour) out.dirty.add(pour.bay);
     const superseded = after !== v;
     const changedMind =
-      !superseded && before !== null && (before.status !== v.status || (v.status === "relabel" && before.size !== v.size));
+      !superseded &&
+      before !== null &&
+      (before.status !== v.status || (v.status === "relabel" && before.size !== v.size));
     out.feed.push({
       kind: "verdict",
       key: `verdict:${v.seq}`,
@@ -178,7 +189,13 @@ export function createCounter(primary: string): Counter {
           out.bays = r.bays;
           out.baysChanged = true;
           if (r.change === "updated") return;
-          out.feed.push({ kind: "stream_added", key: `stream_added:${rec.bay}:${seq ?? at ?? "?"}`, seq, bay: rec.bay, siteT: at ?? 0 });
+          out.feed.push({
+            kind: "stream_added",
+            key: `stream_added:${rec.bay}:${seq ?? at ?? "?"}`,
+            seq,
+            bay: rec.bay,
+            siteT: at ?? 0,
+          });
           return;
         }
         case "stream_removed": {
@@ -186,7 +203,13 @@ export function createCounter(primary: string): Counter {
             // Removed before this page knew it (reload after removal): keep it, as removed.
             out.bays = addPlaceholderBay(out.bays, rec.bay, rec.t);
             out.baysChanged = true;
-            out.feed.push({ kind: "stream_removed", key: `stream_removed:${rec.bay}:${seq ?? "?"}`, seq, bay: rec.bay, siteT: rec.t ?? 0 });
+            out.feed.push({
+              kind: "stream_removed",
+              key: `stream_removed:${rec.bay}:${seq ?? "?"}`,
+              seq,
+              bay: rec.bay,
+              siteT: rec.t ?? 0,
+            });
             return;
           }
           const at = rec.t ?? (Number.isFinite(siteNow) ? siteNow : null);
@@ -198,7 +221,13 @@ export function createCounter(primary: string): Counter {
           if (!r.changed) return;
           out.bays = r.bays;
           out.baysChanged = true;
-          out.feed.push({ kind: "stream_removed", key: `stream_removed:${rec.bay}:${seq ?? at ?? "?"}`, seq, bay: rec.bay, siteT: at ?? 0 });
+          out.feed.push({
+            kind: "stream_removed",
+            key: `stream_removed:${rec.bay}:${seq ?? at ?? "?"}`,
+            seq,
+            bay: rec.bay,
+            siteT: at ?? 0,
+          });
           return;
         }
       }
@@ -216,7 +245,11 @@ export function createCounter(primary: string): Counter {
 }
 
 /** Prepend a batch's items (oldest first) to the store feed (newest first), capped. */
-export function mergeFeed(current: readonly FeedItem[], added: readonly FeedItem[], cap = FEED_CAP): FeedItem[] {
+export function mergeFeed(
+  current: readonly FeedItem[],
+  added: readonly FeedItem[],
+  cap = FEED_CAP,
+): FeedItem[] {
   const out: FeedItem[] = [];
   for (let i = added.length - 1; i >= 0 && out.length < cap; i--) out.push(added[i]);
   for (let i = 0; i < current.length && out.length < cap; i++) out.push(current[i]);

@@ -83,7 +83,10 @@ export function SiteStatus({
   const serverDown = useServerDown();
   const troubleList = useWall(useShallow(selectTrouble));
   // At most 3 named, so the line never wraps on a 1366 laptop; the tiles show the rest.
-  const troubleNow = serverDown ? "" : troubleList.slice(0, 3).join("  ·  ") + (troubleList.length > 3 ? `  · +${troubleList.length - 3} more` : "");
+  const troubleNow = serverDown
+    ? ""
+    : troubleList.slice(0, 3).join("  ·  ") +
+      (troubleList.length > 3 ? `  · +${troubleList.length - 3} more` : "");
   // The live count and the trouble names settle together, so "6 of 6 live" never sits next to
   // "bay5 · Camera down" while one has caught up and the other hasn't.
   const settled = useSettled(`${sum.live}|${sum.bays}|${troubleNow}`, 1000);
@@ -98,7 +101,8 @@ export function SiteStatus({
   let line: { text: string; cls: string };
   if (serverDown) line = { text: "Site server unreachable", cls: "text-bad" };
   else if (baysS === 0) line = { text: "Waiting for bays", cls: "text-muted-foreground" };
-  else if (trouble) line = { text: `${liveS} of ${baysS} live`, cls: anyBad ? "text-bad" : "text-warn" };
+  else if (trouble)
+    line = { text: `${liveS} of ${baysS} live`, cls: anyBad ? "text-bad" : "text-warn" };
   else if (liveS === baysS) line = { text: `All ${baysS} live`, cls: "text-ok" };
   else if (liveS === 0) line = { text: "No live footage", cls: "text-muted-foreground" };
   else line = { text: `${liveS} of ${baysS} live`, cls: "text-muted-foreground" };
@@ -116,8 +120,12 @@ export function SiteStatus({
           S
         </div>
         <div className="flex flex-col gap-1 leading-none">
-          <span className={cn("font-extrabold tracking-tight", desk ? "text-base" : "text-xl")}>Squeezeway</span>
-          <span className={cn("caps", desk ? "text-[0.6rem]" : "text-xs")}>{site ?? "Connecting…"}</span>
+          <span className={cn("font-extrabold tracking-tight", desk ? "text-base" : "text-xl")}>
+            Squeezeway
+          </span>
+          <span className={cn("caps", desk ? "text-[0.6rem]" : "text-xs")}>
+            {site ?? "Connecting…"}
+          </span>
         </div>
       </div>
 
@@ -129,7 +137,15 @@ export function SiteStatus({
         <span className="flex min-w-0 items-baseline gap-x-4">
           <span className={cn("shrink-0", line.cls)}>{line.text}</span>
           {trouble && (
-            <span className={cn("truncate font-bold", desk ? "text-sm" : "text-xl", anyBad ? "text-bad" : "text-warn")}>{trouble}</span>
+            <span
+              className={cn(
+                "truncate font-bold",
+                desk ? "text-sm" : "text-xl",
+                anyBad ? "text-bad" : "text-warn",
+              )}
+            >
+              {trouble}
+            </span>
           )}
           {desk && bad > 0 && (
             <span
@@ -142,19 +158,39 @@ export function SiteStatus({
         </span>
       </Stat>
 
-      <div className={cn("flex shrink-0 items-center border-l border-border", desk ? "gap-3 px-3" : "gap-4 px-5")}>
+      <div
+        className={cn(
+          "flex shrink-0 items-center border-l border-border",
+          desk ? "gap-3 px-3" : "gap-4 px-5",
+        )}
+      >
         {desk && hasShadow && (
           <label className="flex cursor-pointer items-center gap-2 text-xs font-semibold text-muted-foreground">
             <Switch size="sm" checked={showShadow} onCheckedChange={(v: boolean) => onShadow(v)} />
             <span>
-              Shadow boxes <span className="inline-block size-2 rounded-full bg-det-shadow align-middle" aria-hidden />
+              Shadow boxes{" "}
+              <span
+                className="inline-block size-2 rounded-full bg-det-shadow align-middle"
+                aria-hidden
+              />
             </span>
           </label>
         )}
         {/* The clock sits in its own inset box, like a ticker. */}
-        <div className={cn("flex flex-col items-center rounded-xl border border-border bg-inset leading-none", desk ? "gap-1 px-3 py-1.5" : "gap-1.5 px-4 py-2")}>
-          <span className={cn("font-mono font-extrabold tabular-nums", desk ? "text-xl" : "text-4xl")}>{fmt(t)}</span>
-          <span className={cn("caps", desk ? "text-[0.55rem]" : "text-[0.65rem]")}>showing site time</span>
+        <div
+          className={cn(
+            "flex flex-col items-center rounded-xl border border-border bg-inset leading-none",
+            desk ? "gap-1 px-3 py-1.5" : "gap-1.5 px-4 py-2",
+          )}
+        >
+          <span
+            className={cn("font-mono font-extrabold tabular-nums", desk ? "text-xl" : "text-4xl")}
+          >
+            {fmt(t)}
+          </span>
+          <span className={cn("caps", desk ? "text-[0.55rem]" : "text-[0.65rem]")}>
+            showing site time
+          </span>
         </div>
         <div className="flex items-center gap-2">
           <RestartDay />
@@ -175,7 +211,11 @@ export function SiteStatus({
             onChange={onToggle}
             options={[
               { value: "wall", label: "Wall", title: "Big counts, for the wall display" },
-              { value: "desk", label: "Desk", title: "Detail and the settle table, for the laptop" },
+              {
+                value: "desk",
+                label: "Desk",
+                title: "Detail and the settle table, for the laptop",
+              },
             ]}
           />
         </div>
@@ -197,9 +237,22 @@ function Stat({
   children: React.ReactNode;
 }) {
   return (
-    <div className={cn("flex flex-col justify-center border-l border-border", desk ? "gap-1 px-4 py-2" : "gap-2 px-6 py-3", className)}>
+    <div
+      className={cn(
+        "flex flex-col justify-center border-l border-border",
+        desk ? "gap-1 px-4 py-2" : "gap-2 px-6 py-3",
+        className,
+      )}
+    >
       <span className={cn("caps", desk ? "text-[0.6rem]" : "text-xs")}>{label}</span>
-      <span className={cn("leading-none font-extrabold tracking-tight tabular-nums", desk ? "text-2xl" : "text-5xl")}>{children}</span>
+      <span
+        className={cn(
+          "leading-none font-extrabold tracking-tight tabular-nums",
+          desk ? "text-2xl" : "text-5xl",
+        )}
+      >
+        {children}
+      </span>
     </div>
   );
 }

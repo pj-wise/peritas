@@ -9,7 +9,11 @@ function RemovedBay({ id }: { id: string }) {
   const at = useWall(selectBay(id))?.removedAt ?? null;
   return (
     <span className="rounded-lg border border-border bg-card px-2 py-0.5 font-medium">
-      {id} · <span data-bay={id} data-count={n} className="font-extrabold text-foreground tabular-nums">{n}</span> {n === 1 ? "cup" : "cups"}
+      {id} ·{" "}
+      <span data-bay={id} data-count={n} className="font-extrabold text-foreground tabular-nums">
+        {n}
+      </span>{" "}
+      {n === 1 ? "cup" : "cups"}
       {at != null && ` · off at ${at.toFixed(0)} s`}
     </span>
   );
@@ -22,7 +26,9 @@ export function RemovedBays() {
   return (
     <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
       <span className="caps text-xs">Removed</span>
-      {ids.map((id) => <RemovedBay key={id} id={id} />)}
+      {ids.map((id) => (
+        <RemovedBay key={id} id={id} />
+      ))}
     </div>
   );
 }

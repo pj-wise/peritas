@@ -3,7 +3,15 @@
 // lib/clock and lib/video write their health. Detections never live here.
 
 import { createStore } from "zustand/vanilla";
-import type { Bay, BayId, ClockSnapshot, Manifest, StreamHealth, WallState, WallStoreApi } from "../contracts";
+import type {
+  Bay,
+  BayId,
+  ClockSnapshot,
+  Manifest,
+  StreamHealth,
+  WallState,
+  WallStoreApi,
+} from "../contracts";
 import { validateStreamSpec } from "../events/parse";
 import { primaryFromDefaults, removeBay, renumberManifestFirst, upsertBay } from "./bays";
 
@@ -79,7 +87,11 @@ export function createWallStore(): WallStoreApi {
         const known = bays[spec.id];
         // Revive a removed bay only if the manifest newly lists it.
         if (known?.lifecycle === "removed" && prevManifestIds?.has(spec.id)) continue;
-        bays = upsertBay(bays, spec, known && known.lifecycle === "active" ? known.addedAt : at).bays;
+        bays = upsertBay(
+          bays,
+          spec,
+          known && known.lifecycle === "active" ? known.addedAt : at,
+        ).bays;
       }
       if (prevManifestIds) {
         for (const id of prevManifestIds) if (!ids.has(id)) bays = removeBay(bays, id, at).bays;
@@ -95,7 +107,13 @@ export function createWallStore(): WallStoreApi {
       }
       const mi = m.model_input;
       const modelInput =
-        mi && Number.isFinite(mi.width) && mi.width > 0 && Number.isFinite(mi.height) && mi.height > 0 ? mi : get().modelInput;
+        mi &&
+        Number.isFinite(mi.width) &&
+        mi.width > 0 &&
+        Number.isFinite(mi.height) &&
+        mi.height > 0
+          ? mi
+          : get().modelInput;
       set({
         bays,
         site: typeof m.site === "string" ? m.site : get().site,

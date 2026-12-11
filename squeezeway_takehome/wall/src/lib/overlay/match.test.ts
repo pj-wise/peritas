@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { applyHold, estimateCadence, pickDet } from "./match";
 
-const grid = (step: number, n: number, start = 0) => Array.from({ length: n }, (_, i) => ({ t: +(start + i * step).toFixed(3) }));
+const grid = (step: number, n: number, start = 0) =>
+  Array.from({ length: n }, (_, i) => ({ t: +(start + i * step).toFixed(3) }));
 
 describe("estimateCadence", () => {
   it("median spacing of recent dets (every 2nd frame at 30 fps)", () => {
@@ -19,8 +20,10 @@ describe("estimateCadence", () => {
 describe("pickDet", () => {
   const dets = grid(0.08, 20); // 0, 0.08, ...
   it("exact frame", () => expect(pickDet(dets, 0.4, 0.08)!.t).toBeCloseTo(0.4, 6));
-  it("frame between dets: the earlier on a tie", () => expect(pickDet(dets, 0.44, 0.08)!.t).toBeCloseTo(0.4, 6));
-  it("det slightly after T (rounded t) wins when nearer", () => expect(pickDet(dets, 0.4795, 0.08)!.t).toBeCloseTo(0.48, 6));
+  it("frame between dets: the earlier on a tie", () =>
+    expect(pickDet(dets, 0.44, 0.08)!.t).toBeCloseTo(0.4, 6));
+  it("det slightly after T (rounded t) wins when nearer", () =>
+    expect(pickDet(dets, 0.4795, 0.08)!.t).toBeCloseTo(0.48, 6));
   it("nothing within 1.5 cadences → null", () => {
     expect(pickDet(dets, 1.52 + 0.121, 0.08)).toBeNull();
     expect(pickDet(dets, 1.52 + 0.119, 0.08)!.t).toBeCloseTo(1.52, 6);

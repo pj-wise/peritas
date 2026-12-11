@@ -26,14 +26,30 @@ export function upsertBay(
   addedAt: SiteTime | null,
 ): { bays: Record<BayId, Bay>; change: "added" | "revived" | "updated" | "none" } {
   const prev = bays[spec.id];
-  const fields = { url: spec.url, width: spec.width, height: spec.height, fps: spec.fps, segments: spec.segments };
+  const fields = {
+    url: spec.url,
+    width: spec.width,
+    height: spec.height,
+    fps: spec.fps,
+    segments: spec.segments,
+  };
   if (!prev) {
-    const bay: Bay = { id: spec.id, ...fields, lifecycle: "active", order: nextOrder(bays), addedAt, removedAt: null };
+    const bay: Bay = {
+      id: spec.id,
+      ...fields,
+      lifecycle: "active",
+      order: nextOrder(bays),
+      addedAt,
+      removedAt: null,
+    };
     return { bays: { ...bays, [spec.id]: bay }, change: "added" };
   }
   if (prev.lifecycle === "removed") {
     return {
-      bays: { ...bays, [spec.id]: { ...prev, ...fields, lifecycle: "active", addedAt, removedAt: null } },
+      bays: {
+        ...bays,
+        [spec.id]: { ...prev, ...fields, lifecycle: "active", addedAt, removedAt: null },
+      },
       change: "revived",
     };
   }
@@ -51,7 +67,8 @@ export function removeBay(
   if (!prev) return { bays, changed: false };
   if (prev.lifecycle === "removed") {
     // Already removed (e.g. a placeholder): only fill in a missing removal time.
-    if (prev.removedAt === null && removedAt !== null) return { bays: { ...bays, [id]: { ...prev, removedAt } }, changed: false };
+    if (prev.removedAt === null && removedAt !== null)
+      return { bays: { ...bays, [id]: { ...prev, removedAt } }, changed: false };
     return { bays, changed: false };
   }
   return { bays: { ...bays, [id]: { ...prev, lifecycle: "removed", removedAt } }, changed: true };
@@ -62,7 +79,11 @@ export function removeBay(
  * it left /manifest before this page loaded. Kept as "removed" with its count (D-106b).
  * A later manifest or stream_added revives it with the real spec.
  */
-export function addPlaceholderBay(bays: Record<BayId, Bay>, id: BayId, removedAt: SiteTime | null): Record<BayId, Bay> {
+export function addPlaceholderBay(
+  bays: Record<BayId, Bay>,
+  id: BayId,
+  removedAt: SiteTime | null,
+): Record<BayId, Bay> {
   if (bays[id]) return bays;
   const bay: Bay = {
     id,
@@ -80,7 +101,10 @@ export function addPlaceholderBay(bays: Record<BayId, Bay>, id: BayId, removedAt
 }
 
 /** Grid order after the first manifest: manifest order first, then everything else as it was. */
-export function renumberManifestFirst(bays: Record<BayId, Bay>, manifestIds: readonly BayId[]): Record<BayId, Bay> {
+export function renumberManifestFirst(
+  bays: Record<BayId, Bay>,
+  manifestIds: readonly BayId[],
+): Record<BayId, Bay> {
   const rest = Object.values(bays)
     .filter((b) => !manifestIds.includes(b.id))
     .sort((a, b) => a.order - b.order)
@@ -98,7 +122,10 @@ export function renumberManifestFirst(bays: Record<BayId, Bay>, manifestIds: rea
  * everything else shadow), or "primary model is X" / "model == X". Falls back to "v1",
  * the brief's Default.
  */
-export function primaryFromDefaults(defaults: unknown): { model: string; from: "manifest.defaults" | "fallback" } {
+export function primaryFromDefaults(defaults: unknown): {
+  model: string;
+  from: "manifest.defaults" | "fallback";
+} {
   if (Array.isArray(defaults)) {
     for (const line of defaults) {
       if (typeof line !== "string") continue;

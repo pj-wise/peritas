@@ -47,7 +47,11 @@ describe("mapBox", () => {
     expect(c).toEqual({ x1: 100, y1: 400, x2: 180, y2: 520 });
   });
   it("1280x720 in 416", () => {
-    const r = mapBox([100, 150, 200, 250], { width: 416, height: 416 }, { width: 1280, height: 720 })!;
+    const r = mapBox(
+      [100, 150, 200, 250],
+      { width: 416, height: 416 },
+      { width: 1280, height: 720 },
+    )!;
     expect(r.x1).toBeCloseTo(100 / 0.325, 6);
     expect(r.y1).toBeCloseTo((150 - 91) / 0.325, 6);
     expect(r.y2).toBeCloseTo((250 - 91) / 0.325, 6);
@@ -78,7 +82,12 @@ describe("strip keep-out", () => {
     expect(stripKeepOutPx(NaN)).toBe(26);
   });
   it("clips boxes that reach into the strip, drops boxes inside it", () => {
-    expect(belowStrip({ x1: 0, y1: 10, x2: 50, y2: 80 }, 26)).toEqual({ x1: 0, y1: 26, x2: 50, y2: 80 });
+    expect(belowStrip({ x1: 0, y1: 10, x2: 50, y2: 80 }, 26)).toEqual({
+      x1: 0,
+      y1: 26,
+      x2: 50,
+      y2: 80,
+    });
     expect(belowStrip({ x1: 0, y1: 0, x2: 50, y2: 20 }, 26)).toBeNull();
   });
   it("clampToFrame drops boxes thinner than the minimum", () => {
@@ -90,7 +99,12 @@ describe("frame → canvas", () => {
   it("exact aspect: pure scale", () => {
     const fit = containFit({ width: 640, height: 360 }, { width: 1280, height: 720 })!;
     expect(fit).toEqual({ k: 2, offX: 0, offY: 0 });
-    expect(frameToCanvas({ x1: 10, y1: 20, x2: 30, y2: 40 }, fit)).toEqual({ x1: 20, y1: 40, x2: 60, y2: 80 });
+    expect(frameToCanvas({ x1: 10, y1: 20, x2: 30, y2: 40 }, fit)).toEqual({
+      x1: 20,
+      y1: 40,
+      x2: 60,
+      y2: 80,
+    });
   });
   it("portrait in a landscape box: centred", () => {
     const fit = containFit({ width: 360, height: 640 }, { width: 640, height: 320 })!;

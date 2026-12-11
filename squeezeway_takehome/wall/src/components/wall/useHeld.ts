@@ -23,6 +23,11 @@ export const SERVER_DOWN_HOLD_MS = 3000;
 /** The site server is unreachable: the event stream has been away ≥ 3 s, or the clock gave up.
  *  While true, every bay's trouble is the server's, not the camera's (D-406). */
 export function useServerDown(): boolean {
-  const away = useWall((s) => s.clock.status === "unreachable" || s.stream.status === "down" || s.stream.status === "reconnecting");
+  const away = useWall(
+    (s) =>
+      s.clock.status === "unreachable" ||
+      s.stream.status === "down" ||
+      s.stream.status === "reconnecting",
+  );
   return useHeldTrue(away, SERVER_DOWN_HOLD_MS);
 }

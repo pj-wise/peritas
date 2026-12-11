@@ -39,7 +39,12 @@ const FLUSH_FALLBACK_MS = 100;
 
 export function createEventClient(opts: EventClientOpts): EventClient {
   const mono = () => (typeof performance !== "undefined" ? performance.now() : Date.now());
-  const ingest = createIngest({ store: opts.store, dets: opts.dets, siteNow: opts.siteNow, monoNow: mono });
+  const ingest = createIngest({
+    store: opts.store,
+    dets: opts.dets,
+    siteNow: opts.siteNow,
+    monoNow: mono,
+  });
 
   let es: EventSource | null = null;
   let running = false;
@@ -78,7 +83,8 @@ export function createEventClient(opts: EventClientOpts): EventClient {
   function scheduleFlush() {
     if (rafId !== null || flushTimer !== null) return;
     const visible = typeof document === "undefined" || !document.hidden;
-    if (visible && typeof requestAnimationFrame !== "undefined") rafId = requestAnimationFrame(flush);
+    if (visible && typeof requestAnimationFrame !== "undefined")
+      rafId = requestAnimationFrame(flush);
     // Fallback in case rAF is throttled (hidden tab) or absent (node).
     flushTimer = setTimeout(flush, FLUSH_FALLBACK_MS);
   }
@@ -134,12 +140,16 @@ export function createEventClient(opts: EventClientOpts): EventClient {
       downTimer = null;
       opened++;
       const h = ingest.health();
-      setStatus(ingest.lastSeq < 0 ? "backfilling" : "live", opened > 1 ? { reconnects: h.reconnects + 1 } : undefined);
+      setStatus(
+        ingest.lastSeq < 0 ? "backfilling" : "live",
+        opened > 1 ? { reconnects: h.reconnects + 1 } : undefined,
+      );
     };
 
     source.onmessage = (e: MessageEvent) => {
       if (es !== source) return;
-      const id = typeof e.lastEventId === "string" && e.lastEventId !== "" ? Number(e.lastEventId) : NaN;
+      const id =
+        typeof e.lastEventId === "string" && e.lastEventId !== "" ? Number(e.lastEventId) : NaN;
       ingest.push(Number.isFinite(id) ? id : null, typeof e.data === "string" ? e.data : "");
       scheduleFlush();
     };
@@ -195,7 +205,8 @@ export function createEventClient(opts: EventClientOpts): EventClient {
       running = false;
       clearTimers();
       closeEs();
-      if (rafId !== null && typeof cancelAnimationFrame !== "undefined") cancelAnimationFrame(rafId);
+      if (rafId !== null && typeof cancelAnimationFrame !== "undefined")
+        cancelAnimationFrame(rafId);
       if (flushTimer !== null) clearTimeout(flushTimer);
       rafId = null;
       flushTimer = null;

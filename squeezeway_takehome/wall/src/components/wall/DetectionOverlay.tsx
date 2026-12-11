@@ -135,7 +135,8 @@ export function DetectionOverlay({ bay, showShadow = false }: { bay: Bay; showSh
           const m0 = matchFor(buf, model, frame.siteT, fallbackCadence);
           // A det with no boxes right after one with boxes is treated as a detector miss, so the
           // ≤120 ms hold covers it (D-301a): no one-frame flicker on a cup that never moved.
-          const m = m0 && m0.boxes.length === 0 && prev.det && prev.det.boxes.length > 0 ? null : m0;
+          const m =
+            m0 && m0.boxes.length === 0 && prev.det && prev.det.boxes.length > 0 ? null : m0;
           const { draw: det, next } = applyHold(m, prev, frame.presentedAt);
           holds.set(model, next);
           if (!det) continue;
@@ -153,7 +154,10 @@ export function DetectionOverlay({ bay, showShadow = false }: { bay: Bay; showSh
             const text = `${isShadow ? `${model} ` : ""}${box.cls}${conf != null ? ` ${conf}%` : ""}`;
             const tw = ctx.measureText(text).width + padX * 2;
             const ly = labelTop(c, labelH, clipTop);
-            const lx = Math.max(fit.offX, Math.min(c.x1 - STROKE_CSS_PX / 2, fit.offX + b.width * fit.k - tw));
+            const lx = Math.max(
+              fit.offX,
+              Math.min(c.x1 - STROKE_CSS_PX / 2, fit.offX + b.width * fit.k - tw),
+            );
             ctx.fillStyle = palette.labelBg;
             ctx.fillRect(lx, ly, tw, labelH);
             ctx.fillStyle = colour;
@@ -204,7 +208,11 @@ export function DetectionOverlay({ bay, showShadow = false }: { bay: Bay; showSh
         if (frame && newestT != null && newestT > frame.siteT + 5) {
           const list = buf.list(st.primaryModel);
           newestT = null;
-          for (let i = list.length - 1; i >= 0; i--) if (list[i].t <= frame.siteT + 1) { newestT = list[i].t; break; }
+          for (let i = list.length - 1; i >= 0; i--)
+            if (list[i].t <= frame.siteT + 1) {
+              newestT = list[i].t;
+              break;
+            }
         }
         const state = detectorState({
           video: st.video[b.id]?.state,
@@ -214,7 +222,11 @@ export function DetectionOverlay({ bay, showShadow = false }: { bay: Bay; showSh
         });
         const cur = st.detector[b.id];
         if (!cur || cur.state !== state) {
-          st.actions.setDetectorHealth(b.id, { state, since: performance.now(), lastDetT: newestT });
+          st.actions.setDetectorHealth(b.id, {
+            state,
+            since: performance.now(),
+            lastDetT: newestT,
+          });
         }
       } catch {
         // health is advisory
@@ -225,5 +237,11 @@ export function DetectionOverlay({ bay, showShadow = false }: { bay: Bay; showSh
     return () => window.clearInterval(id);
   }, [rt, bayId]);
 
-  return <canvas ref={canvasRef} aria-hidden className="pointer-events-none absolute inset-0 size-full" />;
+  return (
+    <canvas
+      ref={canvasRef}
+      aria-hidden
+      className="pointer-events-none absolute inset-0 size-full"
+    />
+  );
 }

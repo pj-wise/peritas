@@ -60,7 +60,13 @@ function Wall() {
     } catch {}
   };
   return (
-    <main ref={mainRef} className={cn("flex min-h-0 flex-1 flex-col bg-background", isDesk ? "gap-3 p-3" : "gap-3 px-4 py-3")}>
+    <main
+      ref={mainRef}
+      className={cn(
+        "flex min-h-0 flex-1 flex-col bg-background",
+        isDesk ? "gap-3 p-3" : "gap-3 px-4 py-3",
+      )}
+    >
       <SiteStatus
         desk={isDesk}
         onToggle={toggle}
@@ -70,12 +76,25 @@ function Wall() {
         onFullscreen={toggleFullscreen}
       />
       <ServerBanner />
-      <div className={cn("grid min-h-0 flex-1 gap-3", isDesk ? "grid-cols-[minmax(0,1fr)_22rem]" : "grid-cols-[minmax(0,1fr)_21rem]")}>
+      <div
+        className={cn(
+          "grid min-h-0 flex-1 gap-3",
+          isDesk ? "grid-cols-[minmax(0,1fr)_22rem]" : "grid-cols-[minmax(0,1fr)_21rem]",
+        )}
+      >
         <div className="flex min-h-0 flex-col gap-2">
           {ids.length === 0 ? (
-            <div className="flex flex-1 items-center justify-center text-xl text-muted-foreground">Waiting for the site server…</div>
+            <div className="flex flex-1 items-center justify-center text-xl text-muted-foreground">
+              Waiting for the site server…
+            </div>
           ) : (
-            <BayGrid ids={ids} desk={isDesk} showShadow={isDesk && showShadow} focus={isDesk ? focus : null} onFocus={onFocus} />
+            <BayGrid
+              ids={ids}
+              desk={isDesk}
+              showShadow={isDesk && showShadow}
+              focus={isDesk ? focus : null}
+              onFocus={onFocus}
+            />
           )}
           <RemovedBays />
         </div>

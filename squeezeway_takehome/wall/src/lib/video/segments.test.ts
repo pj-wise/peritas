@@ -31,7 +31,8 @@ describe("siteToFile", () => {
 
 describe("fileToSite", () => {
   it("inverts siteToFile", () => {
-    for (const T of [0, 7.5, 19.9, 28, 40, 89.9]) expect(fileToSite(two, siteToFile(two, T)!)).toBeCloseTo(T);
+    for (const T of [0, 7.5, 19.9, 28, 40, 89.9])
+      expect(fileToSite(two, siteToFile(two, T)!)).toBeCloseTo(T);
     expect(fileToSite(one, 0)).toBeCloseTo(3.2);
   });
   it("maps the file frame at 25 to site 33 (second segment)", () => {

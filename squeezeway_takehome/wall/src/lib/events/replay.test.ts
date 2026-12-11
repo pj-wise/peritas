@@ -15,12 +15,24 @@ const have = fs.existsSync(path.join(dataDir, "events.jsonl")) && fs.existsSync(
 
 interface Truth {
   final: Record<string, number>;
-  bays: Record<string, { count: number; voided: string[]; relabeled: string[]; pending: string[]; shadow: string[]; bySize: Record<string, number> }>;
+  bays: Record<
+    string,
+    {
+      count: number;
+      voided: string[];
+      relabeled: string[];
+      pending: string[];
+      shadow: string[];
+      bySize: Record<string, number>;
+    }
+  >;
   timeline: Array<{ arr: number; seq: number; bay: string; count: number }>;
 }
 
 function replay(lines: Line[], { chunk = 500, twice = false } = {}) {
-  const manifest = JSON.parse(fs.readFileSync(path.join(dataDir, "manifest.json"), "utf8")) as Manifest;
+  const manifest = JSON.parse(
+    fs.readFileSync(path.join(dataDir, "manifest.json"), "utf8"),
+  ) as Manifest;
   const store = createWallStore();
   store.getState().actions.applyManifest(manifest, 0);
   const dets = fakeDets();
@@ -33,7 +45,9 @@ function replay(lines: Line[], { chunk = 500, twice = false } = {}) {
   };
   run(lines);
   if (twice) run(lines); // a reconnect that replays everything
-  const counts = Object.fromEntries(Object.entries(store.getState().counts).map(([b, c]) => [b, c.counted]));
+  const counts = Object.fromEntries(
+    Object.entries(store.getState().counts).map(([b, c]) => [b, c.counted]),
+  );
   return { store, counts, dets };
 }
 
@@ -59,7 +73,14 @@ describe.skipIf(!have)(`replay ${REC} against ground truth`, () => {
     const { store } = replay(lines);
     for (const [bay, t] of Object.entries(truth.bays)) {
       const c = store.getState().counts[bay];
-      expect({ bay, voided: c.voided, relabeled: c.relabeled, pending: c.pendingVerdicts, shadow: c.shadowPours, bySize: c.bySize }).toEqual({
+      expect({
+        bay,
+        voided: c.voided,
+        relabeled: c.relabeled,
+        pending: c.pendingVerdicts,
+        shadow: c.shadowPours,
+        bySize: c.bySize,
+      }).toEqual({
         bay,
         voided: t.voided.length,
         relabeled: t.relabeled.length,
@@ -88,6 +109,8 @@ describe.skipIf(!have)(`replay ${REC} against ground truth`, () => {
     const h = store.getState().stream;
     expect(h.malformed).toBeGreaterThan(0);
     expect(h.unknownType).toBe(0);
-    expect(dets.fed.length + h.malformed).toBe(lines.filter((l) => l.data.includes('"det"')).length);
+    expect(dets.fed.length + h.malformed).toBe(
+      lines.filter((l) => l.data.includes('"det"')).length,
+    );
   });
 });

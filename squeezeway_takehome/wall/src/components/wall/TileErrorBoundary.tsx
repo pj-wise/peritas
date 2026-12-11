@@ -4,7 +4,10 @@ import { Component, type ReactNode } from "react";
 
 // One per bay: a bay that throws while rendering shows a quiet fault card and the
 // other bays keep running. It retries itself after a few seconds.
-export class TileErrorBoundary extends Component<{ children: ReactNode; label: string }, { error: Error | null }> {
+export class TileErrorBoundary extends Component<
+  { children: ReactNode; label: string },
+  { error: Error | null }
+> {
   state = { error: null as Error | null };
   private timer: ReturnType<typeof setTimeout> | null = null;
 

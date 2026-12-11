@@ -23,9 +23,21 @@ export type Manifest = {
   streams: StreamSpec[];
 };
 
-export type DetBox = { cls: string; conf: number; track: number; bbox: [number, number, number, number] };
+export type DetBox = {
+  cls: string;
+  conf: number;
+  track: number;
+  bbox: [number, number, number, number];
+};
 
-export type DetRecord = { type: "det"; stream: string; model: string; frame_idx: number; t: number; boxes: DetBox[] };
+export type DetRecord = {
+  type: "det";
+  stream: string;
+  model: string;
+  frame_idx: number;
+  t: number;
+  boxes: DetBox[];
+};
 
 export type PourRecord = {
   type: "pour";
@@ -49,4 +61,5 @@ export type VerdictRecord = {
 export type StreamAddedRecord = { type: "stream_added"; stream: string; manifest: StreamSpec };
 export type StreamRemovedRecord = { type: "stream_removed"; stream: string };
 
-export type SiteRecord = DetRecord | PourRecord | VerdictRecord | StreamAddedRecord | StreamRemovedRecord;
+export type SiteRecord =
+  DetRecord | PourRecord | VerdictRecord | StreamAddedRecord | StreamRemovedRecord;

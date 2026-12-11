@@ -21,18 +21,21 @@ interface Faults {
   removed?: Record<string, number>;
 }
 
-const recordings = fs.existsSync(recDir) && fs.existsSync(gt)
-  ? fs.readdirSync(recDir).filter((n) => {
-      const f = path.join(recDir, n, "faults.json");
-      if (!fs.existsSync(f) || !fs.existsSync(path.join(recDir, n, "events.jsonl"))) return false;
-      const j = JSON.parse(fs.readFileSync(f, "utf8")) as Faults;
-      return Object.keys(j.removed ?? {}).length > 0 || Object.keys(j.added ?? {}).length > 0;
-    })
-  : [];
+const recordings =
+  fs.existsSync(recDir) && fs.existsSync(gt)
+    ? fs.readdirSync(recDir).filter((n) => {
+        const f = path.join(recDir, n, "faults.json");
+        if (!fs.existsSync(f) || !fs.existsSync(path.join(recDir, n, "events.jsonl"))) return false;
+        const j = JSON.parse(fs.readFileSync(f, "utf8")) as Faults;
+        return Object.keys(j.removed ?? {}).length > 0 || Object.keys(j.added ?? {}).length > 0;
+      })
+    : [];
 
 /** What server.js's currentManifest() would serve at site time `at`. */
 function manifestAt(base: Manifest, faults: Faults, at: number): Manifest {
-  let streams = base.streams.filter((s) => !(faults.removed && s.id in faults.removed && faults.removed[s.id] <= at));
+  let streams = base.streams.filter(
+    (s) => !(faults.removed && s.id in faults.removed && faults.removed[s.id] <= at),
+  );
   for (const [id, a] of Object.entries(faults.added ?? {}))
     if (a.at <= at && !streams.some((s) => s.id === id)) streams = [...streams, a.manifest];
   return { ...base, streams };
@@ -58,17 +61,25 @@ describe.skipIf(recordings.length === 0)("reload after bay churn", () => {
       it(`${name}: reload at ${at.toFixed(1)} s keeps every bay with cups, removed ones included`, () => {
         const store = createWallStore();
         store.getState().actions.applyManifest(manifestAt(base, faults, at), at);
-        const ingest = createIngest({ store, dets: fakeDets(), siteNow: () => at, monoNow: () => 0 });
+        const ingest = createIngest({
+          store,
+          dets: fakeDets(),
+          siteNow: () => at,
+          monoNow: () => 0,
+        });
         for (const l of lines) if (l.arr <= at) ingest.push(l.seq, l.data);
         ingest.flush();
         const s = store.getState();
 
         const expected: Record<string, number> = {};
         for (const ev of truth.timeline) if (ev.arr <= at) expected[ev.bay] = ev.count;
-        const got = Object.fromEntries(Object.keys(expected).map((b) => [b, s.counts[b]?.counted ?? 0]));
+        const got = Object.fromEntries(
+          Object.keys(expected).map((b) => [b, s.counts[b]?.counted ?? 0]),
+        );
         expect(got).toEqual(expected);
 
-        for (const bay of Object.keys(expected)) expect(s.bays[bay], `bay ${bay} missing`).toBeDefined();
+        for (const bay of Object.keys(expected))
+          expect(s.bays[bay], `bay ${bay} missing`).toBeDefined();
         for (const [id, t] of Object.entries(faults.removed ?? {}))
           if (t <= at && s.bays[id]) expect(s.bays[id].lifecycle).toBe("removed");
         const orders = Object.values(s.bays).map((b) => b.order);

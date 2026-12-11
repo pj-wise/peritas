@@ -1,11 +1,12 @@
 <!-- TODO(PJ): draft from PROPOSED decisions; delete any you reject (list in docs/STATUS.md) -->
+
 # Notes
 
 ## What I Built
 
 - Every bay shows the same site moment, `siteNow − 1.0 s`: one delay for every bay (`DISPLAY_DELAY_S`), on a site clock anchored to the server.
 - Video is MSE, not `<video src>`. Each bay reads WebM header and Cues once, then bounded range reads (≤ 128 KB) of bytes that already exist. All reads go through a page-wide 3-slot limiter, plus 1 slot for slow cameras. Reads finish instead of hanging at the live edge, so SSE and `/manifest` always get a socket. Site time maps to file time through segments. No player library.
-- Boxes: model-input (letterboxed) coordinates are mapped onto the displayed frame and matched to the *presented* frame on `t` (never `frame_idx`), within 1.5× the bay's measured det cadence. They're drawn on a canvas clipped below the stamp strip.
+- Boxes: model-input (letterboxed) coordinates are mapped onto the displayed frame and matched to the _presented_ frame on `t` (never `frame_idx`), within 1.5× the bay's measured det cadence. They're drawn on a canvas clipped below the stamp strip.
 - Counts: SSE backfills from `since=-1`, then reconnects from the last seq (no loss, no duplicates). A pure reducer counts a cup when model = `v1` and the effective verdict (greatest `decided_at`) ≠ void. Counts sit in `[data-bay][data-count]`, removed bays included.
 - Per-bay pills (colour + icon + word): Live, Behind N s, No footage · resumes, Camera down, Detector late, Removed. Plus stream status and a skipped-record count.
 - Two views of one page, picked by width and switchable (choice remembered). **Wall** (≥ 1600 px): big counts, troubled bays named in the status line with tinted tile headers, a short feed, a full-screen button for the wall display. **Desk**: sizes, open/void, pour ids, a settle table you can click (filters the feed to that bay) and download as CSV, and a shadow-model box toggle.
@@ -39,7 +40,7 @@
 ## What I Found In The Recording
 
 - **bay2 detector stall:** no bay2 dets arrive from arr 36.143 to 40.000. Then 44 backlogged dets (t 36.0–39.44, seq 3913–4012) flush within 0.5 s, up to 4.355 s late. Elsewhere dets are p99 0.249 s and max 0.25 s, with 22–25% out of `t` order. The wall shows "Detector late" and keeps the video running.
-- **5 malformed lines:** 1490 (truncated JSON), 3232 (`conf "n/a"`), 4685 (`bbox null`), 5832 (bbox `[-40,10,900,400]`), 7078 (`cls "straw"`). The four parseable ones arrive at `arr == t`, *before* the genuine det for the same frame, so "first per frame wins" would draw junk. The wall skips 4; the genuine det replaces the 5th.
+- **5 malformed lines:** 1490 (truncated JSON), 3232 (`conf "n/a"`), 4685 (`bbox null`), 5832 (bbox `[-40,10,900,400]`), 7078 (`cls "straw"`). The four parseable ones arrive at `arr == t`, _before_ the genuine det for the same frame, so "first per frame wins" would draw junk. The wall skips 4; the genuine det replaces the 5th.
 - **Shadow `v2-shadow` on bay6:** a different schema (`objects/label/score/box_xyxy`), byte-identical v1 boxes 0.300 s later, and 9 pours shifted by +0.1 s.
 - **Gaps:** bay2 (25 fps) has no footage before 3.2 s. bay3 has none for 20–28 s, and its file is contiguous (file 20.0 → site 28.0). `p-bay3-002` (t 23.227–27.31) lies wholly inside that gap with zero dets, yet got `ok` (seq 3814), so it counts.
 - **`frame_idx` is file-relative**, so it's wrong as site time on all of bay2 and on bay3 after 28 s.

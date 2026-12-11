@@ -10,9 +10,15 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { decodeRGB } from "../stamp.mjs";
 
-const args = Object.fromEntries(process.argv.slice(2).reduce((a, x, i, arr) => (x.startsWith("--") && a.push([x.slice(2), arr[i + 1]]), a), []));
+const args = Object.fromEntries(
+  process.argv
+    .slice(2)
+    .reduce((a, x, i, arr) => (x.startsWith("--") && a.push([x.slice(2), arr[i + 1]]), a), []),
+);
 const base = args.base ?? "http://localhost:8765";
-const W = +(args.w ?? 1920), H = +(args.h ?? 1080), scale = +(args.scale ?? 1);
+const W = +(args.w ?? 1920),
+  H = +(args.h ?? 1080),
+  scale = +(args.scale ?? 1);
 const truth = args.truth ? JSON.parse(fs.readFileSync(args.truth, "utf8")) : null;
 const here = path.dirname(fileURLToPath(import.meta.url));
 const tmp = path.join(here, "shots", `.tmp-${process.pid}.png`);
@@ -25,7 +31,8 @@ function expected(T) {
   return out;
 }
 function fileToSite(segs, ft) {
-  for (const g of segs) if (g.file_t - 0.05 <= ft && ft < g.file_t + g.duration + 0.05) return g.site_t + ft - g.file_t;
+  for (const g of segs)
+    if (g.file_t - 0.05 <= ft && ft < g.file_t + g.duration + 0.05) return g.site_t + ft - g.file_t;
   return null;
 }
 
@@ -46,24 +53,48 @@ for (let k = 0; k < +(args.samples ?? 3); k++) {
     const st = window.__wall.store.getState();
     return {
       delay: window.__wall.clock.delay,
-      counts: Object.fromEntries([...document.querySelectorAll("[data-bay][data-count]")].map((e) => [e.dataset.bay, +e.dataset.count])),
-      bays: Object.values(st.bays).map((b) => ({ id: b.id, fps: b.fps, segments: b.segments, lifecycle: b.lifecycle })),
+      counts: Object.fromEntries(
+        [...document.querySelectorAll("[data-bay][data-count]")].map((e) => [
+          e.dataset.bay,
+          +e.dataset.count,
+        ]),
+      ),
+      bays: Object.values(st.bays).map((b) => ({
+        id: b.id,
+        fps: b.fps,
+        segments: b.segments,
+        lifecycle: b.lifecycle,
+      })),
       video: Object.fromEntries(Object.entries(st.video).map(([k, v]) => [k, v.state])),
       vids: [...document.querySelectorAll("video")].map((v) => {
         const r = v.getBoundingClientRect();
         const sec = v.closest("section");
-        return { label: sec?.getAttribute("aria-label")?.replace(/^Bay /, ""), x: r.x, y: r.y, w: r.width, h: r.height, vis: getComputedStyle(v).visibility !== "hidden" && v.style.opacity !== "0" };
+        return {
+          label: sec?.getAttribute("aria-label")?.replace(/^Bay /, ""),
+          x: r.x,
+          y: r.y,
+          w: r.width,
+          h: r.height,
+          vis: getComputedStyle(v).visibility !== "hidden" && v.style.opacity !== "0",
+        };
       }),
       stream: st.stream.status,
       malformed: st.stream.malformed,
     };
   });
-  const siteNow = (t1 + t2) / 2, want = siteNow - info.delay;
+  const siteNow = (t1 + t2) / 2,
+    want = siteNow - info.delay;
   const exp = expected(siteNow - 0.3); // allow the record a moment to arrive and render
   const exp2 = expected(siteNow + 0.3);
-  const rgb = execFileSync("ffmpeg", ["-v", "error", "-i", tmp, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], { maxBuffer: 256 << 20 });
+  const rgb = execFileSync(
+    "ffmpeg",
+    ["-v", "error", "-i", tmp, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
+    { maxBuffer: 256 << 20 },
+  );
   const PW = W * scale;
-  console.log(`sample ${k}: siteNow ${siteNow.toFixed(2)} want ${want.toFixed(2)} (shot ${((t2 - t1) * 1000) | 0} ms) events=${info.stream} malformed=${info.malformed}`);
+  console.log(
+    `sample ${k}: siteNow ${siteNow.toFixed(2)} want ${want.toFixed(2)} (shot ${((t2 - t1) * 1000) | 0} ms) events=${info.stream} malformed=${info.malformed}`,
+  );
   const offs = [];
   for (const b of info.bays) {
     const got = info.counts[b.id];
@@ -72,9 +103,13 @@ for (let k = 0; k < +(args.samples ?? 3); k++) {
     const v = info.vids.find((x) => x.label === b.id);
     let stamp = "-";
     if (v && v.w > 0 && b.lifecycle === "active") {
-      const X = Math.round(v.x * scale), Y = Math.round(v.y * scale), VW = Math.round(v.w * scale), VH = Math.round(v.h * scale);
+      const X = Math.round(v.x * scale),
+        Y = Math.round(v.y * scale),
+        VW = Math.round(v.w * scale),
+        VH = Math.round(v.h * scale);
       const buf = Buffer.alloc(VW * VH * 3);
-      for (let y = 0; y < VH; y++) rgb.copy(buf, y * VW * 3, ((Y + y) * PW + X) * 3, ((Y + y) * PW + X + VW) * 3);
+      for (let y = 0; y < VH; y++)
+        rgb.copy(buf, y * VW * 3, ((Y + y) * PW + X) * 3, ((Y + y) * PW + X + VW) * 3);
       const d = decodeRGB(buf, VW, VH);
       if (d.ok && d.frame != null) {
         const site = fileToSite(b.segments, d.frame / b.fps);
@@ -85,9 +120,14 @@ for (let k = 0; k < +(args.samples ?? 3); k++) {
         } else stamp = `frame ${d.frame} (outside segments)`;
       } else stamp = "no stamp";
     }
-    console.log(`   ${b.id.padEnd(12)} count ${String(got).padStart(3)} expect ${exp ? exp[b.id] : "?"} ${ok ? "ok " : "FAIL"} video=${info.video[b.id]} ${stamp}`);
+    console.log(
+      `   ${b.id.padEnd(12)} count ${String(got).padStart(3)} expect ${exp ? exp[b.id] : "?"} ${ok ? "ok " : "FAIL"} video=${info.video[b.id]} ${stamp}`,
+    );
   }
-  if (offs.length > 1) console.log(`   spread ${((Math.max(...offs) - Math.min(...offs)) * 1000).toFixed(0)} ms across ${offs.length} bays`);
+  if (offs.length > 1)
+    console.log(
+      `   spread ${((Math.max(...offs) - Math.min(...offs)) * 1000).toFixed(0)} ms across ${offs.length} bays`,
+    );
   if (args.shot) fs.copyFileSync(tmp, `${args.shot}-${k}.png`);
   await page.waitForTimeout(+(args.gap ?? 3) * 1000);
 }

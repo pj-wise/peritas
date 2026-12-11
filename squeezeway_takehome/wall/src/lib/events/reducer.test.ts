@@ -13,13 +13,24 @@ const manifest = (ids: string[]) => ({
   duration: 600,
   model_input: { width: 640, height: 640, fit: "letterbox" as const },
   defaults: [`Shadow output (model != ${P}) is not counted.`],
-  streams: ids.map((id) => ({ id, url: `/streams/${id}.webm`, width: 1280, height: 720, fps: 25, segments: [{ file_t: 0, site_t: 0, duration: 600 }] })),
+  streams: ids.map((id) => ({
+    id,
+    url: `/streams/${id}.webm`,
+    width: 1280,
+    height: 720,
+    fps: 25,
+    segments: [{ file_t: 0, site_t: 0, duration: 600 }],
+  })),
 });
 
 const pour = (id: string, bay: string, size = "M", model = P, t = 10) =>
   JSON.stringify({ type: "pour", id, stream: bay, model, t_start: t, t_end: t + 3, size });
-const verdict = (p: string, status: string, decided_at: number, extra: Record<string, unknown> = {}) =>
-  JSON.stringify({ type: "verdict", pour: p, status, decided_at, ...extra });
+const verdict = (
+  p: string,
+  status: string,
+  decided_at: number,
+  extra: Record<string, unknown> = {},
+) => JSON.stringify({ type: "verdict", pour: p, status, decided_at, ...extra });
 
 function setup(ids = ["kiosk-a", "kiosk-b"]) {
   const store = createWallStore();
@@ -66,11 +77,27 @@ describe("reducer: counting", () => {
     send(verdict("q1", "void", 20, { reason: "test pour" }));
     expect(counts("kiosk-a")).toMatchObject({ counted: 0, voided: 1 });
     send(verdict("q1", "relabel", 30, { size: "L" }));
-    expect(counts("kiosk-a")).toMatchObject({ counted: 1, voided: 0, relabeled: 1, bySize: { S: 0, M: 0, L: 1 } });
+    expect(counts("kiosk-a")).toMatchObject({
+      counted: 1,
+      voided: 0,
+      relabeled: 1,
+      bySize: { S: 0, M: 0, L: 1 },
+    });
     const rel = feed()[0] as Extract<FeedItem, { kind: "verdict" }>;
-    expect(rel).toMatchObject({ status: "relabel", changedMind: true, superseded: false, fromSize: "S", toSize: "L" });
+    expect(rel).toMatchObject({
+      status: "relabel",
+      changedMind: true,
+      superseded: false,
+      fromSize: "S",
+      toSize: "L",
+    });
     send(verdict("q1", "void", 40, { reason: "spill" }));
-    expect(counts("kiosk-a")).toMatchObject({ counted: 0, voided: 1, relabeled: 0, bySize: { S: 0, M: 0, L: 0 } });
+    expect(counts("kiosk-a")).toMatchObject({
+      counted: 0,
+      voided: 1,
+      relabeled: 0,
+      bySize: { S: 0, M: 0, L: 0 },
+    });
     expect((feed()[0] as Extract<FeedItem, { kind: "verdict" }>).changedMind).toBe(true);
   });
 
@@ -126,7 +153,11 @@ describe("reducer: counting", () => {
 
   it("lastPour is the most recent counted pour", () => {
     const { send, counts } = setup();
-    send(pour("q1", "kiosk-a", "S", P, 10), pour("q2", "kiosk-a", "L", P, 20), verdict("q2", "void", 30));
+    send(
+      pour("q1", "kiosk-a", "S", P, 10),
+      pour("q2", "kiosk-a", "L", P, 20),
+      verdict("q2", "void", 30),
+    );
     expect(counts("kiosk-a").lastPour).toMatchObject({ id: "q1", size: "S" });
   });
 });
@@ -135,13 +166,32 @@ describe("reducer: health and dets", () => {
   it("counts malformed per bay and unknown types separately; dets go to the registry only", () => {
     const { send, store, dets } = setup();
     send(
-      JSON.stringify({ type: "det", stream: "kiosk-a", model: P, frame_idx: 0, t: 1, boxes: [{ cls: "cup", conf: 0.9, track: 1, bbox: [1, 2, 30, 40] }] }),
-      JSON.stringify({ type: "det", stream: "kiosk-a", model: P, frame_idx: 0, t: 1, boxes: [{ cls: "cup", conf: "x", track: 1, bbox: [1, 2, 3, 4] }] }),
+      JSON.stringify({
+        type: "det",
+        stream: "kiosk-a",
+        model: P,
+        frame_idx: 0,
+        t: 1,
+        boxes: [{ cls: "cup", conf: 0.9, track: 1, bbox: [1, 2, 30, 40] }],
+      }),
+      JSON.stringify({
+        type: "det",
+        stream: "kiosk-a",
+        model: P,
+        frame_idx: 0,
+        t: 1,
+        boxes: [{ cls: "cup", conf: "x", track: 1, bbox: [1, 2, 3, 4] }],
+      }),
       '{"type":"det"',
       JSON.stringify({ type: "mystery" }),
     );
     const h = store.getState().stream;
-    expect(h).toMatchObject({ malformed: 2, unknownType: 1, malformedByBay: { "kiosk-a": 1 }, lastSeq: 4 });
+    expect(h).toMatchObject({
+      malformed: 2,
+      unknownType: 1,
+      malformedByBay: { "kiosk-a": 1 },
+      lastSeq: 4,
+    });
     expect(h.recentBad[0].seq).toBe(3);
     expect(dets.fed.length).toBe(1);
     expect(dets.fed[0]).toMatchObject({ bay: "kiosk-a", seq: 1, t: 1 });
@@ -164,17 +214,36 @@ describe("store: bays", () => {
     expect(store.getState().counts["kiosk-b"].counted).toBe(1);
     a.applyManifest(manifest(["kiosk-a", "kiosk-b", "kiosk-c"]), 20);
     bays = store.getState().bays;
-    expect(bays["kiosk-b"]).toMatchObject({ lifecycle: "active", order: 1, addedAt: 20, removedAt: null });
+    expect(bays["kiosk-b"]).toMatchObject({
+      lifecycle: "active",
+      order: 1,
+      addedAt: 20,
+      removedAt: null,
+    });
   });
 
   it("stream_added / stream_removed records update bays", () => {
     const { store, send, feed } = setup(["kiosk-a"]);
-    const spec = { id: "kiosk-z", url: "/streams/kiosk-z.webm", width: 640, height: 480, fps: 15, segments: [{ file_t: 0, site_t: 30, duration: 60 }] };
+    const spec = {
+      id: "kiosk-z",
+      url: "/streams/kiosk-z.webm",
+      width: 640,
+      height: 480,
+      fps: 15,
+      segments: [{ file_t: 0, site_t: 30, duration: 60 }],
+    };
     send(JSON.stringify({ type: "stream_added", stream: "kiosk-z", manifest: spec }));
-    expect(store.getState().bays["kiosk-z"]).toMatchObject({ lifecycle: "active", order: 1, addedAt: 100 });
+    expect(store.getState().bays["kiosk-z"]).toMatchObject({
+      lifecycle: "active",
+      order: 1,
+      addedAt: 100,
+    });
     expect(feed()[0]).toMatchObject({ kind: "stream_added", bay: "kiosk-z" });
     send(JSON.stringify({ type: "stream_removed", stream: "kiosk-a" }));
-    expect(store.getState().bays["kiosk-a"]).toMatchObject({ lifecycle: "removed", removedAt: 100 });
+    expect(store.getState().bays["kiosk-a"]).toMatchObject({
+      lifecycle: "removed",
+      removedAt: 100,
+    });
     // A manifest that still lists kiosk-a does not undo the record's removal.
     store.getState().actions.applyManifest(manifest(["kiosk-a"]), 101);
     expect(store.getState().bays["kiosk-a"].lifecycle).toBe("removed");
@@ -184,7 +253,11 @@ describe("store: bays", () => {
     // The current manifest no longer lists kiosk-b; the backlog has its pours and the removal.
     const { store, send } = setup(["kiosk-a"]);
     send(pour("q1", "kiosk-b"), pour("q2", "kiosk-b"));
-    expect(store.getState().bays["kiosk-b"]).toMatchObject({ lifecycle: "removed", order: 1, removedAt: null });
+    expect(store.getState().bays["kiosk-b"]).toMatchObject({
+      lifecycle: "removed",
+      order: 1,
+      removedAt: null,
+    });
     send(JSON.stringify({ type: "stream_removed", stream: "kiosk-b", t: 40 }));
     expect(store.getState().bays["kiosk-b"]).toMatchObject({ lifecycle: "removed", removedAt: 40 });
     send(verdict("q2", "void", 60));
@@ -201,7 +274,11 @@ describe("store: bays", () => {
   it("reload after a manifest-only removal (no record): pours alone keep the bay", () => {
     const { store, send } = setup(["kiosk-a"]);
     send(pour("q1", "kiosk-gone"), pour("q2", "kiosk-gone"), pour("q3", "kiosk-a"));
-    expect(store.getState().bays["kiosk-gone"]).toMatchObject({ lifecycle: "removed", url: "", segments: [] });
+    expect(store.getState().bays["kiosk-gone"]).toMatchObject({
+      lifecycle: "removed",
+      url: "",
+      segments: [],
+    });
     expect(store.getState().counts["kiosk-gone"].counted).toBe(2);
     // Later polls that still omit it leave it alone.
     store.getState().actions.applyManifest(manifest(["kiosk-a"]), 50);
@@ -211,11 +288,28 @@ describe("store: bays", () => {
   it("a placeholder is revived with the real spec by stream_added or a manifest", () => {
     const { store, send } = setup(["kiosk-a"]);
     send(pour("q1", "kiosk-new"), pour("q2", "kiosk-late"));
-    const spec = { id: "kiosk-new", url: "/streams/kiosk-new.webm", width: 640, height: 480, fps: 15, segments: [{ file_t: 0, site_t: 30, duration: 60 }] };
+    const spec = {
+      id: "kiosk-new",
+      url: "/streams/kiosk-new.webm",
+      width: 640,
+      height: 480,
+      fps: 15,
+      segments: [{ file_t: 0, site_t: 30, duration: 60 }],
+    };
     send(JSON.stringify({ type: "stream_added", stream: "kiosk-new", manifest: spec }));
-    expect(store.getState().bays["kiosk-new"]).toMatchObject({ lifecycle: "active", url: spec.url, width: 640, order: 1 });
+    expect(store.getState().bays["kiosk-new"]).toMatchObject({
+      lifecycle: "active",
+      url: spec.url,
+      width: 640,
+      order: 1,
+    });
     store.getState().actions.applyManifest(manifest(["kiosk-a", "kiosk-late"]), 70);
-    expect(store.getState().bays["kiosk-late"]).toMatchObject({ lifecycle: "active", url: "/streams/kiosk-late.webm", width: 1280, addedAt: 70 });
+    expect(store.getState().bays["kiosk-late"]).toMatchObject({
+      lifecycle: "active",
+      url: "/streams/kiosk-late.webm",
+      width: 1280,
+      addedAt: 70,
+    });
     expect(store.getState().counts["kiosk-late"].counted).toBe(1);
   });
 

@@ -38,7 +38,8 @@ function fixtureStore(name: ScenarioName): WallStoreApi {
 
 function fixtureClock(snap: ClockSnapshot): SiteClock {
   const start = typeof performance !== "undefined" ? performance.now() : 0;
-  const siteNow = () => FIXTURE_NOW + ((typeof performance !== "undefined" ? performance.now() : 0) - start) / 1000;
+  const siteNow = () =>
+    FIXTURE_NOW + ((typeof performance !== "undefined" ? performance.now() : 0) - start) / 1000;
   const noop = () => () => {};
   return {
     siteNow,
@@ -74,7 +75,13 @@ function fixtureDets(): DetBufferRegistry {
     models: () => [],
     size: 0,
   };
-  return { feed: () => {}, get: () => empty, lateCount: () => 0, notePresented: () => {}, clearAll: () => {} };
+  return {
+    feed: () => {},
+    get: () => empty,
+    lateCount: () => 0,
+    notePresented: () => {},
+    clearAll: () => {},
+  };
 }
 
 export function createFixtureRuntime(name: ScenarioName): WallRuntime {

@@ -29,7 +29,15 @@ function useContainBox(a: number) {
   return { ref, box };
 }
 
-function CountFlash({ counts, bayId, stale }: { counts: BayCounts; bayId: string; stale: boolean }) {
+function CountFlash({
+  counts,
+  bayId,
+  stale,
+}: {
+  counts: BayCounts;
+  bayId: string;
+  stale: boolean;
+}) {
   const prev = useRef(counts.counted);
   const [flash, setFlash] = useState<"up" | "down" | null>(null);
   useEffect(() => {
@@ -46,7 +54,8 @@ function CountFlash({ counts, bayId, stale }: { counts: BayCounts; bayId: string
       className={cn(
         // The digits change colour, not a box behind them: a new cup glows brand orange, a void goes red.
         "inline-block min-w-[2ch] text-right font-extrabold tracking-tight leading-none tabular-nums transition-[color,text-shadow] duration-700",
-        flash === "up" && "text-site-accent [text-shadow:0_0_0.35em_color-mix(in_oklab,var(--site-accent)_45%,transparent)]",
+        flash === "up" &&
+          "text-site-accent [text-shadow:0_0_0.35em_color-mix(in_oklab,var(--site-accent)_45%,transparent)]",
         flash === "down" && "text-bad",
         stale && "opacity-50",
       )}
@@ -81,7 +90,10 @@ export const BayTile = memo(function BayTile({
   const stale = useServerDown();
   const raw = useDebouncedHealth(useWall(useShallow(selectTileHealth(id))));
   // Server outage: one banner says so; the tiles go quiet instead of six red "Video error"s.
-  const health: TileHealth = stale && raw.level !== "idle" ? { level: "idle", label: "Offline", detail: "Waiting for the site server", since: raw.since } : raw;
+  const health: TileHealth =
+    stale && raw.level !== "idle"
+      ? { level: "idle", label: "Offline", detail: "Waiting for the site server", since: raw.since }
+      : raw;
   // Boxes only over a picture: never left behind on a hidden or frozen video.
   const picture = useWall((s) => {
     const v = s.video[id]?.state;
@@ -94,7 +106,11 @@ export const BayTile = memo(function BayTile({
     <section
       className={cn(
         "@container flex h-full min-h-0 min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-card transition-shadow",
-        health.level === "bad" ? "border-bad/70 ring-2 ring-bad/50" : health.level === "warn" ? "border-warn/60 ring-2 ring-warn/40" : "",
+        health.level === "bad"
+          ? "border-bad/70 ring-2 ring-bad/50"
+          : health.level === "warn"
+            ? "border-warn/60 ring-2 ring-warn/40"
+            : "",
         focused && "ring-2 ring-site-accent",
       )}
       aria-label={`Bay ${bay.id}`}
@@ -117,7 +133,9 @@ export const BayTile = memo(function BayTile({
             {bay.id}
           </button>
         ) : (
-          <h2 className="truncate text-[clamp(1rem,5cqw,2.4rem)] leading-tight font-extrabold tracking-tight">{bay.id}</h2>
+          <h2 className="truncate text-[clamp(1rem,5cqw,2.4rem)] leading-tight font-extrabold tracking-tight">
+            {bay.id}
+          </h2>
         )}
         <HealthPill health={health} className="text-[clamp(0.75rem,3.2cqw,1.5rem)]" />
       </header>
@@ -125,7 +143,10 @@ export const BayTile = memo(function BayTile({
       {side ? (
         <div className="flex min-h-0 flex-1">
           {renderVideo()}
-          <aside style={{ width: `${(SIDE_K / (1 + SIDE_K)) * 100}%` }} className="flex shrink-0 flex-col items-end justify-center gap-[1.2cqw] border-l border-border px-[1.6cqw] text-right">
+          <aside
+            style={{ width: `${(SIDE_K / (1 + SIDE_K)) * 100}%` }}
+            className="flex shrink-0 flex-col items-end justify-center gap-[1.2cqw] border-l border-border px-[1.6cqw] text-right"
+          >
             <CountBlock counts={counts} bayId={bay.id} stale={stale} desk={desk} side />
           </aside>
         </div>
@@ -142,7 +163,10 @@ export const BayTile = memo(function BayTile({
 
   function renderVideo() {
     return (
-      <div ref={ref} className="relative flex min-h-0 min-w-0 flex-1 items-center justify-center bg-inset">
+      <div
+        ref={ref}
+        className="relative flex min-h-0 min-w-0 flex-1 items-center justify-center bg-inset"
+      >
         {box.w > 0 && (
           <div className="relative" style={{ width: box.w, height: box.h }}>
             <BayVideo bay={bay} />
@@ -150,10 +174,19 @@ export const BayTile = memo(function BayTile({
             {!picture && health.level !== "ok" && health.level !== "warn" && (
               // Centered, well below the frame-stamp strip; only when there's no live picture.
               <div className="pointer-events-none absolute inset-x-0 top-1/3 flex flex-col items-center gap-1 text-center">
-                <span className={cn("rounded-lg border border-border bg-card/90 px-3 py-1 text-[clamp(0.9rem,4.5cqw,2rem)] font-bold", troubled ? "text-bad" : "text-muted-foreground")}>
+                <span
+                  className={cn(
+                    "rounded-lg border border-border bg-card/90 px-3 py-1 text-[clamp(0.9rem,4.5cqw,2rem)] font-bold",
+                    troubled ? "text-bad" : "text-muted-foreground",
+                  )}
+                >
                   {health.label}
                 </span>
-                {health.detail && <span className="rounded-md bg-card/90 px-2 text-[clamp(0.7rem,2.8cqw,1.2rem)] font-medium text-muted-foreground">{health.detail}</span>}
+                {health.detail && (
+                  <span className="rounded-md bg-card/90 px-2 text-[clamp(0.7rem,2.8cqw,1.2rem)] font-medium text-muted-foreground">
+                    {health.detail}
+                  </span>
+                )}
               </div>
             )}
           </div>
@@ -164,10 +197,27 @@ export const BayTile = memo(function BayTile({
 });
 
 /** "Cups", the count, and the secondary line: under the picture (footer) or beside it (side column). */
-function CountBlock({ counts, bayId, stale, desk, side = false }: { counts: BayCounts; bayId: string; stale: boolean; desk: boolean; side?: boolean }) {
+function CountBlock({
+  counts,
+  bayId,
+  stale,
+  desk,
+  side = false,
+}: {
+  counts: BayCounts;
+  bayId: string;
+  stale: boolean;
+  desk: boolean;
+  side?: boolean;
+}) {
   const detail = desk ? (
     // Desk detail as chips, like a ticker's venue tags: sizes, then what the desk still owes.
-    <span className={cn("flex min-w-0 flex-wrap gap-1 text-[0.7rem] font-bold tabular-nums", side && "justify-end")}>
+    <span
+      className={cn(
+        "flex min-w-0 flex-wrap gap-1 text-[0.7rem] font-bold tabular-nums",
+        side && "justify-end",
+      )}
+    >
       <Chip>S {counts.bySize.S}</Chip>
       <Chip>M {counts.bySize.M}</Chip>
       <Chip>L {counts.bySize.L}</Chip>
@@ -178,13 +228,28 @@ function CountBlock({ counts, bayId, stale, desk, side = false }: { counts: BayC
   ) : (
     counts.lastPour && (
       <span className="truncate font-medium tabular-nums">
-        last <span className="font-bold text-foreground">{counts.lastPour.size}</span> at {counts.lastPour.tEnd.toFixed(0)} s
+        last <span className="font-bold text-foreground">{counts.lastPour.size}</span> at{" "}
+        {counts.lastPour.tEnd.toFixed(0)} s
       </span>
     )
   );
-  const label = <span className={cn("caps", side ? "text-[clamp(0.6rem,1.9cqw,1rem)]" : "text-[clamp(0.6rem,2.3cqw,1rem)]")}>Cups</span>;
+  const label = (
+    <span
+      className={cn(
+        "caps",
+        side ? "text-[clamp(0.6rem,1.9cqw,1rem)]" : "text-[clamp(0.6rem,2.3cqw,1rem)]",
+      )}
+    >
+      Cups
+    </span>
+  );
   const count = (
-    <div className={cn("flex leading-none", side ? "text-[clamp(2rem,9cqw,6rem)]" : "text-[clamp(2.25rem,12cqw,7rem)]")}>
+    <div
+      className={cn(
+        "flex leading-none",
+        side ? "text-[clamp(2rem,9cqw,6rem)]" : "text-[clamp(2.25rem,12cqw,7rem)]",
+      )}
+    >
       <CountFlash counts={counts} bayId={bayId} stale={stale} />
     </div>
   );
@@ -193,7 +258,9 @@ function CountBlock({ counts, bayId, stale, desk, side = false }: { counts: BayC
       <>
         {label}
         {count}
-        <div className="max-w-full text-[clamp(0.7rem,2.1cqw,1.1rem)] leading-snug text-muted-foreground">{detail}</div>
+        <div className="max-w-full text-[clamp(0.7rem,2.1cqw,1.1rem)] leading-snug text-muted-foreground">
+          {detail}
+        </div>
       </>
     );
   return (
@@ -215,6 +282,16 @@ const CHIP = {
 };
 
 /** A small bordered tag on the inset colour (desk detail in the tile footer). */
-function Chip({ tone = "plain", children }: { tone?: keyof typeof CHIP; children: React.ReactNode }) {
-  return <span className={cn("rounded-md border bg-inset px-1.5 py-px leading-tight", CHIP[tone])}>{children}</span>;
+function Chip({
+  tone = "plain",
+  children,
+}: {
+  tone?: keyof typeof CHIP;
+  children: React.ReactNode;
+}) {
+  return (
+    <span className={cn("rounded-md border bg-inset px-1.5 py-px leading-tight", CHIP[tone])}>
+      {children}
+    </span>
+  );
 }

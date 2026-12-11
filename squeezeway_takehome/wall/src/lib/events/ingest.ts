@@ -2,7 +2,15 @@
 // the store once per flush. The SSE client (client.ts) and the replay tests both
 // drive this. No browser globals.
 
-import type { BayCounts, BayId, Det, DetBufferRegistry, FeedItem, StreamHealth, WallStoreApi } from "../contracts";
+import type {
+  BayCounts,
+  BayId,
+  Det,
+  DetBufferRegistry,
+  FeedItem,
+  StreamHealth,
+  WallStoreApi,
+} from "../contracts";
 import { addPlaceholderBay } from "../store/bays";
 import { initialStreamHealth } from "../store/wallStore";
 import { parseRecord, type ValidRecord } from "./parse";
@@ -101,7 +109,11 @@ export function createIngest(opts: IngestOpts): Ingest {
       const mi = state.modelInput;
       const siteNow = opts.siteNow();
       // Copy-on-write for the health object handed to the store.
-      health = { ...health, malformedByBay: { ...health.malformedByBay }, recentBad: [...health.recentBad] };
+      health = {
+        ...health,
+        malformedByBay: { ...health.malformedByBay },
+        recentBad: [...health.recentBad],
+      };
       let poursSeen = false;
 
       for (const it of items) {
@@ -184,7 +196,12 @@ export function createIngest(opts: IngestOpts): Ingest {
     health: () => health,
     setStatus(status, extra) {
       if (health.status === status && !extra) return;
-      health = { ...health, ...extra, status, since: health.status === status ? health.since : mono() };
+      health = {
+        ...health,
+        ...extra,
+        status,
+        since: health.status === status ? health.since : mono(),
+      };
       healthDirty = true;
     },
     reset() {

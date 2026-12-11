@@ -66,7 +66,11 @@ export async function rangeFetch(o: RangeOpts): Promise<RangeResult> {
     const cr = res.headers.get("Content-Range");
     const m = cr ? /\/(\d+)\s*$/.exec(cr) : null;
     const total = m ? Number(m[1]) : null;
-    const base = { status: res.status, retryAfter: parseRetryAfter(res.headers.get("Retry-After")), total };
+    const base = {
+      status: res.status,
+      retryAfter: parseRetryAfter(res.headers.get("Retry-After")),
+      total,
+    };
     if (res.status !== 206 && res.status !== 200) {
       try {
         await res.body?.cancel();

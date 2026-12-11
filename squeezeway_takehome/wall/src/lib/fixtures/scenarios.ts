@@ -112,7 +112,11 @@ const STREAM_LIVE: StreamHealth = {
   unknownType: 0,
   droppedBoxes: 1,
   recentBad: [
-    { seq: 4101, reason: "bbox has x2 <= x1", raw: '{"type":"det","stream":"kiosk-south","boxes":[{"bbox":[90,10,40,60]' },
+    {
+      seq: 4101,
+      reason: "bbox has x2 <= x1",
+      raw: '{"type":"det","stream":"kiosk-south","boxes":[{"bbox":[90,10,40,60]',
+    },
     { seq: 2210, reason: "unparseable JSON", raw: '{"type":"pour","id":"p-7"' },
     { seq: 977, reason: "t is not a finite number", raw: '{"type":"det","t":"NaN"' },
   ],
@@ -158,7 +162,17 @@ function feedFor(bays: Bay[]): FeedItem[] {
         superseded: false,
       });
     } else {
-      items.push({ key: `p-${seq}`, kind: "pour", seq: seq--, bay: b.id, siteT: t, pourId, size: i % 3 === 0 ? "S" : "M", model: i === 6 ? "v2-shadow" : "v1", primary: i !== 6 });
+      items.push({
+        key: `p-${seq}`,
+        kind: "pour",
+        seq: seq--,
+        bay: b.id,
+        siteT: t,
+        pourId,
+        size: i % 3 === 0 ? "S" : "M",
+        model: i === 6 ? "v2-shadow" : "v1",
+        primary: i !== 6,
+      });
     }
     t -= 2.7;
   }
@@ -190,12 +204,23 @@ export function scenario(name: ScenarioName): Omit<WallState, "actions"> {
       const id = SIX[4].id;
       s.video[id] = video("unavailable", { detail: "HTTP 503 · retrying in 2 s", retryAt: 2000 });
       s.detector[id] = { state: "unknown", since: 0, lastDetT: null };
-      s.feed.unshift({ key: "cam-1", kind: "camera", seq: null, bay: id, siteT: FIXTURE_NOW - 0.2, state: "unavailable", detail: "HTTP 503" });
+      s.feed.unshift({
+        key: "cam-1",
+        kind: "camera",
+        seq: null,
+        bay: id,
+        siteT: FIXTURE_NOW - 0.2,
+        state: "unavailable",
+        detail: "HTTP 503",
+      });
       return s;
     }
     case "one-behind": {
       const s = base(SIX);
-      s.video[SIX[1].id] = video("behind", { lagS: 4.2, detail: "Uplink slower than the camera's bitrate" });
+      s.video[SIX[1].id] = video("behind", {
+        lagS: 4.2,
+        detail: "Uplink slower than the camera's bitrate",
+      });
       return s;
     }
     case "one-removed": {
@@ -235,14 +260,21 @@ export function scenario(name: ScenarioName): Omit<WallState, "actions"> {
       ];
       const s = base(seeds);
       s.bays["late-joiner"] = { ...s.bays["late-joiner"], addedAt: 38.0 };
-      s.feed.unshift({ key: "add-1", kind: "stream_added", seq: 4700, bay: "late-joiner", siteT: 38.0 });
+      s.feed.unshift({
+        key: "add-1",
+        kind: "stream_added",
+        seq: 4700,
+        bay: "late-joiner",
+        siteT: 38.0,
+      });
       return s;
     }
     case "events-down": {
       const s = base(SIX);
       s.stream = { ...STREAM_LIVE, status: "down" };
       s.clock = { ...CLOCK_OK, status: "unreachable", consecutiveFailures: 4 };
-      for (const id of Object.keys(s.video)) s.video[id] = video("error", { detail: "Site server unreachable" });
+      for (const id of Object.keys(s.video))
+        s.video[id] = video("error", { detail: "Site server unreachable" });
       return s;
     }
   }

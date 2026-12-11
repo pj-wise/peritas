@@ -42,7 +42,11 @@ export function upperBound(sorted: readonly Timed[], T: number): number {
 
 /** D-005: for presented site time T, the det with the greatest t ≤ T within 1.5 cadences, or one
  *  just after T within half a cadence; the nearer wins, ties go to the earlier. Else null. */
-export function pickDet<D extends Timed>(sorted: readonly D[], T: number, cadence: number): D | null {
+export function pickDet<D extends Timed>(
+  sorted: readonly D[],
+  T: number,
+  cadence: number,
+): D | null {
   if (!Number.isFinite(T) || !(cadence > 0) || sorted.length === 0) return null;
   const i = upperBound(sorted, T);
   const before = i > 0 ? sorted[i - 1] : null;
@@ -61,8 +65,14 @@ export interface Hold<D> {
 }
 
 /** What to draw this frame: the match if any; else the previous match for ≤ HOLD_MS; else nothing. */
-export function applyHold<D>(match: D | null, prev: Hold<D>, presentedAt: number, holdMs = HOLD_MS): { draw: D | null; next: Hold<D> } {
+export function applyHold<D>(
+  match: D | null,
+  prev: Hold<D>,
+  presentedAt: number,
+  holdMs = HOLD_MS,
+): { draw: D | null; next: Hold<D> } {
   if (match) return { draw: match, next: { det: match, at: presentedAt } };
-  if (prev.det && presentedAt - prev.at >= 0 && presentedAt - prev.at <= holdMs) return { draw: prev.det, next: prev };
+  if (prev.det && presentedAt - prev.at >= 0 && presentedAt - prev.at <= holdMs)
+    return { draw: prev.det, next: prev };
   return { draw: null, next: { det: null, at: presentedAt } };
 }

@@ -34,7 +34,13 @@ const now = () => performance.now();
 
 function looksLikeManifest(m: unknown): m is Manifest {
   const x = m as Manifest;
-  return !!x && typeof x === "object" && Number.isFinite(x.t0_ms) && Number.isFinite(x.server_time_ms) && Array.isArray(x.streams);
+  return (
+    !!x &&
+    typeof x === "object" &&
+    Number.isFinite(x.t0_ms) &&
+    Number.isFinite(x.server_time_ms) &&
+    Array.isArray(x.streams)
+  );
 }
 
 export function createSiteClock(opts: SiteClockOptions): SiteClock {
@@ -76,7 +82,14 @@ export function createSiteClock(opts: SiteClockOptions): SiteClock {
     return (t + offsetAt(t) - t0Ms) / 1000;
   }
 
-  const snapshot = (): ClockSnapshot => ({ status, t0Ms, delay, rttMs, lastSyncAt, consecutiveFailures: failures });
+  const snapshot = (): ClockSnapshot => ({
+    status,
+    t0Ms,
+    delay,
+    rttMs,
+    lastSyncAt,
+    consecutiveFailures: failures,
+  });
 
   function emit<T>(set: Set<(x: T) => void>, x: T) {
     for (const cb of set) {
@@ -131,7 +144,10 @@ export function createSiteClock(opts: SiteClockOptions): SiteClock {
     let ok = false;
     try {
       const a = now();
-      const res = await fetch(opts.resolveUrl("/manifest"), { cache: "no-store", signal: ctl.signal });
+      const res = await fetch(opts.resolveUrl("/manifest"), {
+        cache: "no-store",
+        signal: ctl.signal,
+      });
       const body: unknown = res.ok ? await res.json() : null;
       const b = now();
       if (looksLikeManifest(body)) {

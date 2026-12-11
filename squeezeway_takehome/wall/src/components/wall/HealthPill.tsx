@@ -37,7 +37,11 @@ export function HealthPill({ health, className }: { health: TileHealth; classNam
   const { cls, Icon } = STYLE[health.level];
   return (
     <span
-      className={cn("inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 font-bold whitespace-nowrap ring-1", cls, className)}
+      className={cn(
+        "inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 font-bold whitespace-nowrap ring-1",
+        cls,
+        className,
+      )}
       title={health.detail ?? undefined}
       data-health={health.level}
     >

@@ -1,6 +1,7 @@
 # Status (newest on top)
 
 ## ▶ DECISIONS FOR PJ TO CONFIRM (one pass; details in docs/DECISIONS.md)
+
 Tick or reject each, then flip its heading in DECISIONS.md to CONFIRMED/REJECTED. notes-writer drafted NOTES.md from these as if confirmed; anything you reject must come out of NOTES.md.
 Superseded (no action): D-001 and D-202 (delay 0.5 s) → replaced by D-205 (1.0 s).
 
@@ -48,6 +49,7 @@ Superseded (no action): D-001 and D-202 (delay 0.5 s) → replaced by D-205 (1.0
 - [ ] **D-409** (lead, UI) Desk tools: bay focus, settle CSV, shadow toggle, full screen
 
 ## CP5 · NOTES.md draft — done (16:01)
+
 - NOTES.md drafted by notes-writer from the PROPOSED decisions (none CONFIRMED yet): template headings kept, plus "How I Know It's Right"; 32 decisions merged into 18 situation → choice → reason bullets, led by the 1.0 s delay with its measured numbers.
 - ~2,000 words, which is longer than the brief's "a page or two". First cuts if needed: the minor decision bullets (health debounce, video states, feed, tile crash) and the How-I-Know sub-bullets.
 - TODO(PJ) left in NOTES.md: the draft-from-PROPOSED banner, keep or strip the QA hooks (`window.__wall`, `?delay=`, `?fixture=`), Time Spent.
@@ -55,6 +57,7 @@ Superseded (no action): D-001 and D-202 (delay 0.5 s) → replaced by D-205 (1.0
 - Final wall HEAD: see `git -C wall log --oneline` (18 commits; working tree clean, lint 0 warnings, tsc clean).
 
 ## CP4 · QA — done (15:57)
+
 - 20 drills on train_01 + 5 synthetic recordings (renamed, nasty-events, churn, vs-9bay, vs-throttle); full table in docs/QA.md (before/after columns).
 - **Counts: pass everywhere** (360/360 per recording incl. reloads mid-session, after the end, opened at 345 s), incl. every verdict trap; nasty n2 differs by design (D-106).
 - **Sync: pass.** Raised delay to 1.0 s (D-205): train_01 every bay within ±2 frames in 100% of samples, spread p90 1.8; was 4–8-frame dips at 0.5 s. 25 fps bays sit ~0.4–0.7 f behind 30 fps ones (60 Hz vsync quantisation, not a mapping bug).
@@ -63,6 +66,7 @@ Superseded (no action): D-001 and D-202 (delay 0.5 s) → replaced by D-205 (1.0
 - Still open / not verified: boxes-on-frame frame-by-frame during a det burst (seen on cup in screenshots only); long run only had 90 s of live footage; bay5 ~0.5 f ahead after its 503 and bay1 ~1 f ahead after a server restart (within ±2).
 
 ## CP3 · One bay, then all bays, end to end — done (15:25)
+
 - Engine (stream-engineer, 109 tests incl. full replay = truth at end and at reloads 30/45/80 s), video (video-sync-engineer, MSE), overlay (overlay-engineer) all landed; lead wired them in `lib/boot.ts` and a minimal wall page (PJ's Cursor UI was not in yet).
 - **Connection limit was real:** 9 native <video> + SSE in Chromium → 3 bays never loaded and SSE got 0 events. Fixed with MSE + bounded range fetches through one 3-slot limiter (D-201).
 - Built export under server.js, Chromium 1920x1080: every `data-count` = ground truth at every sample (incl. a void taking bay1 2→1, planned SSE drop at 25 s, final 7/8/8/7/6/8 after the end). Stamps read off screen at 22.17 target: 22.17/22.16/gap/22.13/22.17/22.17 → in step within 1 frame; bay3 shows "No footage · resumes 28.0 s". Screens: tools/qa/shots/cp3b-*.png.
@@ -73,6 +77,7 @@ Superseded (no action): D-001 and D-202 (delay 0.5 s) → replaced by D-205 (1.0
 - Phase 4 (overlay) ran in parallel with phase 3 since the PresentedFrameBus contract already existed: saved ~30 min.
 
 ## CP2 · Contracts — done (15:05)
+
 - `wall/src/lib/contracts.ts`: SiteClock (siteNow/displayT/onTick/onSessionReset/onManifest), Bay (lifecycle active|removed, order, addedAt/removedAt), VideoState (loading/live/buffering/behind/unavailable/gap/not_started/ended/error/removed) + VideoHealth{since,lagS,retryAt,resumesAt}, PresentedFrame + PresentedFrameBus, Det + DetBuffer/DetBufferRegistry (replace on same (model,t)), DetectorState ok|late|silent|unknown, Pour/Verdict/BayCounts{counted,voided,relabeled,pendingVerdicts,shadowPours,bySize,lastPour}, FeedItem union, StreamHealth (malformed, malformedByBay, recentBad), WallState + WallActions, WallStoreApi (zustand shape), TileHealth, SiteHealthSummary, WallRuntime.
 - `lib/selectors.ts` (pure; tileHealth → pill level/label), `lib/runtime.tsx` (`WallRuntimeProvider value=…`, `useRuntime()`, `useWall(selector)`; wrap array/object selectors in `useShallow`).
 - `lib/fixtures`: `createFixtureRuntime(name)` for all-healthy, one-503, one-behind, one-removed, one-gap (+ detector late), two-bays, nine-bays, events-down. Non-train ids, 1280x720 + one portrait, model_input 416.
@@ -80,6 +85,7 @@ Superseded (no action): D-001 and D-202 (delay 0.5 s) → replaced by D-205 (1.0
 - Packages: zustand, vitest (dev). Commits 8300a96, then the recon update.
 
 ## CP1 · Recon — done (15:01, ~11 min)
+
 - Ground truth: bay1 7 · bay2 8 · bay3 8 · bay4 7 · bay5 6 · bay6 8 = 44 (bay6 would be 17 if shadow counted). At t=45: 3/4/4/3/3/4.
 - Det latency v1 p99 0.249 s / max 0.25 s, except a bay2 stall (no dets arr 36.1–40.0, then backlog up to 4.36 s late).
 - Shadow `v2-shadow` (bay6) uses a different schema (objects/label/score/box_xyxy); 9 shadow pours.
@@ -91,8 +97,8 @@ Superseded (no action): D-001 and D-202 (delay 0.5 s) → replaced by D-205 (1.0
 - Proposed: D-001 delay 0.5 s · D-002 drop malformed whole, latest valid per frame · D-003 no drawing over strip · D-004 v1 primary, shadow hidden · D-005 match within 1.5× det cadence · D-006 counts on arrival · D-007 gap pours count, flagged · D-008 "detector late" state.
 - Open questions for PJ are in docs/RECON.md (all have a PROPOSED default; proceeding on them).
 
-
 ## CP0 · Setup — done
+
 - Node v25.4.0 (≥ 20 ok). Agent kit copied into the take-home root (it was a sibling folder); brief extracted to docs/INSTRUCTIONS.txt.
 - `wall/` was not its own repo (it sat inside the parent `peritas` repo with no commits): `git init -b main` in wall/, first commit = starter as provided.
 - .gitignore: the starter's `.env*` rule also ignored `.env.example`; added `!.env.example` and an explicit `.env.local`.

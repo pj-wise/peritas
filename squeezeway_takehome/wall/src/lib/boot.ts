@@ -19,7 +19,10 @@ export const DISPLAY_DELAY_S = 1.0;
 /** DISPLAY_DELAY_S, or `?delay=<s>` (clamped 0.2–3) for measuring sync at other delays. */
 function displayDelay(): number {
   try {
-    const q = typeof window !== "undefined" ? new URLSearchParams(window.location.search).get("delay") : null;
+    const q =
+      typeof window !== "undefined"
+        ? new URLSearchParams(window.location.search).get("delay")
+        : null;
     const d = q != null ? Number(q) : NaN;
     if (Number.isFinite(d)) return Math.min(3, Math.max(0.2, d));
   } catch {}

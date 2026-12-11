@@ -1,6 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { createFixtureRuntime, SCENARIOS } from "./fixtures";
-import { selectBayIds, selectRemovedBayIds, selectSummary, selectTileHealth, selectFeed } from "./selectors";
+import {
+  selectBayIds,
+  selectRemovedBayIds,
+  selectSummary,
+  selectTileHealth,
+  selectFeed,
+} from "./selectors";
 
 describe("selectors over fixtures", () => {
   it("every scenario derives a summary without throwing", () => {

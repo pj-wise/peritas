@@ -41,7 +41,6 @@ export function BayVideo({ bay }: { bay: Bay }) {
       } catch {}
     };
     // One controller per bay id and runtime; bay changes go through update().
-     
   }, [rt, bay.id]);
 
   useEffect(() => {

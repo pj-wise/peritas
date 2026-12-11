@@ -31,12 +31,22 @@ export function layoutFor(n: number, w: number, h: number): Layout {
     const stacked = Math.min(colW, (rowH - CHROME_PX) / (SLOT + CHROME_K));
     // Side: header, then picture | count column. Wins when the row is the tight side, i.e. the
     // window has width to spare (tall or narrow screens): the footer's height goes to the picture.
-    const side = Math.min(colW / (1 + SIDE_K), (rowH - CHROME_PX) / (SLOT + HEADER_K * (1 + SIDE_K)));
+    const side = Math.min(
+      colW / (1 + SIDE_K),
+      (rowH - CHROME_PX) / (SLOT + HEADER_K * (1 + SIDE_K)),
+    );
     if (stacked > best.pw) best = { cols: c, rows: r, pw: stacked, tw: stacked, side: false };
-    if (side > best.pw * 1.03) best = { cols: c, rows: r, pw: side, tw: side * (1 + SIDE_K), side: true };
+    if (side > best.pw * 1.03)
+      best = { cols: c, rows: r, pw: side, tw: side * (1 + SIDE_K), side: true };
   }
   const rowH = (h - GAP * (best.rows - 1)) / best.rows;
-  return { cols: best.cols, rows: best.rows, tw: Math.floor(best.tw), th: Math.floor(rowH), side: best.side };
+  return {
+    cols: best.cols,
+    rows: best.rows,
+    tw: Math.floor(best.tw),
+    th: Math.floor(rowH),
+    side: best.side,
+  };
 }
 
 export function BayGrid({
@@ -57,7 +67,9 @@ export function BayGrid({
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const ro = new ResizeObserver(([e]) => setSize({ w: e.contentRect.width, h: e.contentRect.height }));
+    const ro = new ResizeObserver(([e]) =>
+      setSize({ w: e.contentRect.width, h: e.contentRect.height }),
+    );
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
@@ -67,11 +79,22 @@ export function BayGrid({
       {size.w > 0 && (
         <div
           className="grid h-full content-start justify-center"
-          style={{ gap: GAP, gridTemplateColumns: `repeat(${L.cols}, ${L.tw}px)`, gridAutoRows: `${L.th}px` }}
+          style={{
+            gap: GAP,
+            gridTemplateColumns: `repeat(${L.cols}, ${L.tw}px)`,
+            gridAutoRows: `${L.th}px`,
+          }}
         >
           {ids.map((id) => (
             <TileErrorBoundary key={id} label={id}>
-              <BayTile id={id} desk={desk} showShadow={showShadow} focused={focus === id} onFocus={onFocus} side={L.side} />
+              <BayTile
+                id={id}
+                desk={desk}
+                showShadow={showShadow}
+                focused={focus === id}
+                onFocus={onFocus}
+                side={L.side}
+              />
             </TileErrorBoundary>
           ))}
         </div>

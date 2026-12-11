@@ -35,25 +35,25 @@ Run `video.mjs` before `recon.mjs` (recon reads the measured strip height from t
   - "The set of bays may change while the wall is open."
   - The primary model is declared only implicitly: "model != v1" is shadow. `groundtruth.mjs` parses `v1` out of this text, with `--primary` as an override.
 
-| id | size | fps | segments (file_t → site_t, dur) | no footage (site s) | letterbox content in 320² |
-|---|---|---|---|---|---|
-| bay1 | 640x360 | 30 | 0→0, 90 | — | x 0–320, y 70–250 |
-| bay2 | 640x360 | **25** | 0→**3.2**, 86.8 (file_t ≠ site_t) | **0–3.2** | x 0–320, y 70–250 |
-| bay3 | 640x360 | 30 | 0→0, 20 · **20→28, 62** (multi-segment) | **20–28** | x 0–320, y 70–250 |
-| bay4 | **360x640 portrait** | 30 | 0→0, 90 | — | **x 70–250**, y 0–320 |
-| bay5 | 640x360 | 30 | 0→0, 90 | — | x 0–320, y 70–250 |
-| bay6 | 640x360 | 30 | 0→0, 90 | — | x 0–320, y 70–250 |
+| id   | size                 | fps    | segments (file_t → site_t, dur)         | no footage (site s) | letterbox content in 320² |
+| ---- | -------------------- | ------ | --------------------------------------- | ------------------- | ------------------------- |
+| bay1 | 640x360              | 30     | 0→0, 90                                 | —                   | x 0–320, y 70–250         |
+| bay2 | 640x360              | **25** | 0→**3.2**, 86.8 (file_t ≠ site_t)       | **0–3.2**           | x 0–320, y 70–250         |
+| bay3 | 640x360              | 30     | 0→0, 20 · **20→28, 62** (multi-segment) | **20–28**           | x 0–320, y 70–250         |
+| bay4 | **360x640 portrait** | 30     | 0→0, 90                                 | —                   | **x 70–250**, y 0–320     |
+| bay5 | 640x360              | 30     | 0→0, 90                                 | —                   | x 0–320, y 70–250         |
+| bay6 | 640x360              | 30     | 0→0, 90                                 | —                   | x 0–320, y 70–250         |
 
 ## Faults and their wall-visible symptoms
 
 faults.json: `{"disconnect_every":25,"unavailable_until":{"bay5":6},"throttle_bps":{},"added":{},"removed":{}}`
 
-| key | server.js effect | what the wall sees |
-|---|---|---|
-| `disconnect_every: 25` | every SSE client is ended 25 s after **its own** connect (checked every 25 ms) | EventSource `error`, then a reconnect after `retry: 500` ms. The browser sends `Last-Event-ID`, so with native EventSource no records are lost. A custom fetch-based client must resend `since`. Expect drops at about 25/50/75 s after page open. |
-| `unavailable_until.bay5: 6` | `/streams/bay5.webm` → **503, `Retry-After: 2`** until site 6.0 s | bay5 tile has no video for 0–6 s; its dets (from seq 1) arrive regardless. The wall must retry, not give up. A wall opened at t<6 first retries at about 2 s intervals. |
-| `throttle_bps: {}` | none | none in train_01. The server always logs "paced at" if a throttle is set. |
-| `added/removed: {}` | none | none in train_01. **Note:** `currentManifest()` only adds/removes streams in `/manifest` responses. Whether the hidden recordings *also* carry `stream_added/removed` records in events.jsonl is up to them: the server does not generate those records from faults. The wall must handle both (poll `/manifest` **and** read the records). |
+| key                         | server.js effect                                                               | what the wall sees                                                                                                                                                                                                                                                                                                                          |
+| --------------------------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `disconnect_every: 25`      | every SSE client is ended 25 s after **its own** connect (checked every 25 ms) | EventSource `error`, then a reconnect after `retry: 500` ms. The browser sends `Last-Event-ID`, so with native EventSource no records are lost. A custom fetch-based client must resend `since`. Expect drops at about 25/50/75 s after page open.                                                                                          |
+| `unavailable_until.bay5: 6` | `/streams/bay5.webm` → **503, `Retry-After: 2`** until site 6.0 s              | bay5 tile has no video for 0–6 s; its dets (from seq 1) arrive regardless. The wall must retry, not give up. A wall opened at t<6 first retries at about 2 s intervals.                                                                                                                                                                     |
+| `throttle_bps: {}`          | none                                                                           | none in train_01. The server always logs "paced at" if a throttle is set.                                                                                                                                                                                                                                                                   |
+| `added/removed: {}`         | none                                                                           | none in train_01. **Note:** `currentManifest()` only adds/removes streams in `/manifest` responses. Whether the hidden recordings _also_ carry `stream_added/removed` records in events.jsonl is up to them: the server does not generate those records from faults. The wall must handle both (poll `/manifest` **and** read the records). |
 
 Live-edge behaviour (server.js): bytes before the first cluster and after the last are always served. Cluster bytes are served only up to the frame whose file time ≤ the live edge, and a range that reaches past it **stays open, waiting**. 503s apply to every request for that file, including the header.
 
@@ -67,18 +67,19 @@ Live-edge behaviour (server.js): bytes before the first cluster and after the la
 - **cls:** only `cup` and `hand` in valid records (plus one injected `straw`). conf 0.55–0.98. Track ids repeat per pour cycle (1/2, 11/12, 21/22 … 91), with cup and hand on alternating ids.
 - **Det latency `arr - t` (s):**
 
-| bay / model | n | min | p50 | p95 | p99 | max | out-of-order |
-|---|---|---|---|---|---|---|---|
-| bay1 v1 | 1350 | 0.050 | 0.146 | 0.238 | 0.248 | 0.250 | 24% |
-| bay2 v1 | 1085 | 0.050 | 0.150 | 0.249 | **3.494** | **4.355** | 22% |
-| bay2 v1 excl. stall | — | — | — | — | 0.248 | 0.250 | — |
-| bay3 v1 | 1230 | 0.050 | 0.147 | 0.240 | 0.249 | 0.250 | 23% |
-| bay4 v1 | 1350 | 0.050 | 0.150 | 0.239 | 0.248 | 0.250 | 24% |
-| bay5 v1 | 1350 | 0.050 | 0.152 | 0.239 | 0.247 | 0.250 | 24% |
-| bay6 v1 | 1350 | 0.050 | 0.154 | 0.241 | 0.248 | 0.250 | 25% |
-| bay6 v2-shadow | 1350 | 0.350 | 0.454 | 0.541 | 0.548 | 0.550 | 25% |
+| bay / model         | n    | min   | p50   | p95   | p99       | max       | out-of-order |
+| ------------------- | ---- | ----- | ----- | ----- | --------- | --------- | ------------ |
+| bay1 v1             | 1350 | 0.050 | 0.146 | 0.238 | 0.248     | 0.250     | 24%          |
+| bay2 v1             | 1085 | 0.050 | 0.150 | 0.249 | **3.494** | **4.355** | 22%          |
+| bay2 v1 excl. stall | —    | —     | —     | —     | 0.248     | 0.250     | —            |
+| bay3 v1             | 1230 | 0.050 | 0.147 | 0.240 | 0.249     | 0.250     | 23%          |
+| bay4 v1             | 1350 | 0.050 | 0.150 | 0.239 | 0.248     | 0.250     | 24%          |
+| bay5 v1             | 1350 | 0.050 | 0.152 | 0.239 | 0.247     | 0.250     | 24%          |
+| bay6 v1             | 1350 | 0.050 | 0.154 | 0.241 | 0.248     | 0.250     | 25%          |
+| bay6 v2-shadow      | 1350 | 0.350 | 0.454 | 0.541 | 0.548     | 0.550     | 25%          |
 
-  The brief says 50–500 ms. The primary model in train_01 never goes past 250 ms except in the stall. Hidden recordings may use the full 500 ms.
+The brief says 50–500 ms. The primary model in train_01 never goes past 250 ms except in the stall. Hidden recordings may use the full 500 ms.
+
 - **Stall/burst:** bay2 det arrivals stop from arr 36.143 to 40.000 while footage exists, then flush 44+ dets (t 36.0–39.44) between arr 40.000 and 40.46. That is the only burst (≥6 dets of one bay within 50 ms, at arr 40.079, seq 3918–3932). No arr value is shared by more than 5 records.
 - **Dropouts:** none while footage exists. bay3 has no dets from t 20.0 to 28.067, which is its footage gap: the detector is silent when the camera is.
 - **Dets outside footage:** one bay3 det at t = 20.0 exactly, on the segment end boundary.
@@ -92,30 +93,31 @@ Live-edge behaviour (server.js): bytes before the first cluster and after the la
 
 Every line that fails validation:
 
-| seq | arr | bay | what is wrong | genuine record for the same frame |
-|---|---|---|---|---|
+| seq  | arr    | bay  | what is wrong                                                                                                                                                                                            | genuine record for the same frame      |
+| ---- | ------ | ---- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------- |
 | 1490 | 15.000 | bay2 | **Truncated JSON**: `{"type":"det","stream":"bay2","model":"v1","frame_idx":10,"t":15.0,"boxes":[{"cls":"cup"` (also `frame_idx` 10 is nonsense for t 15.0, and t 15.0 is not on bay2's 0.08 s det grid) | — (closest real det seq 1498, t 15.04) |
-| 3232 | 33.000 | bay1 | `conf: "n/a"` (string, not a number); spaced JSON; `arr == t` | seq 3249 (arr 33.137, 0 boxes) |
-| 4685 | 47.000 | bay1 | `bbox: null`; spaced JSON; `arr == t` | seq 4697 (arr 47.083, 1 cup box) |
-| 5832 | 58.000 | bay4 | `bbox: [-40, 10, 900, 400]`, outside 320x320 and far outside the 360x640 letterbox; spaced JSON; `arr == t` | seq 5846 (arr 58.099, 0 boxes) |
-| 7078 | 70.000 | bay1 | `cls: "straw"` (unknown class); spaced JSON; `arr == t` | seq 7101 (arr 70.182, 0 boxes) |
+| 3232 | 33.000 | bay1 | `conf: "n/a"` (string, not a number); spaced JSON; `arr == t`                                                                                                                                            | seq 3249 (arr 33.137, 0 boxes)         |
+| 4685 | 47.000 | bay1 | `bbox: null`; spaced JSON; `arr == t`                                                                                                                                                                    | seq 4697 (arr 47.083, 1 cup box)       |
+| 5832 | 58.000 | bay4 | `bbox: [-40, 10, 900, 400]`, outside 320x320 and far outside the 360x640 letterbox; spaced JSON; `arr == t`                                                                                              | seq 5846 (arr 58.099, 0 boxes)         |
+| 7078 | 70.000 | bay1 | `cls: "straw"` (unknown class); spaced JSON; `arr == t`                                                                                                                                                  | seq 7101 (arr 70.182, 0 boxes)         |
 
 Suspicious but **valid** (clamp, don't drop):
+
 - **Model-edge overshoot ≤ 1.5 px** (x2 up to 321.5 or y slightly negative), 93 boxes. **Letterbox-padding intrusion ≤ 1.4 px** (y1 down to 68.6 against a content top of 70; bay4 x across 70/250), 136 boxes. Seqs per bay: bay1 1109, 1185, 1187, 2052, 2121, 2918, 2920, 4049, 4103, 4123, 4129, 5104, 5831, 5908, 5914, 6929, 6992, 7001, 7858, 7870, 8683 · bay2 1337, 1340, 1355, 2969, 3034, 3037, 3915, 3997, 4007, 4769, 4836, 4838, 4848, 5668, 5744, 6820, 6898, 7652, 7718, 8428, 8480 · bay3 881, 888, 1925, 1937, 2768, 2777, 3718, 3775, 4800, 4867, 4870, 5642, 6413, 6474, 6485, 7296, 7346, 8196, 8273 · bay4 2747, 2765, 3808, 3810, 4658, 4681, 5779, 5821, 6791, 6837, 7806, 7844, 7848, 8657, 8698 · bay5 1168, 1245, 2104, 2115, 2158, 2173, 3014, 3071, 3088, 3093, 3806, 3881, 4977, 4978, 5952, 5963, 5967, 6702, 6762, 6773, 6777, 7774, 7781, 8525, 8532, 8534 · bay6 1050, 1101, 1112, 1829, 1898, 1905, 1913, 2998, 3917, 3933, 3948, 4893, 5768, 6664, 7536, 7557, 7615, 8401, 8409 (and the 19 matching shadow copies). Full list: `tools/out/train_01-recon.json` → `warnings`.
-- **All 1350 shadow dets** use the alternate `objects/label/score/track_id/box_xyxy` schema. A validator that requires `boxes` must *skip* these cleanly, not throw.
+- **All 1350 shadow dets** use the alternate `objects/label/score/track_id/box_xyxy` schema. A validator that requires `boxes` must _skip_ these cleanly, not throw.
 
 ## Ground truth
 
 `node tools/groundtruth.mjs --data data/train_01` → `tools/out/train_01-truth.json`. Rules: cup ⇔ model is primary (v1) ∧ effective verdict ≠ void. The effective verdict has the greatest `decided_at`, with ties going to the higher seq. Duplicate ids count once, and relabel keeps the cup with its new size.
 
-| bay | **count** | pours (v1) | voided | relabeled | no verdict yet | shadow pours (not counted) | S/M/L of counted |
-|---|---|---|---|---|---|---|---|
-| bay1 | **7** | 9 | 2 (p-bay1-000 test pour, -004 test pour) | 2 (-002 S→L, -003 L→M) | 4 | 0 | 2/3/2 |
-| bay2 | **8** | 9 | 1 (-003 no cup) | 1 (-004 M→L) | 4 | 0 | 2/3/3 |
-| bay3 | **8** | 10 | 2 (-004 spill, -005 spill) | 0 | 5 | 0 | 2/3/3 |
-| bay4 | **7** | 9 | 2 (-001 test pour, -004 no cup) | 0 | 5 | 0 | 2/2/3 |
-| bay5 | **6** | 9 | 3 (-000 spill, -003 spill, -004 test pour) | 1 (-002 M→S) | 4 | 0 | 3/3/0 |
-| bay6 | **8** | 9 | 1 (-003 spill) | 0 | 6 | 9 | 3/3/2 |
+| bay  | **count** | pours (v1) | voided                                     | relabeled              | no verdict yet | shadow pours (not counted) | S/M/L of counted |
+| ---- | --------- | ---------- | ------------------------------------------ | ---------------------- | -------------- | -------------------------- | ---------------- |
+| bay1 | **7**     | 9          | 2 (p-bay1-000 test pour, -004 test pour)   | 2 (-002 S→L, -003 L→M) | 4              | 0                          | 2/3/2            |
+| bay2 | **8**     | 9          | 1 (-003 no cup)                            | 1 (-004 M→L)           | 4              | 0                          | 2/3/3            |
+| bay3 | **8**     | 10         | 2 (-004 spill, -005 spill)                 | 0                      | 5              | 0                          | 2/3/3            |
+| bay4 | **7**     | 9          | 2 (-001 test pour, -004 no cup)            | 0                      | 5              | 0                          | 2/2/3            |
+| bay5 | **6**     | 9          | 3 (-000 spill, -003 spill, -004 test pour) | 1 (-002 M→S)           | 4              | 0                          | 3/3/0            |
+| bay6 | **8**     | 9          | 1 (-003 spill)                             | 0                      | 6              | 9                          | 3/3/2            |
 
 - Hand-checked bay1 and bay5 against the raw records; both match.
 - **Readings A/B** (duplicate pour: first vs last copy wins; pour after `stream_removed`: frozen vs ignored) **agree on every bay** in train_01. The one flagged ambiguity is `p-bay3-002`, counted though it lies entirely in bay3's footage gap.
@@ -124,14 +126,14 @@ Suspicious but **valid** (clamp, don't drop):
 
 ## Video
 
-| bay | codec | size | fps | duration | keyframe interval | Cues | avg bitrate |
-|---|---|---|---|---|---|---|---|
-| bay1 | VP9 yuv420p | 640x360 | 30 | 90.0 s | 1.0 s (90 KF) | yes, before clusters (@511) | 591 kbit/s |
-| bay2 | VP9 | 640x360 | 25 | 86.8 s | 1.0 s | yes | 554 kbit/s |
-| bay3 | VP9 | 640x360 | 30 | 82.0 s (= 20 + 62 of segments) | 1.0 s | yes | 473 kbit/s |
-| bay4 | VP9 | 360x640 | 30 | 90.0 s | 1.0 s | yes | 489 kbit/s |
-| bay5 | VP9 | 640x360 | 30 | 90.0 s | 1.0 s | yes | 485 kbit/s |
-| bay6 | VP9 | 640x360 | 30 | 90.0 s | 1.0 s | yes | 578 kbit/s |
+| bay  | codec       | size    | fps | duration                       | keyframe interval | Cues                        | avg bitrate |
+| ---- | ----------- | ------- | --- | ------------------------------ | ----------------- | --------------------------- | ----------- |
+| bay1 | VP9 yuv420p | 640x360 | 30  | 90.0 s                         | 1.0 s (90 KF)     | yes, before clusters (@511) | 591 kbit/s  |
+| bay2 | VP9         | 640x360 | 25  | 86.8 s                         | 1.0 s             | yes                         | 554 kbit/s  |
+| bay3 | VP9         | 640x360 | 30  | 82.0 s (= 20 + 62 of segments) | 1.0 s             | yes                         | 473 kbit/s  |
+| bay4 | VP9         | 360x640 | 30  | 90.0 s                         | 1.0 s             | yes                         | 489 kbit/s  |
+| bay5 | VP9         | 640x360 | 30  | 90.0 s                         | 1.0 s             | yes                         | 485 kbit/s  |
+| bay6 | VP9         | 640x360 | 30  | 90.0 s                         | 1.0 s             | yes                         | 578 kbit/s  |
 
 - File size and fps match the manifest on every bay. bay3's file is **contiguous**: the 8 s site gap is not in the file, and file 20.0 jumps to site 28.0.
 - EBML order: SeekHead › Void › Info › Tracks › Tags › **Cues** › Cluster… The first cluster sits at byte 16895, and the server always serves everything before it.

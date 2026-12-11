@@ -13,9 +13,19 @@ while (Date.now() < until) {
   const r = await page.evaluate((id) => {
     const s = window.__wall?.store.getState();
     const v = s?.video[id];
-    const tile = document.querySelector(`section[aria-label='Bay ${id}'] [data-health]`)?.textContent ?? "-";
-    const head = document.querySelector("header")?.innerText.replace(/\s+/g, " ").match(/BAYS (.*?) [0-9]{2}:/)?.[1] ?? "-";
-    return { t: window.__wall?.clock.displayT(), raw: v ? `${v.state}${v.detail ? ` (${v.detail})` : ""}` : "-", tile, head };
+    const tile =
+      document.querySelector(`section[aria-label='Bay ${id}'] [data-health]`)?.textContent ?? "-";
+    const head =
+      document
+        .querySelector("header")
+        ?.innerText.replace(/\s+/g, " ")
+        .match(/BAYS (.*?) [0-9]{2}:/)?.[1] ?? "-";
+    return {
+      t: window.__wall?.clock.displayT(),
+      raw: v ? `${v.state}${v.detail ? ` (${v.detail})` : ""}` : "-",
+      tile,
+      head,
+    };
   }, bay);
   const line = `raw=${r.raw} | tile=${r.tile} | header=${r.head}`;
   if (line !== last) console.log(`${(r.t ?? NaN).toFixed(2).padStart(6)}s  ${line}`);

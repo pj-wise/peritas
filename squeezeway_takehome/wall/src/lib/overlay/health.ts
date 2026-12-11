@@ -14,7 +14,10 @@ export const HEALTH_INTERVAL_MS = 500;
 const FOOTAGE: ReadonlySet<VideoState> = new Set<VideoState>(["live", "buffering", "behind"]);
 
 /** site_t at which the segment containing T began, or null if T is outside every segment. */
-export function segmentStartAt(segments: readonly Segment[] | undefined, T: SiteTime): SiteTime | null {
+export function segmentStartAt(
+  segments: readonly Segment[] | undefined,
+  T: SiteTime,
+): SiteTime | null {
   if (!segments || !Number.isFinite(T)) return null;
   for (const s of segments) {
     if (T >= s.site_t && T < s.site_t + s.duration) return s.site_t;
@@ -33,7 +36,8 @@ export interface DetectorInput {
 /** "unknown" with no footage; else lag = presentedT − max(newest det, segment start). Measuring from
  *  the segment start means a camera that just came back from a gap is not called silent. */
 export function detectorState(i: DetectorInput): DetectorState {
-  if (!i.video || !FOOTAGE.has(i.video) || i.presentedT == null || !Number.isFinite(i.presentedT)) return "unknown";
+  if (!i.video || !FOOTAGE.has(i.video) || i.presentedT == null || !Number.isFinite(i.presentedT))
+    return "unknown";
   const segStart = segmentStartAt(i.segments, i.presentedT);
   const ref = Math.max(i.newestT ?? -Infinity, segStart ?? -Infinity);
   if (!Number.isFinite(ref)) return i.newestT == null ? "unknown" : "ok";

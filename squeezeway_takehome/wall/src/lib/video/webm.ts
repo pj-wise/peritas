@@ -26,7 +26,11 @@ const ID_CUE_TRACK_POSITIONS = 0xb7;
 const ID_CUE_CLUSTER_POSITION = 0xf1;
 const ID_CLUSTER = 0x1f43b675;
 
-function readVint(b: Uint8Array, pos: number, keepMarker: boolean): { v: number; len: number } | null {
+function readVint(
+  b: Uint8Array,
+  pos: number,
+  keepMarker: boolean,
+): { v: number; len: number } | null {
   if (pos >= b.length) return null;
   const first = b[pos];
   let len = 1;
@@ -65,7 +69,8 @@ function readEl(b: Uint8Array, pos: number): El | null {
   return { id: id.v, size: sz.v, body: pos + id.len + sz.len };
 }
 
-export type ParseResult = { ok: true; index: WebmIndex } | { ok: false; need: number | null; why: string };
+export type ParseResult =
+  { ok: true; index: WebmIndex } | { ok: false; need: number | null; why: string };
 
 /** Parse the header bytes. If more bytes are needed, `need` is how many bytes to have in total. */
 export function parseWebmHeader(b: Uint8Array): ParseResult {
@@ -93,19 +98,19 @@ export function parseWebmHeader(b: Uint8Array): ParseResult {
       const end = el.body + el.size;
       if (el.id === ID_INFO || el.id === ID_CUES) {
         if (end > b.length) return { ok: false, need: end + 16, why: "short" };
-        for (let p = el.body; p < end; ) {
+        for (let p = el.body; p < end;) {
           const c = readEl(b, p);
           if (!c || c.size < 0) break;
           if (el.id === ID_INFO && c.id === ID_TIMECODE_SCALE) scale = readUint(b, c.body, c.size);
           if (el.id === ID_CUES && c.id === ID_CUE_POINT) {
             let t = NaN;
             let cp = NaN;
-            for (let q = c.body; q < c.body + c.size; ) {
+            for (let q = c.body; q < c.body + c.size;) {
               const d = readEl(b, q);
               if (!d || d.size < 0) break;
               if (d.id === ID_CUE_TIME) t = readUint(b, d.body, d.size);
               if (d.id === ID_CUE_TRACK_POSITIONS) {
-                for (let r = d.body; r < d.body + d.size; ) {
+                for (let r = d.body; r < d.body + d.size;) {
                   const e = readEl(b, r);
                   if (!e || e.size < 0) break;
                   if (e.id === ID_CUE_CLUSTER_POSITION) cp = readUint(b, e.body, e.size);
@@ -114,7 +119,8 @@ export function parseWebmHeader(b: Uint8Array): ParseResult {
               }
               q = d.body + d.size;
             }
-            if (Number.isFinite(t) && Number.isFinite(cp)) cues.push({ t: (t * scale) / 1e9, pos: segData + cp });
+            if (Number.isFinite(t) && Number.isFinite(cp))
+              cues.push({ t: (t * scale) / 1e9, pos: segData + cp });
           }
           p = c.body + c.size;
         }
@@ -141,7 +147,12 @@ export function clusterFor(index: WebmIndex, t: number): number {
  * footage is at file time `edge`: linear interpolation between cue points (keyframes are
  * front-loaded, so linear under-estimates, which is the safe side). Infinity if unknown.
  */
-export function bytesAvailable(index: WebmIndex, edge: number, total: number | null, fileEndT: number): number {
+export function bytesAvailable(
+  index: WebmIndex,
+  edge: number,
+  total: number | null,
+  fileEndT: number,
+): number {
   if (edge < 0) return index.firstCluster;
   const cs = index.cues;
   if (!cs.length) return Infinity;

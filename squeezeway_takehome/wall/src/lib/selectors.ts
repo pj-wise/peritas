@@ -40,10 +40,22 @@ export const selectRemovedBayIds = (s: WallState): BayId[] =>
     .filter((b) => b.lifecycle === "removed")
     .map((b) => b.id);
 
-export const selectBay = (id: BayId) => (s: WallState): Bay | undefined => s.bays[id];
-export const selectCounts = (id: BayId) => (s: WallState): BayCounts => s.counts[id] ?? EMPTY_COUNTS;
-export const selectVideo = (id: BayId) => (s: WallState): VideoHealth | undefined => s.video[id];
-export const selectDetector = (id: BayId) => (s: WallState): DetectorHealth | undefined => s.detector[id];
+export const selectBay =
+  (id: BayId) =>
+  (s: WallState): Bay | undefined =>
+    s.bays[id];
+export const selectCounts =
+  (id: BayId) =>
+  (s: WallState): BayCounts =>
+    s.counts[id] ?? EMPTY_COUNTS;
+export const selectVideo =
+  (id: BayId) =>
+  (s: WallState): VideoHealth | undefined =>
+    s.video[id];
+export const selectDetector =
+  (id: BayId) =>
+  (s: WallState): DetectorHealth | undefined =>
+    s.detector[id];
 export const selectStream = (s: WallState) => s.stream;
 export const selectClock = (s: WallState) => s.clock;
 
@@ -61,7 +73,11 @@ export const selectFeed =
   };
 
 /** Video + detector + lifecycle, reduced to what a pill shows. Pure; the UI debounces on `since`. */
-export function tileHealth(bay: Bay | undefined, video: VideoHealth | undefined, det: DetectorHealth | undefined): TileHealth {
+export function tileHealth(
+  bay: Bay | undefined,
+  video: VideoHealth | undefined,
+  det: DetectorHealth | undefined,
+): TileHealth {
   if (!bay) return { level: "idle", label: "Unknown", detail: null, since: 0 };
   if (bay.lifecycle === "removed") {
     return {
@@ -76,9 +92,19 @@ export function tileHealth(bay: Bay | undefined, video: VideoHealth | undefined,
   switch (video.state) {
     case "live":
       if (det?.state === "silent")
-        return { level: "warn", label: "No detections", detail: "Camera live, detector silent", since: Math.max(since, det.since) };
+        return {
+          level: "warn",
+          label: "No detections",
+          detail: "Camera live, detector silent",
+          since: Math.max(since, det.since),
+        };
       if (det?.state === "late")
-        return { level: "warn", label: "Detector late", detail: "Boxes are behind the video", since: Math.max(since, det.since) };
+        return {
+          level: "warn",
+          label: "Detector late",
+          detail: "Boxes are behind the video",
+          since: Math.max(since, det.since),
+        };
       return { level: "ok", label: "Live", detail: null, since };
     case "loading":
       return { level: "idle", label: "Connecting", detail: video.detail, since };
@@ -99,7 +125,10 @@ export function tileHealth(bay: Bay | undefined, video: VideoHealth | undefined,
       return {
         level: "idle",
         label: "No footage",
-        detail: video.resumesAt != null ? `Resumes at ${video.resumesAt.toFixed(1)} s` : "Camera off for this period",
+        detail:
+          video.resumesAt != null
+            ? `Resumes at ${video.resumesAt.toFixed(1)} s`
+            : "Camera off for this period",
         since,
       };
     case "not_started":
@@ -116,8 +145,10 @@ export function tileHealth(bay: Bay | undefined, video: VideoHealth | undefined,
   }
 }
 
-export const selectTileHealth = (id: BayId) => (s: WallState): TileHealth =>
-  tileHealth(s.bays[id], s.video[id], s.detector[id]);
+export const selectTileHealth =
+  (id: BayId) =>
+  (s: WallState): TileHealth =>
+    tileHealth(s.bays[id], s.video[id], s.detector[id]);
 
 export function selectSummary(s: WallState): SiteHealthSummary {
   let bays = 0,
@@ -136,7 +167,15 @@ export function selectSummary(s: WallState): SiteHealthSummary {
     if (h.level === "ok") live++;
     else if (h.level === "warn" || h.level === "bad") troubled++;
   }
-  return { bays, live, troubled, removed, events: s.stream.status, clock: s.clock.status, totalCups };
+  return {
+    bays,
+    live,
+    troubled,
+    removed,
+    events: s.stream.status,
+    clock: s.clock.status,
+    totalCups,
+  };
 }
 
 /** Settle table: one row per bay (removed included) + totals. Use with useShallow on rows. */

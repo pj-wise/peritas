@@ -51,8 +51,16 @@ export function RestartDay({ size = "sm" }: { size?: "sm" | "default" }) {
       disabled={state === "busy"}
       title="Dev only: restart the recording from site time 0 (tools/dev/site-control.mjs)"
     >
-      <RotateCcw className={state === "busy" ? "animate-spin [animation-direction:reverse]" : undefined} />
-      {state === "confirm" ? "Restart the day?" : state === "busy" ? "Restarting…" : state === "error" ? "Helper not running" : "Restart day"}
+      <RotateCcw
+        className={state === "busy" ? "animate-spin [animation-direction:reverse]" : undefined}
+      />
+      {state === "confirm"
+        ? "Restart the day?"
+        : state === "busy"
+          ? "Restarting…"
+          : state === "error"
+            ? "Helper not running"
+            : "Restart day"}
     </Button>
   );
 }

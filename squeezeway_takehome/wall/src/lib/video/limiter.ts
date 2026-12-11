@@ -4,7 +4,11 @@
 
 export const VIDEO_SLOTS = 3;
 
-type Waiter = { resolve: (release: () => void) => void; reject: (e: unknown) => void; signal?: AbortSignal };
+type Waiter = {
+  resolve: (release: () => void) => void;
+  reject: (e: unknown) => void;
+  signal?: AbortSignal;
+};
 
 export interface Limiter {
   acquire(signal?: AbortSignal): Promise<() => void>;

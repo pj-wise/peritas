@@ -10,12 +10,26 @@
 //         (rate-limited), 0.02–0.5 s -> playbackRate nudge, else rate 1.
 // Health: written to the store only on state change (or lagS moving > 0.1 s).
 
-import type { Bay, PresentedFrameBus, SiteClock, VideoHealth, VideoState, WallStoreApi } from "../contracts";
+import type {
+  Bay,
+  PresentedFrameBus,
+  SiteClock,
+  VideoHealth,
+  VideoState,
+  WallStoreApi,
+} from "../contracts";
 import { fileEnd, fileToSite, footageAt, liveFileEdge, siteToFile } from "./segments";
 import { bytesAvailable, clusterFor, parseWebmHeader, type WebmIndex } from "./webm";
 import { rangeFetch } from "./rangeFetch";
 
-const HIDDEN_STATES = new Set<VideoState>(["gap", "not_started", "ended", "removed", "error", "unavailable"]);
+const HIDDEN_STATES = new Set<VideoState>([
+  "gap",
+  "not_started",
+  "ended",
+  "removed",
+  "error",
+  "unavailable",
+]);
 
 export const MIME = 'video/webm; codecs="vp9"';
 
@@ -51,7 +65,10 @@ const RETRY_FLOOR_MS = 500;
  *  knows when it will be ready, and our growing backoff overshot it (bay5 dark 3.5 s past its 6 s
  *  return in train_01). Without one, our backoff. Capped either way. */
 export function wait503(retryAfterS: number | null | undefined, backoffMs: number): number {
-  const ms = retryAfterS != null && Number.isFinite(retryAfterS) && retryAfterS >= 0 ? retryAfterS * 1000 : backoffMs;
+  const ms =
+    retryAfterS != null && Number.isFinite(retryAfterS) && retryAfterS >= 0
+      ? retryAfterS * 1000
+      : backoffMs;
   return Math.min(BACKOFF_MAX_MS, Math.max(RETRY_FLOOR_MS, ms));
 }
 
@@ -131,7 +148,10 @@ export function createBayController(d: BayControllerDeps): BayController {
       (lagS == null) !== (health.lagS == null) ||
       (lagS != null && health.lagS != null && Math.abs(lagS - health.lagS) > 0.1);
     if (!changed) return;
-    if (!health || health.state !== state) console.info(`[video ${bay.id}] ${health?.state ?? "-"} -> ${state}${next.detail ? ` (${next.detail})` : ""}`);
+    if (!health || health.state !== state)
+      console.info(
+        `[video ${bay.id}] ${health?.state ?? "-"} -> ${state}${next.detail ? ` (${next.detail})` : ""}`,
+      );
     health = next;
     // Hide the element when what it holds is not footage for displayT (a gap's preroll
     // frame, the last frame before an outage): the tile's own state UI shows instead.
@@ -279,7 +299,8 @@ export function createBayController(d: BayControllerDeps): BayController {
           if (r.retryAfter == null) backoffMs = Math.min(BACKOFF_MAX_MS, backoffMs * 1.5);
           return;
         }
-        if (r.status === 416) need = Math.max(buf.length + 1, need); // file shorter than asked
+        if (r.status === 416)
+          need = Math.max(buf.length + 1, need); // file shorter than asked
         else if (r.status !== 206 && r.status !== 200) throw new Error(`HTTP ${r.status}`);
         if (r.total != null) total = r.total;
         const merged = new Uint8Array(parts.reduce((s, p) => s + p.length, 0));
@@ -298,7 +319,10 @@ export function createBayController(d: BayControllerDeps): BayController {
           backoffMs = BACKOFF_MIN_MS;
           retryAt = null;
           lastDetail = null;
-          if (!index.cues.length) console.warn(`[video ${bay.id}] no Cues before clusters: streaming from the start, no seeking`);
+          if (!index.cues.length)
+            console.warn(
+              `[video ${bay.id}] no Cues before clusters: streaming from the start, no seeking`,
+            );
           appendQ.push(header);
           pumpAppends();
           return;
@@ -382,13 +406,17 @@ export function createBayController(d: BayControllerDeps): BayController {
       if (need != null && r.bps != null) {
         const wasSlow = slowLane;
         // Two slow reads in a row before demoting, so one contended read never does.
-        if (!slowLane && r.bps < need * SLOW_RATIO && (r.timedOut || throughputLimited)) slowLane = ++slowReads >= 2;
+        if (!slowLane && r.bps < need * SLOW_RATIO && (r.timedOut || throughputLimited))
+          slowLane = ++slowReads >= 2;
         else if (!slowLane) slowReads = 0;
         else if (r.bps > need * FAST_RATIO) {
           slowLane = false;
           slowReads = 0;
         }
-        if (wasSlow !== slowLane) console.info(`[video ${bay.id}] ${slowLane ? "slow uplink" : "uplink recovered"}: ${Math.round(r.bps / 1000)} kB/s vs need ${Math.round(need / 1000)} kB/s (D-206)`);
+        if (wasSlow !== slowLane)
+          console.info(
+            `[video ${bay.id}] ${slowLane ? "slow uplink" : "uplink recovered"}: ${Math.round(r.bps / 1000)} kB/s vs need ${Math.round(need / 1000)} kB/s (D-206)`,
+          );
       }
       backoffMs = BACKOFF_MIN_MS;
       if (phase === "error") phase = "ready";
@@ -410,7 +438,8 @@ export function createBayController(d: BayControllerDeps): BayController {
   function rangeAt(t: number): [number, number] | null {
     try {
       const b = video.buffered;
-      for (let i = 0; i < b.length; i++) if (b.start(i) - 0.05 <= t && t <= b.end(i)) return [b.start(i), b.end(i)];
+      for (let i = 0; i < b.length; i++)
+        if (b.start(i) - 0.05 <= t && t <= b.end(i)) return [b.start(i), b.end(i)];
     } catch {}
     return null;
   }
@@ -450,7 +479,13 @@ export function createBayController(d: BayControllerDeps): BayController {
       return;
     }
     // (re)start header / media
-    if (phase === "idle" || ((phase === "unavailable" || phase === "error") && retryAt != null && t >= retryAt && !fetching)) {
+    if (
+      phase === "idle" ||
+      ((phase === "unavailable" || phase === "error") &&
+        retryAt != null &&
+        t >= retryAt &&
+        !fetching)
+    ) {
       if (!ms) setupMedia();
       if (phase !== "error" || !lastDetail?.startsWith("browser")) {
         retryAt = null;
@@ -462,7 +497,11 @@ export function createBayController(d: BayControllerDeps): BayController {
     const fa = footageAt(bay.segments, displayT);
     let target: number | null = null;
     if (fa.kind === "footage") target = fa.fileT;
-    else if ((fa.kind === "gap" || fa.kind === "not_started") && fa.resumesAt != null && fa.resumesAt - displayT < PREROLL_S)
+    else if (
+      (fa.kind === "gap" || fa.kind === "not_started") &&
+      fa.resumesAt != null &&
+      fa.resumesAt - displayT < PREROLL_S
+    )
       target = siteToFile(bay.segments, fa.resumesAt);
 
     // feed
@@ -472,10 +511,14 @@ export function createBayController(d: BayControllerDeps): BayController {
       if (!r && index.cues.length) {
         // A slow uplink (or a fetch in flight) is allowed to trail by up to BEHIND_MAX_LAG_S
         // before we abandon it and jump; otherwise a throttled bay would never finish a cluster.
-        const tooFarBack = posT < target - (behind || throughputLimited || fetching ? BEHIND_MAX_LAG_S : 1.5);
+        const tooFarBack =
+          posT < target - (behind || throughputLimited || fetching ? BEHIND_MAX_LAG_S : 1.5);
         const tooFarAhead = posT > target + 2;
         if (tooFarBack || tooFarAhead) {
-          if (behind) console.info(`[video ${bay.id}] behind ${(target - posT).toFixed(1)} s: jumping forward (D-203)`);
+          if (behind)
+            console.info(
+              `[video ${bay.id}] behind ${(target - posT).toFixed(1)} s: jumping forward (D-203)`,
+            );
           jumpTo(target);
         }
       }
@@ -485,7 +528,12 @@ export function createBayController(d: BayControllerDeps): BayController {
       const canFetch = !fetching && ahead < AHEAD_TARGET_S && (total == null || nextPos < total);
       // Bytes known to exist -> a fetch that completes at once. Otherwise probe the live edge
       // only when the buffer is running short (a probe holds a socket for EDGE_IDLE_MS).
-      if (canFetch && (nextPos < known - 2048 || (ahead < EDGE_PROBE_AHEAD_S && t - lastEdgeProbeAt >= EDGE_POLL_MS))) void fetchMore();
+      if (
+        canFetch &&
+        (nextPos < known - 2048 ||
+          (ahead < EDGE_PROBE_AHEAD_S && t - lastEdgeProbeAt >= EDGE_POLL_MS))
+      )
+        void fetchMore();
       if (t - lastSeekAt > 2000) evict();
     }
 
@@ -537,14 +585,17 @@ export function createBayController(d: BayControllerDeps): BayController {
       }
       play();
       // Live while the presented frame keeps up; a short starve at the edge is "buffering".
-      const shown = lastFrameMediaTime != null ? fileToSite(bay.segments, lastFrameMediaTime) : null;
+      const shown =
+        lastFrameMediaTime != null ? fileToSite(bay.segments, lastFrameMediaTime) : null;
       if (shown == null) return setHealth("loading");
-      if (displayT - shown > BUFFERING_LAG_S) return setHealth(health?.state === "loading" ? "loading" : "buffering");
+      if (displayT - shown > BUFFERING_LAG_S)
+        return setHealth(health?.state === "loading" ? "loading" : "buffering");
       return setHealth("live");
     }
 
     // No footage buffered at want.
-    const shownSite = lastFrameMediaTime != null ? fileToSite(bay.segments, lastFrameMediaTime) : null;
+    const shownSite =
+      lastFrameMediaTime != null ? fileToSite(bay.segments, lastFrameMediaTime) : null;
     const lag = shownSite != null ? Math.max(0, displayT - shownSite) : null;
     if (throughputLimited) {
       if (behindSince == null) behindSince = t;
@@ -570,7 +621,10 @@ export function createBayController(d: BayControllerDeps): BayController {
           }
       } catch {}
       play();
-      return setHealth("behind", { lagS: lag != null ? Math.round(lag * 10) / 10 : null, detail: "slow uplink" });
+      return setHealth("behind", {
+        lagS: lag != null ? Math.round(lag * 10) / 10 : null,
+        detail: "slow uplink",
+      });
     }
     // At the live edge or just jumped: wait for bytes.
     return setHealth(lastFrameMediaTime == null ? "loading" : "buffering");
@@ -578,14 +632,17 @@ export function createBayController(d: BayControllerDeps): BayController {
 
   // ─── presented frames ───────────────────────────────────────────────────────
   type RVFC = (cb: (now: number, meta: { mediaTime: number }) => void) => number;
-  const rvfc = (video as unknown as { requestVideoFrameCallback?: RVFC }).requestVideoFrameCallback?.bind(video);
+  const rvfc = (
+    video as unknown as { requestVideoFrameCallback?: RVFC }
+  ).requestVideoFrameCallback?.bind(video);
   let rvfcHandle = 0;
   function onFrame(nowMs: number, meta: { mediaTime: number }) {
     if (disposed) return;
     try {
       lastFrameMediaTime = meta.mediaTime;
       const siteT = fileToSite(bay.segments, meta.mediaTime);
-      if (siteT != null) frames.publish({ bay: bay.id, siteT, mediaTime: meta.mediaTime, presentedAt: nowMs });
+      if (siteT != null)
+        frames.publish({ bay: bay.id, siteT, mediaTime: meta.mediaTime, presentedAt: nowMs });
     } catch (e) {
       console.warn("[video] frame publish failed", e);
     }
@@ -645,7 +702,9 @@ export function createBayController(d: BayControllerDeps): BayController {
       video.removeEventListener("error", onMediaError);
       video.removeEventListener("timeupdate", onTimeUpdate);
       try {
-        (video as unknown as { cancelVideoFrameCallback?: (h: number) => void }).cancelVideoFrameCallback?.(rvfcHandle);
+        (
+          video as unknown as { cancelVideoFrameCallback?: (h: number) => void }
+        ).cancelVideoFrameCallback?.(rvfcHandle);
       } catch {}
       teardownMedia();
     },

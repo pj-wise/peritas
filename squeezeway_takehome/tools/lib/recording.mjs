@@ -29,20 +29,43 @@ export const isNum = (x) => typeof x === "number" && Number.isFinite(x);
 export function loadRecording(dir) {
   const manifest = JSON.parse(fs.readFileSync(path.join(dir, "manifest.json"), "utf8"));
   let faults = {};
-  try { faults = JSON.parse(fs.readFileSync(path.join(dir, "faults.json"), "utf8")); } catch { /* optional */ }
+  try {
+    faults = JSON.parse(fs.readFileSync(path.join(dir, "faults.json"), "utf8"));
+  } catch {
+    /* optional */
+  }
   const text = fs.readFileSync(path.join(dir, "events.jsonl"), "utf8");
   const lines = [];
   text.split("\n").forEach((l, i) => {
     if (!l.trim()) return;
-    const entry = { line: i + 1, seq: null, arr: null, raw: l, rec: null, headError: null, jsonError: null };
+    const entry = {
+      line: i + 1,
+      seq: null,
+      arr: null,
+      raw: l,
+      rec: null,
+      headError: null,
+      jsonError: null,
+    };
     const tab = l.indexOf("\t");
-    if (tab < 0) { entry.headError = "no TAB separator"; lines.push(entry); return; }
+    if (tab < 0) {
+      entry.headError = "no TAB separator";
+      lines.push(entry);
+      return;
+    }
     try {
       const h = JSON.parse(l.slice(0, tab));
-      entry.seq = h.seq; entry.arr = h.arr;
-    } catch (e) { entry.headError = "head not JSON: " + e.message; }
+      entry.seq = h.seq;
+      entry.arr = h.arr;
+    } catch (e) {
+      entry.headError = "head not JSON: " + e.message;
+    }
     entry.body = l.slice(tab + 1);
-    try { entry.rec = JSON.parse(entry.body); } catch (e) { entry.jsonError = e.message; }
+    try {
+      entry.rec = JSON.parse(entry.body);
+    } catch (e) {
+      entry.jsonError = e.message;
+    }
     lines.push(entry);
   });
   return { dir, name: path.basename(dir), manifest, faults, lines };
@@ -51,20 +74,34 @@ export function loadRecording(dir) {
 // Letterbox geometry for a stream inside model_input (fit: letterbox, centred).
 export function letterbox(stream, mi) {
   const s = Math.min(mi.width / stream.width, mi.height / stream.height);
-  const cw = stream.width * s, ch = stream.height * s;
-  const ox = (mi.width - cw) / 2, oy = (mi.height - ch) / 2;
+  const cw = stream.width * s,
+    ch = stream.height * s;
+  const ox = (mi.width - cw) / 2,
+    oy = (mi.height - ch) / 2;
   return { scale: s, x0: ox, y0: oy, x1: ox + cw, y1: oy + ch };
 }
 
 export function quantile(sorted, q) {
   if (!sorted.length) return null;
-  const pos = (sorted.length - 1) * q, lo = Math.floor(pos), hi = Math.ceil(pos);
+  const pos = (sorted.length - 1) * q,
+    lo = Math.floor(pos),
+    hi = Math.ceil(pos);
   return sorted[lo] + (sorted[hi] - sorted[lo]) * (pos - lo);
 }
 
 export function stats(values) {
-  const s = values.filter(isNum).slice().sort((a, b) => a - b);
+  const s = values
+    .filter(isNum)
+    .slice()
+    .sort((a, b) => a - b);
   if (!s.length) return { n: 0 };
   const r = (x) => Math.round(x * 1000) / 1000;
-  return { n: s.length, min: r(s[0]), median: r(quantile(s, 0.5)), p95: r(quantile(s, 0.95)), p99: r(quantile(s, 0.99)), max: r(s[s.length - 1]) };
+  return {
+    n: s.length,
+    min: r(s[0]),
+    median: r(quantile(s, 0.5)),
+    p95: r(quantile(s, 0.95)),
+    p99: r(quantile(s, 0.99)),
+    max: r(s[s.length - 1]),
+  };
 }
