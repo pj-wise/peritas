@@ -15,8 +15,8 @@ import { WallRuntimeProvider, useWall } from "@/lib/runtime";
 import { selectActiveBayIds } from "@/lib/selectors";
 import { cn } from "@/lib/utils";
 
-// The wall. Client-only: live video and a live event stream don't exist on a server
-// render. ?fixture=<scenario> renders a static scenario instead of the live site.
+// The wall page. Client-only, since live video and the event stream don't exist on a
+// server render. ?fixture=<scenario> shows a static scenario instead of the live site.
 
 /** Below this width the page defaults to the desk layout (laptop up close). */
 const DESK_MAX_WIDTH = 1600;
@@ -43,9 +43,9 @@ function Wall() {
   // Desk: click a bay (tile name or settle row) to see only its events; click again to clear.
   const [focus, setFocus] = useState<string | null>(null);
   const onFocus = useCallback((id: string) => setFocus((f) => (f === id ? null : id)), []);
-  // Desk: the shadow model's boxes, for comparing it with the primary (never counted).
+  // Desk: optionally draw the shadow model's boxes to compare with the primary. Shadow pours are never counted.
   const [showShadow, setShowShadow] = useState(false);
-  // Wall: full screen on the wall content alone (no sidebar or top bar) for the wall display.
+  // Wall: full screen on the wall content, for the wall display.
   const mainRef = useRef<HTMLElement>(null);
   const [fullscreen, setFullscreen] = useState(false);
   useEffect(() => {

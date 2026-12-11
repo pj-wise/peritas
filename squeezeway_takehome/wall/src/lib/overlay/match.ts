@@ -1,4 +1,6 @@
-// Pure det-to-frame matching (D-005) and the hold-last-boxes policy (D-301).
+// Pure det-to-frame matching, plus holding the last boxes briefly when a frame has no det.
+// The detector runs on every other frame, so half the frames on screen have no det of
+// their own; matching is on site time t, never frame_idx.
 
 /** Anything with a site time. Dets satisfy it. */
 export interface Timed {
@@ -7,11 +9,13 @@ export interface Timed {
 
 /** How many recent spacings the cadence estimate looks at. */
 export const CADENCE_WINDOW = 16;
-/** A det matches frames up to this many cadences after it (D-005). */
+/** A det matches frames up to this many cadences after it. */
 export const MATCH_BEFORE_CADENCES = 1.5;
 /** ...and up to this many cadences before it (t rounding, rVFC mediaTime jitter). */
 export const MATCH_AFTER_CADENCES = 0.5;
-/** Hold the last matched boxes this long when a frame has no det (D-301). */
+/** Hold the last matched boxes this long when a frame has no det. A few frames of slightly
+ *  stale boxes look steady where flashing boxes look broken, and it's short enough that a
+ *  detector stall never leaves a ghost box behind. */
 export const HOLD_MS = 120;
 
 /** Median spacing of the most recent dets (sorted by t). Zero/negative gaps are ignored.
@@ -40,8 +44,9 @@ export function upperBound(sorted: readonly Timed[], T: number): number {
   return lo;
 }
 
-/** D-005: for presented site time T, the det with the greatest t ≤ T within 1.5 cadences, or one
- *  just after T within half a cadence; the nearer wins, ties go to the earlier. Else null. */
+/** For presented site time T: the det with the greatest t <= T within 1.5 cadences, or one
+ *  just after T within half a cadence. The nearer wins and ties go to the earlier. Otherwise
+ *  null, so a late or silent detector shows no box rather than a stale one. */
 export function pickDet<D extends Timed>(
   sorted: readonly D[],
   T: number,
@@ -64,7 +69,8 @@ export interface Hold<D> {
   at: number;
 }
 
-/** What to draw this frame: the match if any; else the previous match for ≤ HOLD_MS; else nothing. */
+/** What to draw this frame: the match if any, else the previous match for up to HOLD_MS,
+ *  else nothing. */
 export function applyHold<D>(
   match: D | null,
   prev: Hold<D>,

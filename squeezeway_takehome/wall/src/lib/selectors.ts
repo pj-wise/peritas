@@ -1,5 +1,4 @@
-// Pure selectors over WallState. Owned by the lead (part of the contract).
-// Use with zustand: useWall(selectBayIds) etc. Selectors that build new arrays or
+// Pure selectors over WallState, for use with zustand: useWall(selectBayIds) etc. Selectors that build new arrays or
 // objects are wrapped with useShallow at the call site, or memoised here.
 
 import type {
@@ -178,7 +177,7 @@ export function selectSummary(s: WallState): SiteHealthSummary {
   };
 }
 
-/** Settle table: one row per bay (removed included) + totals. Use with useShallow on rows. */
+/** Settle table: one row per bay, removed ones included. Use with useShallow on rows. */
 export function selectSettleRows(s: WallState): Array<{ bay: Bay; counts: BayCounts }> {
   return orderedBays(s).map((bay) => ({ bay, counts: s.counts[bay.id] ?? EMPTY_COUNTS }));
 }

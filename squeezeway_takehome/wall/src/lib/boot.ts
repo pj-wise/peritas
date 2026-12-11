@@ -1,9 +1,8 @@
-// Builds the live WallRuntime from the modules and wires them together. Owned by the lead.
-//
-//   clock ──onManifest──► store.applyManifest (bays added/removed)
-//   clock ──onSessionReset──► events.resync() (wipe + backfill from since=-1)
-//   clock ──subscribe──► store.setClock (status only; never per frame)
-//   events ──► store (counts, feed, health) and dets (ring buffers)
+// Builds the live WallRuntime and wires the modules together:
+// - every /manifest the clock fetches goes to the store, which adds and removes bays;
+// - a new session (t0 changed) makes the event client wipe and backfill from since=-1;
+// - clock status goes to the store, but only on change, never per frame;
+// - the event client feeds the store (counts, feed, health) and the detection buffers.
 
 import type { WallRuntime } from "./contracts";
 import { siteUrl } from "./site";
@@ -13,10 +12,12 @@ import { createEventClient } from "./events/client";
 import { createFrameBus } from "./video/frameBus";
 import { createDetRegistry } from "./overlay/detBuffers";
 
-/** One shared display delay for every bay (D-001, raised to 1.0 s by D-205: measured sync). */
+/** One shared display delay for every bay. We started at 0.5 s, but at that delay healthy
+ *  bays kept running dry at the camera's live edge and dropped a few frames out of step.
+ *  At 1.0 s we measured nearly every sample within a frame of the others. */
 export const DISPLAY_DELAY_S = 1.0;
 
-/** DISPLAY_DELAY_S, or `?delay=<s>` (clamped 0.2–3) for measuring sync at other delays. */
+/** DISPLAY_DELAY_S, or `?delay=<s>` (clamped to 0.2-3) for measuring sync at other delays. */
 function displayDelay(): number {
   try {
     const q =

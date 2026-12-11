@@ -7,9 +7,10 @@ import { TileErrorBoundary } from "./TileErrorBoundary";
 const GAP = 12;
 /** The picture slot is 16:9: most cameras are, and a portrait camera letterboxes inside it. */
 const SLOT = 9 / 16;
-/** Header + footer height as a fraction of tile width (their type scales with the tile, cqw). */
+/** Header + footer height as a fraction of tile width. Their type is sized in cqw, so this
+ *  scales with the tile rather than being a fixed pixel height. */
 const CHROME_K = 0.225;
-/** Fixed part of the chrome (borders), px. */
+/** The fixed part of the chrome (borders), in px. */
 const CHROME_PX = 4;
 
 /** Header height as a fraction of tile width, for the side-column layout (no footer). */
@@ -17,20 +18,21 @@ const HEADER_K = 0.09;
 
 type Layout = { cols: number; rows: number; tw: number; th: number; side: boolean };
 
-/** Columns x rows that maximise the picture for n tiles in w x h (D-412). Every tile is exactly
- *  as wide as its 16:9 picture, so feeds fill their tile edge to edge and all match; spare width
- *  centres the grid, spare height goes to black above and below the picture, never to empty
- *  page under the grid. */
+/** Picks the columns x rows that give the biggest picture for n tiles in a w x h area.
+ *  Every tile is exactly as wide as its 16:9 picture, so all feeds fill their tile edge to
+ *  edge and match each other. Spare width centres the grid; spare height becomes black above
+ *  and below the picture rather than an empty strip of page under the grid. */
 export function layoutFor(n: number, w: number, h: number): Layout {
   let best = { cols: 1, rows: n, pw: 0, tw: 0, side: false };
   for (let c = 1; c <= n; c++) {
     const r = Math.ceil(n / c);
     const colW = (w - GAP * (c - 1)) / c;
     const rowH = (h - GAP * (r - 1)) / r;
-    // Stacked: header, picture, footer. Picture as wide as the tile.
+    // Stacked: header, picture, footer, with the picture as wide as the tile.
     const stacked = Math.min(colW, (rowH - CHROME_PX) / (SLOT + CHROME_K));
-    // Side: header, then picture | count column. Wins when the row is the tight side, i.e. the
-    // window has width to spare (tall or narrow screens): the footer's height goes to the picture.
+    // Side: header, then the picture with the count in a column beside it. This wins when
+    // height is the tight side (the window has width to spare), because the footer's height
+    // goes to the picture instead. It has to beat stacked by 3% to be worth the switch.
     const side = Math.min(
       colW / (1 + SIDE_K),
       (rowH - CHROME_PX) / (SLOT + HEADER_K * (1 + SIDE_K)),

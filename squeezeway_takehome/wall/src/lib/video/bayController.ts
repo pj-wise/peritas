@@ -1,14 +1,21 @@
-// Per-bay video controller: Media Source Extensions fed by bounded range fetches (D-201),
-// kept on the shared display time by the master clock (skill §4).
+// Per-bay video controller. Each bay is a <video> fed through Media Source Extensions
+// with bounded range fetches rather than a plain src: a native <video> leaves a request
+// parked at the camera's live edge, and with HTTP/1.1's six sockets per host a handful of
+// bays starve the event stream. The shared clock keeps every bay on the same display time.
 //
-// Media time == file time (no timestampOffset); segments map it to site time.
+// Media time is file time (we don't set timestampOffset); the manifest segments map it
+// to site time.
 //
-// Feed:   header (bytes before the first cluster, always served) -> init segment + Cues.
-//         Then bytes from a cluster offset onward, in bounded ranges through the shared
-//         limiter, never parked at the live edge. Jumps use the Cues (keyframe clusters).
-// Sync:   ~10 Hz off clock.onTick. want = siteToFile(displayT). |drift| > 0.5 s -> seek
-//         (rate-limited), 0.02–0.5 s -> playbackRate nudge, else rate 1.
-// Health: written to the store only on state change (or lagS moving > 0.1 s).
+// Feeding: first read the header (everything before the first cluster, which the server
+// always serves) to get the init segment and the Cues. After that, read from a cluster
+// offset onward in bounded ranges through the shared limiter, never leaving a request
+// parked at the live edge. Jumps land on a Cue, i.e. a keyframe cluster.
+//
+// Sync runs at about 10 Hz off clock.onTick, aiming at siteToFile(displayT). More than
+// 0.5 s off and we seek (rate-limited); between 0.02 and 0.5 s we nudge playbackRate;
+// otherwise we play at rate 1.
+//
+// Health goes to the store only when the state changes, or when lagS moves by > 0.1 s.
 
 import type {
   Bay,
@@ -47,13 +54,13 @@ const KNOWN_MARGIN_S = 0.1;
 const BUFFERING_LAG_S = 0.25;
 const SLOW_IDLE_MS = 2000;
 const FETCH_MAX_MS = 8000;
-const MAIN_LANE_MAX_MS = 1200; // a healthy bay's read never holds a shared slot longer (D-206)
+const MAIN_LANE_MAX_MS = 1200; // longest a healthy bay's read may hold a shared slot
 const SLOW_LANE_MAX_MS = 2500; // slow bays take turns on their lane
 const SLOW_RATIO = 1.2; // slower than 1.2x the file's own bitrate -> slow lane
 const FAST_RATIO = 2; // back to the main lane once a read beats 2x the bitrate
 const EDGE_POLL_MS = 250;
 const KEEP_BEHIND_S = 30;
-const BEHIND_MAX_LAG_S = 6; // D-203: a slow-uplink bay jumps forward once it trails this far
+const BEHIND_MAX_LAG_S = 6; // a slow-uplink bay jumps forward once it trails this far
 const BEHIND_ENTER_MS = 1500;
 const PREROLL_S = 2.5; // start fetching the next segment this long before it begins
 const BACKOFF_MIN_MS = 2000;
@@ -61,9 +68,10 @@ const BACKOFF_MAX_MS = 10000;
 /** Never hammer a camera faster than this, whatever Retry-After says. */
 const RETRY_FLOOR_MS = 500;
 
-/** How long to wait after a 503 (D-414). The camera's own Retry-After wins when it sends one: it
- *  knows when it will be ready, and our growing backoff overshot it (bay5 dark 3.5 s past its 6 s
- *  return in train_01). Without one, our backoff. Capped either way. */
+/** How long to wait after a 503. If the camera sends Retry-After we use it: the camera knows
+ *  when it will be ready, and our growing backoff used to overshoot (in train_01, bay5 stayed
+ *  dark 3.5 s after its camera came back at 6 s). Without one we use our own backoff.
+ *  Clamped either way. */
 export function wait503(retryAfterS: number | null | undefined, backoffMs: number): number {
   const ms =
     retryAfterS != null && Number.isFinite(retryAfterS) && retryAfterS >= 0
@@ -165,7 +173,7 @@ export function createBayController(d: BayControllerDeps): BayController {
     }
   }
 
-  // ─── media source ───────────────────────────────────────────────────────────
+  // Media source
   function teardownMedia() {
     generation++;
     fetchCtl?.abort();
@@ -267,7 +275,7 @@ export function createBayController(d: BayControllerDeps): BayController {
     pumpAppends();
   }
 
-  // ─── fetching ───────────────────────────────────────────────────────────────
+  // Fetching
   async function loadHeader() {
     phase = "header";
     const gen = generation;
@@ -361,8 +369,9 @@ export function createBayController(d: BayControllerDeps): BayController {
     fetchCtl = ctl;
     fetching = true;
     const known = availNow();
-    // Known bytes: ask exactly for them (the read completes at once). Otherwise this is a
-    // live-edge probe: ask for a chunk and let the idle cut return whatever exists now.
+    // If the bytes are known to exist, ask for exactly those and the read finishes at once.
+    // Otherwise this is a live-edge probe: ask for a chunk and let the idle cut-off return
+    // whatever exists right now.
     const limit = known > nextPos + 2048 ? known : nextPos + FETCH_CHUNK;
     const end = Math.min(limit, nextPos + FETCH_CHUNK, total ?? Infinity) - 1;
     if (end < nextPos) {
@@ -399,9 +408,9 @@ export function createBayController(d: BayControllerDeps): BayController {
       }
       if (r.status !== 206 && r.status !== 200) throw new Error(`HTTP ${r.status}`);
       if (r.total != null) total = r.total;
-      // Bytes known to exist that we still don't have after a full read -> uplink-limited.
+      // Bytes we know exist but still don't have after a full read mean the uplink is the limit.
       throughputLimited = !r.hitEdge && availNow() - nextPos > FETCH_CHUNK / 2;
-      // Lane choice from this read's rate against what the camera needs (file bytes per s).
+      // Pick the lane by comparing this read's rate with what the camera needs (file bytes/s).
       const need = total != null ? total / Math.max(1, fileEnd(bay.segments)) : null;
       if (need != null && r.bps != null) {
         const wasSlow = slowLane;
@@ -415,7 +424,7 @@ export function createBayController(d: BayControllerDeps): BayController {
         }
         if (wasSlow !== slowLane)
           console.info(
-            `[video ${bay.id}] ${slowLane ? "slow uplink" : "uplink recovered"}: ${Math.round(r.bps / 1000)} kB/s vs need ${Math.round(need / 1000)} kB/s (D-206)`,
+            `[video ${bay.id}] ${slowLane ? "slow uplink" : "uplink recovered"}: ${Math.round(r.bps / 1000)} kB/s vs need ${Math.round(need / 1000)} kB/s`,
           );
       }
       backoffMs = BACKOFF_MIN_MS;
@@ -434,7 +443,6 @@ export function createBayController(d: BayControllerDeps): BayController {
     }
   }
 
-  // ─── helpers ────────────────────────────────────────────────────────────────
   function rangeAt(t: number): [number, number] | null {
     try {
       const b = video.buffered;
@@ -459,7 +467,7 @@ export function createBayController(d: BayControllerDeps): BayController {
     if (!video.paused) video.pause();
   }
 
-  // ─── control loop ───────────────────────────────────────────────────────────
+  // Control loop
   function control(displayT: number) {
     if (disposed) return;
     const t = now();
@@ -517,7 +525,7 @@ export function createBayController(d: BayControllerDeps): BayController {
         if (tooFarBack || tooFarAhead) {
           if (behind)
             console.info(
-              `[video ${bay.id}] behind ${(target - posT).toFixed(1)} s: jumping forward (D-203)`,
+              `[video ${bay.id}] behind ${(target - posT).toFixed(1)} s: jumping forward`,
             );
           jumpTo(target);
         }
@@ -526,8 +534,9 @@ export function createBayController(d: BayControllerDeps): BayController {
       const ahead = bufEnd - target;
       const known = availNow();
       const canFetch = !fetching && ahead < AHEAD_TARGET_S && (total == null || nextPos < total);
-      // Bytes known to exist -> a fetch that completes at once. Otherwise probe the live edge
-      // only when the buffer is running short (a probe holds a socket for EDGE_IDLE_MS).
+      // Bytes known to exist make a fetch that completes at once. Otherwise only probe the
+      // live edge when the buffer is running short, since a probe holds a socket for
+      // EDGE_IDLE_MS.
       if (
         canFetch &&
         (nextPos < known - 2048 ||
@@ -565,7 +574,6 @@ export function createBayController(d: BayControllerDeps): BayController {
     const r = rangeAt(want);
     const ct = video.currentTime;
     if (r) {
-      // Footage for want is here.
       if (behind) {
         behind = false;
         behindSince = null;
@@ -605,9 +613,9 @@ export function createBayController(d: BayControllerDeps): BayController {
       behind = false;
     }
     if (behind) {
-      // D-203: play what we have at normal speed, flagged with how far behind it is.
+      // Slow uplink: play what we have at normal speed and report how far behind it is.
       video.playbackRate = 1;
-      // Play the newest buffered footage at or before want; after a D-203 jump that is a
+      // Play the newest buffered range at or before want. After a forward jump that's a
       // later range than the one the playhead is in.
       try {
         const b = video.buffered;
@@ -630,7 +638,7 @@ export function createBayController(d: BayControllerDeps): BayController {
     return setHealth(lastFrameMediaTime == null ? "loading" : "buffering");
   }
 
-  // ─── presented frames ───────────────────────────────────────────────────────
+  // Presented frames
   type RVFC = (cb: (now: number, meta: { mediaTime: number }) => void) => number;
   const rvfc = (
     video as unknown as { requestVideoFrameCallback?: RVFC }
@@ -666,8 +674,8 @@ export function createBayController(d: BayControllerDeps): BayController {
   if (rvfc) rvfcHandle = rvfc(onFrame);
   setHealth("loading");
   const offTick = clock.onTick(control);
-  // A /manifest answer means the site server is reachable again: a bay stuck in a long error
-  // backoff (it grew while the server was down) retries now instead of up to 10 s later (D-407).
+  // A /manifest answer means the site server is reachable again, so a bay stuck in a long
+  // error backoff (it grew while the server was down) retries now instead of up to 10 s later.
   const offManifest = clock.onManifest(() => {
     if (phase === "error" && retryAt != null && retryAt - now() > BACKOFF_MIN_MS) {
       retryAt = now();

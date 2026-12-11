@@ -5,10 +5,10 @@ import { CircleAlert, CircleCheck, CircleDashed, CircleX } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { HealthLevel, TileHealth } from "@/lib/contracts";
 
-const HOLD_BAD_MS = 1000; // a warn/bad state must hold this long before it shows
-const HOLD_OK_MS = 1500; // recovery must hold this long before the pill goes green
+const HOLD_BAD_MS = 1000; // a warn or bad state has to last this long before it shows
+const HOLD_OK_MS = 1500; // and a recovery this long before the pill goes green
 
-/** Debounced: brief blips (planned SSE drops, a stall at the live edge) never flash. */
+/** Tile health, debounced so brief blips (planned SSE drops, a stall at the live edge) don't flash. */
 export function useDebouncedHealth(h: TileHealth): TileHealth {
   const [shown, setShown] = useState(h);
   useEffect(() => {

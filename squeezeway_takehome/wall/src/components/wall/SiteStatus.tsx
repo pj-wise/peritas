@@ -23,9 +23,9 @@ function useSiteClock(hz = 4) {
   return t;
 }
 
-/** `value` once it has stopped changing for `ms`, so the summary line never flickers. A value that
- *  keeps changing still lands within `maxMs`: the line can't freeze on an old message. Compare by
- *  value: pass a string or number. */
+/** Returns `value` once it has stopped changing for `ms`, so the summary line doesn't flicker.
+ *  A value that keeps changing still lands within `maxMs`, so the line can't get stuck on an old
+ *  message. Values are compared with ===, hence strings or numbers only. */
 function useSettled<T extends string | number>(value: T, ms: number, maxMs = 3000): T {
   const [v, setV] = useState(value);
   const firstChange = useRef<number | null>(null);
@@ -48,7 +48,8 @@ const fmt = (t: number) => {
   return `${String(Math.floor(s / 60)).padStart(2, "0")}:${(s % 60).toFixed(1).padStart(4, "0")}`;
 };
 
-/** "bay5 · Camera down" for each active bay in warn/bad, in grid order, worst first. Use with useShallow. */
+/** A "bay5 · Camera down" entry for each active bay in warn or bad, worst first, then in grid
+ *  order. Returns a new array each time, so use it with useShallow. */
 function selectTrouble(s: WallState): string[] {
   const out: Array<[number, string]> = [];
   for (const b of orderedBays(s)) {
@@ -60,7 +61,8 @@ function selectTrouble(s: WallState): string[] {
   return out.sort((a, b) => a[0] - b[0]).map(([, t]) => t);
 }
 
-/** The page header: brand and site, the day's total, bay health, site time, controls (D-411). */
+/** The page header: brand and site, the day's total, bay health, site time and the controls.
+ *  There's no separate app bar, so everything that would live in one lives here. */
 export function SiteStatus({
   desk,
   onToggle,
@@ -82,13 +84,13 @@ export function SiteStatus({
   const hasShadow = useWall((s) => Object.values(s.counts).some((c) => c.shadowPours > 0));
   const serverDown = useServerDown();
   const troubleList = useWall(useShallow(selectTrouble));
-  // At most 3 named, so the line never wraps on a 1366 laptop; the tiles show the rest.
+  // Name at most 3 so the line doesn't wrap on a 1366-wide laptop; the tiles show the rest.
   const troubleNow = serverDown
     ? ""
     : troubleList.slice(0, 3).join("  ·  ") +
       (troubleList.length > 3 ? `  · +${troubleList.length - 3} more` : "");
-  // The live count and the trouble names settle together, so "6 of 6 live" never sits next to
-  // "bay5 · Camera down" while one has caught up and the other hasn't.
+  // The live count and the trouble names settle together (for 1 s), so we never show
+  // "6 of 6 live" next to "bay5 · Camera down" because one caught up before the other.
   const settled = useSettled(`${sum.live}|${sum.bays}|${troubleNow}`, 1000);
   const [liveS, baysS, trouble] = (() => {
     const [a, b, ...rest] = settled.split("|");
@@ -176,7 +178,6 @@ export function SiteStatus({
             </span>
           </label>
         )}
-        {/* The clock sits in its own inset box, like a ticker. */}
         <div
           className={cn(
             "flex flex-col items-center rounded-xl border border-border bg-inset leading-none",
@@ -224,7 +225,7 @@ export function SiteStatus({
   );
 }
 
-/** The header's stat cell: caps label over an extra-bold tabular value, divided from its neighbour. */
+/** One stat cell in the header: a caps label over a big tabular number, with a divider on its left. */
 function Stat({
   label,
   desk,

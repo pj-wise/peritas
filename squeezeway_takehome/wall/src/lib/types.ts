@@ -1,6 +1,6 @@
-// Shapes of what the site server sends. These mirror INSTRUCTIONS.md; the brief is
-// the authority if they ever disagree. Records on the wire can be malformed, so
-// treat these as what a well-formed record looks like, not as a guarantee.
+// Shapes of what the site server sends, as the brief describes them (the brief wins
+// if they ever disagree). Records on the wire can be malformed, so these describe a
+// well-formed record, not what you're guaranteed to get.
 
 export type Segment = { file_t: number; site_t: number; duration: number };
 

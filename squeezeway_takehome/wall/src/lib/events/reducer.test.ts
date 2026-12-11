@@ -71,7 +71,7 @@ describe("reducer: counting", () => {
     expect(counts("kiosk-a").counted).toBe(0);
   });
 
-  it("void → relabel → void follows the desk", () => {
+  it("void, relabel, void follows the desk", () => {
     const { send, counts, feed } = setup();
     send(pour("q1", "kiosk-a", "S"));
     send(verdict("q1", "void", 20, { reason: "test pour" }));
@@ -352,7 +352,7 @@ describe("store: bays", () => {
   });
 });
 
-describe("records from the future (D-108)", () => {
+describe("records from the future", () => {
   it("a verdict decided after site time now is dropped as malformed and can't override", () => {
     // setup()'s clock reads site time 100
     const { send, counts, store } = setup();

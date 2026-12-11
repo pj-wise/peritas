@@ -33,7 +33,7 @@ describe("letterbox", () => {
 });
 
 describe("mapBox", () => {
-  it("brief example: bay1 frame 338 cup lands at x 273–363, y 198–323", () => {
+  it("brief example: bay1 frame 338 cup lands at x 273-363, y 198-323", () => {
     const r = mapBox([136.7, 168.9, 181.4, 231.6], M320, { width: 640, height: 360 })!;
     expect(r.x1).toBeCloseTo(273.4, 6);
     expect(r.x2).toBeCloseTo(362.8, 6);
@@ -77,7 +77,7 @@ describe("mapBox", () => {
 describe("strip keep-out", () => {
   it("is max(floor px, fraction of height)", () => {
     expect(stripKeepOutPx(360)).toBe(26);
-    expect(stripKeepOutPx(640)).toBeCloseTo(26, 0); // 0.04*640 = 25.6 → floor wins
+    expect(stripKeepOutPx(640)).toBeCloseTo(26, 0); // 0.04*640 = 25.6, so the floor wins
     expect(stripKeepOutPx(1080)).toBeCloseTo(43.2, 6);
     expect(stripKeepOutPx(NaN)).toBe(26);
   });
@@ -95,7 +95,7 @@ describe("strip keep-out", () => {
   });
 });
 
-describe("frame → canvas", () => {
+describe("frame to canvas", () => {
   it("exact aspect: pure scale", () => {
     const fit = containFit({ width: 640, height: 360 }, { width: 1280, height: 720 })!;
     expect(fit).toEqual({ k: 2, offX: 0, offY: 0 });

@@ -19,7 +19,7 @@ function RemovedBay({ id }: { id: string }) {
   );
 }
 
-/** Removed bays leave the grid but keep their count: the host is paid on it. */
+/** Removed bays leave the grid but their counts stay on screen, because the host is still paid on them. */
 export function RemovedBays() {
   const ids = useWall(useShallow(selectRemovedBayIds));
   if (!ids.length) return null;

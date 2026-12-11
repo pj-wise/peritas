@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { wait503 } from "./bayController";
 
-describe("wait503 (D-414)", () => {
+describe("wait503", () => {
   it("follows the camera's Retry-After, not our longer backoff", () => {
     expect(wait503(2, 5000)).toBe(2000);
     expect(wait503(1, 10000)).toBe(1000);

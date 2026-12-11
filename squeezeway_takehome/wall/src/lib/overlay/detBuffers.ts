@@ -4,22 +4,23 @@
 import type { BayId, Det, DetBuffer, DetBufferRegistry, SiteTime } from "../contracts";
 import { upperBound } from "./match";
 
-/** Dets older than (newest t − this) are dropped on insert so a bay without an overlay (no
+/** Dets older than (newest t - this) are dropped on insert so a bay without an overlay (no
  *  video, tile hidden) cannot grow without bound. Far longer than any det latency or delay. */
 export const RETAIN_S = 30;
 
-/** DetBuffer plus read access the overlay needs for D-005 (cadence estimate, per-model lists). */
+/** DetBuffer plus the read access the overlay needs for matching (cadence estimate,
+ *  per-model lists). */
 export interface OverlayDetBuffer extends DetBuffer {
   /** Dets for one model, sorted by t. Do not mutate. */
   list(model: string): readonly Det[];
   models(): string[];
 }
 
-/** DetBufferRegistry plus the late-det bookkeeping (Contract change C-301). */
+/** DetBufferRegistry plus the late-det bookkeeping. */
 export interface OverlayDetRegistry extends DetBufferRegistry {
   get(bay: BayId): OverlayDetBuffer;
-  /** The overlay reports the site time of every presented frame. A det fed later with t ≤ that
-   *  time arrived after its frame was on screen: it is counted in lateCount. */
+  /** The overlay reports the site time of every presented frame. A det fed later with t <= that
+   *  time arrived after its frame was already on screen, so it counts towards lateCount. */
   notePresented(bay: BayId, siteT: SiteTime): void;
 }
 
@@ -52,7 +53,7 @@ function createBuffer(): OverlayDetBuffer {
       if (!arr) byModel.set(det.model, (arr = []));
       const top = newest.get(det.model);
       if (top != null && det.t < top - RETAIN_S) return;
-      // D-002: same (model, t) → the later arrival replaces the earlier.
+      // Same (model, t): the later arrival replaces the earlier one.
       const i = upperBound(arr, det.t);
       if (i > 0 && arr[i - 1].t === det.t) {
         seqs.delete(arr[i - 1].seq);

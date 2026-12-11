@@ -1,8 +1,8 @@
 "use client";
 
-// One bay's camera. The parent sizes the tile to the bay's aspect ratio; the video fills
-// it (object-contain: the whole frame, never cropped). All sync logic lives in
-// lib/video/bayController; this component only owns the <video> element's lifetime.
+// One bay's camera. The parent sizes the box to the bay's aspect ratio and the video fills
+// it with object-contain, so the whole frame shows and nothing is cropped. The sync logic all
+// lives in lib/video/bayController; this component just owns the <video> element's lifetime.
 
 import { useEffect, useRef } from "react";
 import type { Bay } from "@/lib/contracts";

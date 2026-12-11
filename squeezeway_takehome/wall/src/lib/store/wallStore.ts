@@ -59,9 +59,9 @@ function initialData(): Data {
 }
 
 export function createWallStore(): WallStoreApi {
-  // Ids in the previous /manifest. The diff is against the previous manifest, not the
-  // store, so a bay removed by a stream_removed record is not revived by a manifest
-  // that still lists it (D-101).
+  // Ids in the previous /manifest. We diff against the previous manifest, not the
+  // store, so a bay removed by a stream_removed record isn't revived by a manifest
+  // that still lists it.
   let prevManifestIds: Set<BayId> | null = null;
   let lastManifest: Manifest | null = null;
   let lastPrimaryLogged: string | null = null;
@@ -140,7 +140,7 @@ export function createWallStore(): WallStoreApi {
         reset: () => {
           // New session: wipe everything. The site's bays are still the last manifest's,
           // so re-apply it as a first manifest (no addedAt) rather than show an empty
-          // wall until the next poll (D-102).
+          // wall until the next poll.
           const m = lastManifest;
           prevManifestIds = null;
           lastManifest = null;

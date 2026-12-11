@@ -4,10 +4,12 @@ import { useEffect, useState } from "react";
 import { RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-// Dev only (D-410): restarts the recording through tools/dev/site-control.mjs, which owns
-// server.js. Hidden unless a control URL is configured: NEXT_PUBLIC_SITE_CONTROL (set in
-// .env.development.local, so `next build` never sees it) or ?control=<url|1> on the page.
-// A grader's build has neither, so it never renders and never makes a request.
+// Dev only. Site time is server.js's clock, so the browser can't restart a day by itself.
+// This button asks tools/dev/site-control.mjs (which runs server.js as a child) to restart
+// the recording. It stays hidden unless a control URL is configured, either
+// NEXT_PUBLIC_SITE_CONTROL in .env.development.local (read by `next dev`, not `next build`)
+// or ?control=<url|1> on the page. A normal production build has neither, so the button
+// never renders and never makes a request.
 
 function controlUrl(): string | null {
   try {
@@ -21,7 +23,7 @@ export function RestartDay({ size = "sm" }: { size?: "sm" | "default" }) {
   const [url, setUrl] = useState<string | null>(null);
   const [state, setState] = useState<"idle" | "confirm" | "busy" | "error">("idle");
   useEffect(() => setUrl(controlUrl()), []);
-  // A pending "Restart?" quietly backs out if nobody confirms it.
+  // An unconfirmed "Restart the day?" (or an error) quietly goes back to idle after 4 s.
   useEffect(() => {
     if (state !== "confirm" && state !== "error") return;
     const t = setTimeout(() => setState("idle"), 4000);

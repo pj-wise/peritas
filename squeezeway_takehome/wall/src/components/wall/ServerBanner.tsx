@@ -10,8 +10,9 @@ const fmt = (t: number) =>
     ? `${String(Math.floor(t / 60)).padStart(2, "0")}:${(t % 60).toFixed(0).padStart(2, "0")}`
     : "--:--";
 
-/** Full-width alarm while the site server is unreachable: the counts on screen are frozen, and the
- *  operator must know that from across the room. Planned SSE drops (< 2 s) never show it. */
+/** Full-width alarm while the site server is unreachable. The counts on screen are frozen and
+ *  the operator needs to see that from across the room. Planned SSE drops reconnect well inside
+ *  the hold in useServerDown, so they never trigger it. */
 export function ServerBanner() {
   const { clock } = useRuntime();
   const down = useServerDown();

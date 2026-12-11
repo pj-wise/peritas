@@ -1,10 +1,10 @@
 // Bounded byte-range fetch for live camera files, through the shared limiter.
 //
 // The site server holds a range that reaches past the camera's live edge open until the
-// footage exists. To never park a socket there, a read that goes quiet for `idleMs`
-// *past the point we know is available* is aborted and returns what it got: exactly the
-// bytes that exist now. A read that goes quiet *before* that point is a slow uplink, not
-// the live edge, so it keeps reading (up to `maxMs`).
+// footage exists. So we don't park a socket there, a read that goes quiet for `idleMs`
+// past the point we know is available is aborted and returns what it got, which is
+// exactly the bytes that exist now. A read that goes quiet before that point is a slow
+// uplink rather than the live edge, so it keeps reading (up to `maxMs`).
 
 import { slowLimiter, videoLimiter } from "./limiter";
 

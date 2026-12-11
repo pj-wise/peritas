@@ -125,9 +125,9 @@ export function createIngest(opts: IngestOpts): Ingest {
         }
         const rec = res.record;
         // A record from the future can't be true: dets follow their frame, pours follow t_end,
-        // verdicts follow decided_at. One such record would otherwise win every verdict
-        // comparison or make the detector look on time forever (D-108). Only checked once the
-        // clock is anchored; the parser's plausibility bound covers the window before that.
+        // verdicts follow decided_at. Let one through and it would win every verdict
+        // comparison, or make the detector look on time forever. Only checked once the clock
+        // is anchored; the parser's 30-day bound covers the window before that.
         const tRec = recordTime(rec);
         if (Number.isFinite(siteNow) && tRec != null && tRec > siteNow + FUTURE_SLACK_S) {
           markBad(it.seq, `time ${tRec} is after site time now`, recordBay(rec), it.data);
@@ -147,9 +147,9 @@ export function createIngest(opts: IngestOpts): Ingest {
         counter.apply(rec, out, siteNow, it.seq);
       }
 
-      // Bays with pours but no Bay: they left /manifest before this page loaded. Keep
-      // them as removed placeholders so their cups stay on the wall (D-106b). Wait for
-      // the first manifest so a backfill that beats it doesn't scramble the grid order.
+      // Bays with pours but no Bay left /manifest before this page loaded. Keep them as
+      // removed placeholders so their cups stay on the wall. Wait for the first manifest,
+      // though, so a backfill that beats it doesn't scramble the grid order.
       if (state.site !== null || Object.keys(out.bays).length > 0) {
         for (const b of counter.baysWithPours()) {
           if (out.bays[b]) continue;

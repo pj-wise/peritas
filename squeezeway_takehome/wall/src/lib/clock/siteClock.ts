@@ -1,13 +1,17 @@
-// Server-anchored site clock (skill §1–2). Site time is derived from the server's
-// server_time_ms in /manifest plus performance.now(); Date.now() never feeds it.
+// Site clock anchored to the server. Site time comes from server_time_ms in /manifest
+// plus performance.now(). Date.now() never feeds it, because the browser's wall clock
+// can't be trusted to match the site.
 //
-//   sample:   a = perf.now(); m = GET /manifest; b = perf.now()
-//             offsetMs = m.server_time_ms + (b - a)/2 - b      (server ms at perf ms 0)
-//   siteNow = (perf.now() + offsetMs - t0_ms) / 1000
+// Each sample brackets a /manifest request with two performance.now() readings:
 //
-// The best (lowest-RTT) of the last few samples is the anchor. A correction < 1 s is
-// slewed over ~1 s; >= 1 s re-anchors at once (logged). A t0 change is a new session.
-// One master rAF loop computes displayT once per frame and calls onTick subscribers.
+//   a = perf.now(); m = GET /manifest; b = perf.now()
+//   offsetMs = m.server_time_ms + (b - a)/2 - b      (server ms at perf ms 0)
+//   siteNow  = (perf.now() + offsetMs - t0_ms) / 1000
+//
+// The lowest-RTT sample of the last few is the anchor. Corrections under 1 s are slewed
+// in over about a second so the videos don't jump; anything larger re-anchors at once and
+// is logged. A changed t0 means the server restarted the recording, so that's a new session.
+// One rAF loop works out displayT once per frame and hands it to the onTick subscribers.
 
 import type { ClockSnapshot, Manifest, SiteClock, SiteTime } from "../contracts";
 
@@ -49,7 +53,7 @@ export function createSiteClock(opts: SiteClockOptions): SiteClock {
 
   let t0Ms: number | null = null;
   let samples: Sample[] = [];
-  // offset model with slew: offset(t) = from + (to - from) * min(1, (t - start) / SLEW_MS)
+  // The offset slews linearly from offFrom to offTo over SLEW_MS starting at slewStart.
   let offFrom = 0;
   let offTo = 0;
   let slewStart = 0;

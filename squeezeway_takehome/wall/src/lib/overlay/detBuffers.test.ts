@@ -35,7 +35,7 @@ describe("det buffers", () => {
     expect(r.get("b").size).toBe(1);
     expect(r.get("b").list("m1")[0].boxes).toEqual([]);
   });
-  it("same (model, t): later arrival replaces (D-002)", () => {
+  it("same (model, t): later arrival replaces", () => {
     const r = createDetRegistry();
     r.feed(det(47, { boxes: [{ cls: "straw", conf: 1, track: 1, bbox: [0, 0, 1, 1] }] }));
     const genuine = det(47);

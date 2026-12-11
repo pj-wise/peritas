@@ -1,17 +1,16 @@
-// Contracts between the wall's modules. Owned by the lead; change requests go in
-// docs/DECISIONS.md under "Contract changes".
+// Types shared between the wall's modules.
 //
-// Data flow:
-//   /manifest ─► SiteClock (site time, display time) ─► every BayVideo
-//   /events   ─► EventClient ─► parse ─► reducer ─► WallStore (bays, counts, feed)
-//                                   └─► DetBuffers (detections, never React state)
-//   BayVideo  ─► PresentedFrameBus (the frame actually on screen) ─► DetectionOverlay
+// How data moves through the wall:
+//   /manifest -> SiteClock (site time, display time) -> every BayVideo
+//   /events   -> EventClient -> parse -> reducer -> WallStore (bays, counts, feed)
+//                                  \-> DetBuffers (detections, kept out of React state)
+//   BayVideo  -> PresentedFrameBus (the frame actually on screen) -> DetectionOverlay
 //
-// Rules that shape these types:
+// A few rules these types are built around:
 // - Site time comes from the server (/manifest), never from Date.now().
-// - One display delay for every bay: displayT = siteNow - delay.
-// - Detections are matched to the presented frame's site time, not to displayT.
-// - Nothing here is train_01-specific: bay ids, sizes, fps, model input and the
+// - Every bay uses the same display delay: displayT = siteNow - delay.
+// - Detections are matched to the site time of the frame on screen, not to displayT.
+// - Nothing assumes a particular recording: bay ids, sizes, fps, model input and the
 //   primary model all come from /manifest and /events.
 
 import type { DetBox, DetRecord, Segment, Manifest, StreamSpec } from "./types";
@@ -26,7 +25,7 @@ export type FileTime = number;
 /** Monotonic browser time, ms (performance.now()). Only for durations and debouncing. */
 export type MonoMs = number;
 
-// ─── Site clock ────────────────────────────────────────────────────────────────
+// Site clock
 
 export type ClockStatus =
   | "init" // no manifest yet
@@ -53,11 +52,11 @@ export interface SiteClock {
   displayT(): SiteTime;
   readonly delay: number;
   snapshot(): ClockSnapshot;
-  /** Called on every status change and on each resync (≈ every few s), not per frame. */
+  /** Called on every status change and on each resync (every few seconds), not per frame. */
   subscribe(cb: (s: ClockSnapshot) => void): () => void;
   /** Called once per animation frame with the frame's displayT. For video controllers. */
   onTick(cb: (displayT: SiteTime) => void): () => void;
-  /** t0_ms changed: the server started a new session. Store wipes and re-backfills. */
+  /** t0_ms changed, so the server started a new session. The store wipes and backfills again. */
   onSessionReset(cb: (t0Ms: number) => void): () => void;
   /** Every manifest the clock fetched (it polls /manifest). The store diffs bays from it. */
   onManifest(cb: (m: Manifest) => void): () => void;
@@ -65,7 +64,7 @@ export interface SiteClock {
   stop(): void;
 }
 
-// ─── Bays ──────────────────────────────────────────────────────────────────────
+// Bays
 
 export type BayLifecycle = "active" | "removed";
 
@@ -87,7 +86,7 @@ export interface Bay {
   removedAt: SiteTime | null;
 }
 
-// ─── Video ─────────────────────────────────────────────────────────────────────
+// Video
 
 export type VideoState =
   | "loading" // fetching headers / first seek
@@ -132,10 +131,10 @@ export interface PresentedFrameBus {
   clear(bay: BayId): void;
 }
 
-// ─── Detections ────────────────────────────────────────────────────────────────
+// Detections
 
-/** A validated det record plus arrival info. The shadow schema
- *  (objects[]: label/score/track_id/box_xyxy) is normalised into DetBox by the parser. */
+/** A validated det record plus when it arrived. The parser normalises the shadow
+ *  schema (objects[]: label/score/track_id/box_xyxy) into DetBox, so both look the same here. */
 export interface Det {
   bay: BayId;
   model: string;
@@ -148,7 +147,7 @@ export interface Det {
 
 export type DetectorState =
   | "ok"
-  | "late" // footage at displayT but the newest primary det is > ~1 s older (D-008; bay2 stall in train_01)
+  | "late" // there's footage at displayT, but the newest primary det is more than ~1 s older
   | "silent" // footage plays but no detections at all for a long while
   | "unknown"; // no footage, so nothing to judge
 
@@ -161,18 +160,18 @@ export interface DetectorHealth {
 
 /** Per-bay buffer of detections, sorted by t. Overlay owns it; the event client feeds it. */
 export interface DetBuffer {
-  /** Inserts in t order (arrivals are out of order). Same seq twice is a no-op.
-   *  Same (model, t) as an existing det: the later-arriving one replaces it (D-002:
-   *  injected junk lands just before the genuine det for the same frame). */
+  /** Inserts in t order, since dets arrive out of order. The same seq twice is a no-op.
+   *  If a det has the same (model, t) as one already buffered, the later arrival replaces
+   *  it: junk records tend to land just before the genuine det for that frame. */
   insert(det: Det): void;
-  /** The det closest to t within ±tol, for one model; null if none. */
+  /** The det for one model closest to t, at most tol away; null if there isn't one. */
   match(t: SiteTime, tol: number, model: string): Det | null;
   /** Drops dets older than t. */
   pruneBefore(t: SiteTime): void;
   newestT(model: string): SiteTime | null;
-  /** All buffered dets of one model, sorted by t (C-301). */
+  /** All buffered dets of one model, sorted by t. */
   list(model: string): readonly Det[];
-  /** Models seen on this bay (C-301). */
+  /** Models seen on this bay. */
   models(): string[];
   readonly size: number;
 }
@@ -183,12 +182,12 @@ export interface DetBufferRegistry {
   get(bay: BayId): DetBuffer;
   /** Dets that arrived after their frame was already on screen (evidence for the delay). */
   lateCount(bay: BayId): number;
-  /** The overlay reports each presented frame's site time; drives lateCount (C-301). */
+  /** The overlay reports each presented frame's site time here; lateCount is based on it. */
   notePresented(bay: BayId, siteT: SiteTime): void;
   clearAll(): void;
 }
 
-// ─── Pours, verdicts, counts ───────────────────────────────────────────────────
+// Pours, verdicts, counts
 
 export type PourSize = "S" | "M" | "L";
 export type VerdictStatus = "ok" | "void" | "relabel";
@@ -214,7 +213,7 @@ export interface Verdict {
 }
 
 export interface BayCounts {
-  /** THE number: primary-model pours whose effective verdict is not void. */
+  /** The cup count: primary-model pours whose effective verdict is not void. */
   counted: number;
   /** Primary-model pours whose effective verdict is void. */
   voided: number;
@@ -230,14 +229,14 @@ export interface BayCounts {
   lastPour: { id: string; tEnd: SiteTime; size: PourSize } | null;
 }
 
-// ─── Feed ──────────────────────────────────────────────────────────────────────
+// Feed
 
 interface FeedBase {
   /** Stable React key. */
   key: string;
   seq: number | null;
   bay: BayId | null;
-  /** Site time the thing happened (t_end, decided_at, removal time…). */
+  /** Site time the thing happened (t_end, decided_at, removal time, ...). */
   siteT: SiteTime;
 }
 
@@ -248,19 +247,19 @@ export type FeedItem =
       pourId: string;
       status: VerdictStatus;
       reason: string | null;
-      /** For relabel: the size before → after. */
+      /** For relabel: the size before and after. */
       fromSize: PourSize | null;
       toSize: PourSize | null;
       /** The desk reversed an earlier decision on this pour. */
       changedMind: boolean;
-      /** Arrived but an earlier-decided verdict; it does not change the count. */
+      /** It arrived, but an already-known verdict was decided later, so this one doesn't change the count. */
       superseded: boolean;
     })
   | (FeedBase & { kind: "stream_added" })
   | (FeedBase & { kind: "stream_removed" })
   | (FeedBase & { kind: "camera"; state: VideoState; detail: string | null });
 
-// ─── Event stream health ───────────────────────────────────────────────────────
+// Event stream health
 
 export type StreamStatus = "connecting" | "backfilling" | "live" | "reconnecting" | "down";
 
@@ -282,14 +281,14 @@ export interface StreamHealth {
   unknownType: number;
   /** Individual boxes clamped/dropped from otherwise good det records. */
   droppedBoxes: number;
-  /** Malformed records attributable to a bay (D-002: shown quietly in that bay's detail). */
+  /** Malformed records we can pin on a bay. Shown quietly in that bay's detail, not as an alert. */
   malformedByBay: Record<BayId, number>;
   /** Most recent bad records, newest first, capped (~20). */
   recentBad: BadRecord[];
   reconnects: number;
 }
 
-// ─── The store ─────────────────────────────────────────────────────────────────
+// The store
 
 export interface WallState {
   site: string | null;
@@ -332,7 +331,7 @@ export interface WallStoreApi {
   getInitialState(): WallState;
 }
 
-// ─── Derived health for the UI ────────────────────────────────────────────────
+// Derived health for the UI
 
 export type HealthLevel = "ok" | "warn" | "bad" | "idle";
 
@@ -341,7 +340,7 @@ export interface TileHealth {
   /** One or two words, readable from 3 m: "Live", "Behind 4.2 s", "Camera down". */
   label: string;
   detail: string | null;
-  /** When the underlying state began; UI holds warn/bad ≥ 1 s before showing. */
+  /** When the underlying state began. The UI waits until warn/bad has held for 1 s before showing it. */
   since: MonoMs;
 }
 
@@ -356,7 +355,7 @@ export interface SiteHealthSummary {
   totalCups: number;
 }
 
-// ─── Runtime handed to the React tree ─────────────────────────────────────────
+// Runtime handed to the React tree
 
 /** Everything the components need, in one context. Fixtures provide a fake one. */
 export interface WallRuntime {

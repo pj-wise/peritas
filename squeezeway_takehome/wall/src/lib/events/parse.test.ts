@@ -7,8 +7,8 @@ const MI = { width: 320, height: 320 };
 describe("parse: every malformed line from RECON", () => {
   const lines = fixture("malformed.jsonl");
   it("has all five recorded lines", () => expect(lines.length).toBe(5));
-  // An unrecognised class alone is not malformed (D-104 amended): the record parses and the
-  // genuine det for the same (model, t) that follows replaces it in the overlay buffer (D-002).
+  // An unrecognised class alone isn't malformed: the record parses, and the genuine det
+  // for the same (model, t) that follows replaces it in the overlay buffer.
   const onlyUnknownClass = (data: string) =>
     /"cls":\s*"(?!cup"|hand")/.test(data) && !/null|"n\/a"|-\d/.test(data);
   for (const l of lines) {
@@ -93,7 +93,8 @@ describe("parse: synthetic junk", () => {
       "pour t_end < t_start",
       { type: "pour", id: "x", stream: "a", model: "m", t_start: 5, t_end: 4, size: "M" },
     ],
-    // Deliberate (D-106): negative site times are malformed, even though groundtruth.mjs counts them.
+    // Deliberate: a pour from before the session started means a broken device clock, so it's
+    // malformed and not counted (tools/groundtruth.mjs does count it).
     [
       "pour negative times",
       { type: "pour", id: "x", stream: "a", model: "m", t_start: -5, t_end: -2, size: "M" },
@@ -165,7 +166,7 @@ describe("parse: synthetic junk", () => {
   });
 });
 
-describe("parse: implausible times (D-108)", () => {
+describe("parse: implausible times", () => {
   it("rejects a det timed absurdly far in the future", () => {
     const r = parseRecord(
       '{"type":"det","stream":"b","model":"v1","frame_idx":1,"t":1e300,"boxes":[]}',

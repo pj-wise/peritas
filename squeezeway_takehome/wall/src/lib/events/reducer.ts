@@ -1,13 +1,16 @@
 // Cup counting. No I/O, no React, no clocks: the caller passes everything in.
 //
-//   pours:    first seen wins (a duplicate id is ignored; a conflicting one is logged)
-//   verdicts: stored per pour id independently of the pour (a verdict may come first)
-//   effective(pour) = verdict with the greatest decided_at, tie -> higher seq
-//   cup(p)    = p.model === primary && effective(p)?.status !== "void"
-//   size      = effective relabel's size, else the pour's size
+// - The first copy of a pour id wins. Later duplicates are ignored (and logged if
+//   they disagree with the first).
+// - Verdicts are stored per pour id, separately from pours, because a verdict can
+//   arrive before its pour.
+// - A pour's effective verdict is the one with the greatest decided_at; a tie goes
+//   to the higher seq.
+// - A cup is a primary-model pour whose effective verdict isn't void. Its size is the
+//   relabelled size if the effective verdict is a relabel, else the pour's own.
 //
-// The counter keeps its own maps (mutated in place for speed during a backfill of
-// thousands of records) and hands out fresh BayCounts objects for changed bays only.
+// The counter keeps its own maps, mutated in place because a backfill can be
+// thousands of records, and hands out fresh BayCounts objects only for bays that changed.
 
 import type { Bay, BayCounts, BayId, FeedItem, Pour, PourSize, Verdict } from "../contracts";
 import { addPlaceholderBay, removeBay, upsertBay } from "../store/bays";

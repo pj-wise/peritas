@@ -1,8 +1,10 @@
 "use client";
 
-// Detector boxes on the exact frame on screen. Canvas only: one draw per presented frame
-// (frame bus = requestVideoFrameCallback), no React render per frame. Never draws in the
-// frame-stamp strip (D-003/D-302). Primary model only unless showShadow (D-004/D-305).
+// Detector boxes for the exact frame on screen. It's a plain canvas redrawn once per presented
+// frame (the frame bus is fed by requestVideoFrameCallback), so React doesn't re-render per frame.
+// Nothing is drawn over the frame-stamp strip at the top of the picture: boxes that reach into it
+// are cut off at its lower edge. Only the primary model's boxes are drawn, unless showShadow is
+// set, because shadow models aren't counted and doubled boxes would look like a fault.
 
 import { useEffect, useRef } from "react";
 import type { Bay, Det, DetBuffer, PresentedFrame } from "@/lib/contracts";
@@ -49,10 +51,10 @@ function readPalette(el: Element): Palette {
 function colourFor(cls: string, p: Palette): string {
   if (cls === "cup") return p.cup;
   if (cls === "hand") return p.hand;
-  return p.other; // unknown class: neutral (D-304)
+  return p.other; // an unfamiliar class is still drawn, just in a quiet neutral colour
 }
 
-/** D-005 match for one model (list() is in the contract since C-301). */
+/** The det to draw for one model at site time T, given that model's observed det cadence. */
 function matchFor(buf: DetBuffer, model: string, T: number, fallbackCadence: number): Det | null {
   const list = buf.list(model);
   return pickDet(list, T, estimateCadence(list, fallbackCadence));
@@ -133,8 +135,9 @@ export function DetectionOverlay({ bay, showShadow = false }: { bay: Bay; showSh
         for (const model of models) {
           const prev = holds.get(model) ?? { det: null, at: frame.presentedAt };
           const m0 = matchFor(buf, model, frame.siteT, fallbackCadence);
-          // A det with no boxes right after one with boxes is treated as a detector miss, so the
-          // ≤120 ms hold covers it (D-301a): no one-frame flicker on a cup that never moved.
+          // The detector sometimes emits one empty det in the middle of a run of boxed ones.
+          // Treat that as a miss so the short hold (120 ms at most) covers it, instead of the
+          // box blinking off for a frame on a cup that never moved.
           const m =
             m0 && m0.boxes.length === 0 && prev.det && prev.det.boxes.length > 0 ? null : m0;
           const { draw: det, next } = applyHold(m, prev, frame.presentedAt);
@@ -166,7 +169,7 @@ export function DetectionOverlay({ bay, showShadow = false }: { bay: Bay; showSh
         }
         ctx.restore();
       } catch {
-        // a bad det must never break the tile
+        // A bad det must never break the tile.
       }
     };
 
@@ -192,7 +195,7 @@ export function DetectionOverlay({ bay, showShadow = false }: { bay: Bay; showSh
     };
   }, [rt, bayId]);
 
-  // Detector health + pruning on a slow interval (works while frames are not arriving too).
+  // Detector health and pruning run on a slow interval, so they keep going when frames stop arriving.
   useEffect(() => {
     if (rt.fixture) return;
     const tick = () => {
@@ -203,8 +206,9 @@ export function DetectionOverlay({ bay, showShadow = false }: { bay: Bay; showSh
         const buf = rt.dets.get(b.id);
         if (frame) buf.pruneBefore(frame.siteT - PRUNE_BEHIND_S);
         let newestT = buf.newestT(st.primaryModel);
-        // Defence in depth (D-108): a det timed far ahead of the frame on screen can't be real;
-        // judge the detector on the newest det that isn't from the future.
+        // A det timed well ahead of the frame on screen can't be real, and one corrupt timestamp
+        // would otherwise make a stalled detector look healthy. Ingest already drops most of
+        // these, but judge the detector on the newest det that isn't from the future anyway.
         if (frame && newestT != null && newestT > frame.siteT + 5) {
           const list = buf.list(st.primaryModel);
           newestT = null;
@@ -229,7 +233,7 @@ export function DetectionOverlay({ bay, showShadow = false }: { bay: Bay; showSh
           });
         }
       } catch {
-        // health is advisory
+        // Health is advisory; never let it throw.
       }
     };
     tick();

@@ -73,8 +73,7 @@ function Row({
   );
 }
 
-/** Desk view: what the person settling the day signs off on. Removed bays stay (the host is paid on them). */
-/** One CSV the site host can be paid from: a row per bay (removed included), then the total. */
+/** A CSV the site host can be paid from: one row per bay (removed bays included), then the total. */
 function toCsv(
   site: string | null,
   siteT: number,
@@ -98,6 +97,8 @@ function toCsv(
   );
 }
 
+/** Desk view: the per-bay numbers whoever settles the day signs off on. Removed bays stay in
+ *  the table because the host is still paid on them. */
 export function SettleTable({
   focus,
   onFocus,

@@ -1,5 +1,5 @@
 // Static WallState snapshots for building and screenshotting the UI without a server.
-// Ids, sizes and numbers are deliberately NOT train_01's, so nothing gets tuned to it.
+// Ids, sizes and numbers are deliberately not train_01's, so nothing gets tuned to it.
 
 import type {
   Bay,

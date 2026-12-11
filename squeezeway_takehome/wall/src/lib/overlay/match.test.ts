@@ -24,7 +24,7 @@ describe("pickDet", () => {
     expect(pickDet(dets, 0.44, 0.08)!.t).toBeCloseTo(0.4, 6));
   it("det slightly after T (rounded t) wins when nearer", () =>
     expect(pickDet(dets, 0.4795, 0.08)!.t).toBeCloseTo(0.48, 6));
-  it("nothing within 1.5 cadences → null", () => {
+  it("nothing within 1.5 cadences -> null", () => {
     expect(pickDet(dets, 1.52 + 0.121, 0.08)).toBeNull();
     expect(pickDet(dets, 1.52 + 0.119, 0.08)!.t).toBeCloseTo(1.52, 6);
   });
@@ -36,7 +36,7 @@ describe("pickDet", () => {
 });
 
 describe("applyHold", () => {
-  it("holds ≤ 120 ms then clears", () => {
+  it("holds <= 120 ms then clears", () => {
     const a = { t: 1 };
     let s = applyHold(a, { det: null, at: 0 }, 1000);
     expect(s.draw).toBe(a);

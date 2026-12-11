@@ -1,11 +1,13 @@
-// Detector health per bay (D-008, D-303). Pure; the overlay evaluates it on a short interval
-// and writes the store only when the state changes.
+// Detector health per bay, so the operator can tell "no boxes because the detector is
+// behind" from "no cup". Pure. The overlay evaluates it on a timer rather than per frame,
+// because frame callbacks stop when there's no footage, and writes the store only when the
+// state changes.
 
 import type { DetectorState, Segment, SiteTime, VideoState } from "../contracts";
 
-/** Newest primary det more than this far behind the presented frame → "late" (D-008). */
+/** Newest primary det more than this far behind the presented frame means "late". */
 export const DET_LATE_S = 1.0;
-/** ...more than this far behind (or none since the footage segment began) → "silent". */
+/** ...and more than this far behind (or none since the footage segment began), "silent". */
 export const DET_SILENT_S = 5.0;
 /** How often the overlay re-evaluates detector health, ms. */
 export const HEALTH_INTERVAL_MS = 500;
@@ -33,8 +35,9 @@ export interface DetectorInput {
   segments: readonly Segment[] | undefined;
 }
 
-/** "unknown" with no footage; else lag = presentedT − max(newest det, segment start). Measuring from
- *  the segment start means a camera that just came back from a gap is not called silent. */
+/** "unknown" with no footage, otherwise lag = presentedT - max(newest det, segment start).
+ *  Measuring from the segment start means a camera that just came back from a gap isn't
+ *  called silent straight away. */
 export function detectorState(i: DetectorInput): DetectorState {
   if (!i.video || !FOOTAGE.has(i.video) || i.presentedT == null || !Number.isFinite(i.presentedT))
     return "unknown";

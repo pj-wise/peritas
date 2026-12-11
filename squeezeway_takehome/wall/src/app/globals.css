@@ -5,7 +5,7 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  /* Squeezeway tokens: every colour on the wall comes from these or from the shadcn set below */
+  /* Squeezeway tokens. Every colour on the wall comes from these or from the shadcn set below. */
   --color-det-cup: var(--det-cup);
   --color-det-hand: var(--det-hand);
   --color-det-shadow: var(--det-shadow);
@@ -129,24 +129,24 @@
 
 :root,
 .dark {
-  /* system fonts: the build must not depend on the network */
+  /* System fonts, so the build never needs the network. */
   --font-sans:
     ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
   --font-geist-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
-  /* detection overlays: a 2 px stroke in these colours, labels on --label-bg */
+  /* Detection boxes: a 2 px stroke in these colours, labels on --label-bg. */
   --det-cup: #3dff5a;
   --det-hand: #38c8ff;
   --det-shadow: #b388ff;
   --label-bg: #101214;
-  /* status: mint, amber, salmon (D-413) */
+  /* Status colours: mint, amber, salmon. */
   --ok: #5fd8a0;
   --warn: #f2c14e;
   --bad: #f2727f;
-  /* the brand orange, for the one thing on screen that should pull the eye */
+  /* Brand orange, for the one thing on screen that should pull the eye. */
   --site-accent: #f58c14;
 }
 
-/* D-413: deep navy surfaces with thin blue-grey edges instead of the starter's neutral greys.
+/* Deep navy surfaces with thin blue-grey edges, in place of the starter's neutral greys.
    --inset is the darker well inside a panel: stat boxes, the video letterbox, chips. */
 .dark {
   --background: #080b12;
@@ -180,8 +180,8 @@
     @apply font-sans;
   }
 }
-/* D-413: the one label style on the page (header stats, tile footers, panel titles, table heads).
-   Bold, uppercase, wide tracking, muted. Size is set where it's used: wall vs desk differ. */
+/* The one label style on the page (header stats, tile footers, panel titles, table heads):
+   bold, uppercase, wide tracking, muted. Size is set where it's used, since wall and desk differ. */
 @utility caps {
   font-weight: 700;
   letter-spacing: 0.1em;

@@ -1,6 +1,6 @@
-// One shared concurrency limiter for every video byte fetch on the page (D-201).
-// server.js is HTTP/1.1 and Chromium allows 6 sockets per host; the SSE stream and the
-// /manifest poll must always find a free socket, so video gets at most VIDEO_SLOTS.
+// One shared concurrency limiter for every video byte fetch on the page. The site server
+// is HTTP/1.1 and Chromium allows 6 sockets per host. The SSE stream and the /manifest
+// poll must always find a free socket, so video gets at most VIDEO_SLOTS.
 
 export const VIDEO_SLOTS = 3;
 
@@ -74,6 +74,6 @@ export function createLimiter(slots: number): Limiter {
 export const videoLimiter = createLimiter(VIDEO_SLOTS);
 
 /** Bays measured slower than their own bitrate (slow uplink) fetch through this lane only,
- *  so one starved camera can never hold the healthy bays' slots (D-206). 3 + 1 video
- *  sockets still leaves 2 of Chromium's 6 for SSE and /manifest. */
+ *  so one starved camera can't tie up the healthy bays' slots. 3 + 1 video sockets still
+ *  leaves 2 of Chromium's 6 for SSE and /manifest. */
 export const slowLimiter = createLimiter(1);

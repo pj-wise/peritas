@@ -1,6 +1,6 @@
 // Pure segment mapping between site time and a stream's file (media) time.
-// Segments come from the manifest: file_t ↔ site_t for `duration` seconds. They are
-// not assumed sorted, unique or non-empty; malformed entries are ignored.
+// Segments come from the manifest; each says file_t lines up with site_t for `duration`
+// seconds. We don't assume they're sorted, unique or non-empty, and skip malformed ones.
 
 import type { Segment } from "../types";
 

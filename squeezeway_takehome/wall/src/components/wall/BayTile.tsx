@@ -52,7 +52,7 @@ function CountFlash({
       data-bay={bayId}
       data-count={counts.counted}
       className={cn(
-        // The digits change colour, not a box behind them: a new cup glows brand orange, a void goes red.
+        // Only the digits change colour (no box behind them): a new cup glows orange, a void goes red.
         "inline-block min-w-[2ch] text-right font-extrabold tracking-tight leading-none tabular-nums transition-[color,text-shadow] duration-700",
         flash === "up" &&
           "text-site-accent [text-shadow:0_0_0.35em_color-mix(in_oklab,var(--site-accent)_45%,transparent)]",
@@ -82,19 +82,20 @@ export const BayTile = memo(function BayTile({
   showShadow: boolean;
   focused: boolean;
   onFocus: (id: string) => void;
-  /** Count in a column beside the picture instead of a footer under it (BayGrid picks, D-412). */
+  /** Put the count in a column beside the picture instead of a footer under it. BayGrid decides. */
   side?: boolean;
 }) {
   const bay = useWall(selectBay(id)) as Bay;
   const counts = useWall(selectCounts(id));
   const stale = useServerDown();
   const raw = useDebouncedHealth(useWall(useShallow(selectTileHealth(id))));
-  // Server outage: one banner says so; the tiles go quiet instead of six red "Video error"s.
+  // During a server outage the banner says so once, and the tiles go quiet grey instead of
+  // every one of them turning red with "Video error".
   const health: TileHealth =
     stale && raw.level !== "idle"
       ? { level: "idle", label: "Offline", detail: "Waiting for the site server", since: raw.since }
       : raw;
-  // Boxes only over a picture: never left behind on a hidden or frozen video.
+  // Only draw boxes while there's a picture under them, so none are left behind on a hidden or frozen video.
   const picture = useWall((s) => {
     const v = s.video[id]?.state;
     return v === "live" || v === "buffering" || v === "behind";
@@ -115,7 +116,7 @@ export const BayTile = memo(function BayTile({
       )}
       aria-label={`Bay ${bay.id}`}
     >
-      {/* Trouble tints the whole header band: readable as "that one" from across the room. */}
+      {/* Trouble tints the whole header band, so you can pick out the bad tile from across the room. */}
       <header
         className={cn(
           "flex items-center justify-between gap-2 border-b border-border px-[2.5cqw] py-[1.1cqw] transition-colors duration-500",
@@ -172,7 +173,7 @@ export const BayTile = memo(function BayTile({
             <BayVideo bay={bay} />
             {picture && !stale && <DetectionOverlay bay={bay} showShadow={showShadow} />}
             {!picture && health.level !== "ok" && health.level !== "warn" && (
-              // Centered, well below the frame-stamp strip; only when there's no live picture.
+              // Only shown when there's no live picture, and placed well below the frame-stamp strip.
               <div className="pointer-events-none absolute inset-x-0 top-1/3 flex flex-col items-center gap-1 text-center">
                 <span
                   className={cn(
@@ -196,7 +197,7 @@ export const BayTile = memo(function BayTile({
   }
 });
 
-/** "Cups", the count, and the secondary line: under the picture (footer) or beside it (side column). */
+/** The "Cups" label, the count and the detail line, either in the footer or in the side column. */
 function CountBlock({
   counts,
   bayId,
@@ -211,7 +212,7 @@ function CountBlock({
   side?: boolean;
 }) {
   const detail = desk ? (
-    // Desk detail as chips, like a ticker's venue tags: sizes, then what the desk still owes.
+    // Desk detail as small chips: cup sizes first, then voids, open verdicts and shadow pours.
     <span
       className={cn(
         "flex min-w-0 flex-wrap gap-1 text-[0.7rem] font-bold tabular-nums",
@@ -281,7 +282,7 @@ const CHIP = {
   shadow: "border-det-shadow/40 text-det-shadow",
 };
 
-/** A small bordered tag on the inset colour (desk detail in the tile footer). */
+/** A small bordered tag on the inset colour, for the desk detail in the tile footer. */
 function Chip({
   tone = "plain",
   children,

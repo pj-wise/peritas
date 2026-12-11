@@ -18,7 +18,8 @@ function describe(
   switch (f.kind) {
     case "pour": {
       if (!f.primary) return { text: `Shadow pour (${f.model}) · not counted`, tone: "muted" };
-      // D-007: a cup that ended while the camera had no footage still counts; say why nobody saw it.
+      // A cup that ended while the camera had no footage still counts; flag it so the operator
+      // knows why nobody saw it on screen.
       const b = f.bay ? bays[f.bay] : undefined;
       const unseen = b && b.segments.length > 0 && siteToFile(b.segments, f.siteT) == null;
       return { text: `Cup ${f.size}${unseen ? " · no footage" : ""}`, tone: "accent" };
@@ -64,7 +65,8 @@ export function EventFeed({
 }) {
   const all = useWall(useShallow(selectFeed(desk ? 60 : 16, desk ? bay : null)));
   const bays = useWall((s) => s.bays);
-  // Wall view: only what changes the count or needs attention. Shadow pours and superseded verdicts are desk detail.
+  // The wall view only lists what changes the count or needs attention. Shadow pours and
+  // superseded verdicts are desk detail.
   const items = desk
     ? all
     : all

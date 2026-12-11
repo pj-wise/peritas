@@ -2,7 +2,7 @@
 
 import { cn } from "@/lib/utils";
 
-/** Pill segmented control (D-413): an inset track, the chosen option raised on a card-coloured pill. */
+/** A pill-shaped segmented control: an inset track with the chosen option raised on a card-coloured pill. */
 export function Segmented<T extends string>({
   value,
   options,

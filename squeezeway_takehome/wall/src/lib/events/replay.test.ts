@@ -92,7 +92,7 @@ describe.skipIf(!have)(`replay ${REC} against ground truth`, () => {
   });
 
   for (const at of [30, 45, 80]) {
-    it(`a reload at arr ≤ ${at} equals the truth timeline at ${at}`, () => {
+    it(`a reload at arr <= ${at} equals the truth timeline at ${at}`, () => {
       const { counts } = replay(lines.filter((l) => l.arr <= at));
       expect(withZeros(truth, counts)).toEqual(truthAt(truth, at));
     });

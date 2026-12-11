@@ -1,12 +1,13 @@
 // SSE client for /events: full backfill, reconnect without loss or duplicates,
 // one store update per animation frame.
 //
-// - First connect asks for `since=-1` (the server sends seq > since; with no `since`
-//   it sends no backlog at all).
-// - Planned drops: native EventSource reconnects by itself and sends Last-Event-ID.
-// - Server down: EventSource can end up CLOSED for good. We then recreate it with
-//   `since=<lastSeq>` on a 0.5 s → 5 s backoff.
-// - Every seq is applied once (ingest dedupes), so replays are harmless.
+// - The first connect asks for `since=-1`. The server sends seq > since, and with
+//   no `since` at all it sends no backlog.
+// - On the server's planned drops, the native EventSource reconnects by itself and
+//   sends Last-Event-ID.
+// - If the server is down, EventSource can end up CLOSED for good. We then recreate
+//   it with `since=<lastSeq>`, backing off from 0.5 s up to 5 s.
+// - Ingest dedupes by seq, so a replay after reconnecting is harmless.
 // - Safe to import under node: browser globals are only touched inside start().
 
 import type { DetBufferRegistry, StreamHealth, WallStoreApi } from "../contracts";

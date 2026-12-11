@@ -1,4 +1,4 @@
-// Record validation (D-002, D-004). Pure; never throws.
+// Record validation. Pure; never throws.
 //
 // A record that fails any check is dropped whole and reported as malformed.
 // Boxes that overshoot the model-input edge by a little (detector rounding) are
@@ -34,21 +34,21 @@ export type ParseResult =
   | { ok: false; kind: "malformed"; reason: string; bay: string | null }
   | { ok: false; kind: "unknown"; type: string; bay: string | null };
 
-/** Box classes named in the brief. Other non-empty classes are kept (drawn neutral by the
- *  overlay, D-104 as amended by the lead): a hidden recording may add a class, and dropping
- *  the record would also drop its cup boxes. */
+/** Box classes named in the brief. Other non-empty classes are kept too (the overlay draws
+ *  them in a neutral colour): another recording may add a class, and dropping the record
+ *  would throw away its cup boxes with it. */
 export const KNOWN_CLASSES: ReadonlySet<string> = new Set(["cup", "hand"]);
 const SIZES: ReadonlySet<string> = new Set(["S", "M", "L"]);
 const STATUSES: ReadonlySet<string> = new Set(["ok", "void", "relabel"]);
-/** How far past the model-input edge a box may reach and still be clamped (D-002). */
+/** How far past the model-input edge a box may reach and still be clamped, as a fraction of its size. */
 export const EDGE_TOLERANCE_FRACTION = 0.01;
 
 type Obj = Record<string, unknown>;
 
 const isObj = (v: unknown): v is Obj => typeof v === "object" && v !== null && !Array.isArray(v);
 const isNum = (v: unknown): v is number => typeof v === "number" && Number.isFinite(v);
-/** Site times are seconds since the session began. Past ~30 days is not a clock, it's junk
- *  (a plausibility bound, not a session length; D-108). */
+/** Site times are seconds since the session began. Past ~30 days it isn't a clock, it's junk
+ *  (a sanity bound, not an expected session length). */
 const MAX_SITE_T = 30 * 24 * 3600;
 const isTime = (v: unknown): v is number => isNum(v) && v >= 0 && v <= MAX_SITE_T;
 const isId = (v: unknown): v is string => typeof v === "string" && v.trim().length > 0;

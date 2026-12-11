@@ -76,8 +76,8 @@ export function removeBay(
 
 /**
  * A bay we only know from the event backlog (its pours, or a stream_removed), because
- * it left /manifest before this page loaded. Kept as "removed" with its count (D-106b).
- * A later manifest or stream_added revives it with the real spec.
+ * it left /manifest before this page loaded. Kept as "removed" so its count stays on the
+ * wall. A later manifest or stream_added revives it with the real spec.
  */
 export function addPlaceholderBay(
   bays: Record<BayId, Bay>,
@@ -118,9 +118,9 @@ export function renumberManifestFirst(
 }
 
 /**
- * Primary model id from manifest.defaults (D-004). Looks for "model != X" (X is primary,
- * everything else shadow), or "primary model is X" / "model == X". Falls back to "v1",
- * the brief's Default.
+ * Primary model id from manifest.defaults. Looks for "model != X" (X is primary,
+ * everything else is shadow), or "primary model is X" / "model == X". Falls back to
+ * "v1", the primary model the brief names.
  */
 export function primaryFromDefaults(defaults: unknown): {
   model: string;

@@ -2,7 +2,7 @@
 // runtime.fixture === true and renders a placeholder instead of a <video>.
 //
 //   const rt = createFixtureRuntime("one-503");
-//   <WallRuntimeProvider value={rt}>…</WallRuntimeProvider>
+//   <WallRuntimeProvider value={rt}>...</WallRuntimeProvider>
 //
 // Pick a scenario in the browser with ?fixture=<name> (see SCENARIOS).
 
